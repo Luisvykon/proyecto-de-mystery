@@ -10,7 +10,7 @@ for a in [('cesped', '34463C'), ('losa', '5E6672', 'losa'), ('fachada', '5D545E'
           ('duela', '7A5840', 'tabla'), ('duela2', '6A4C3C', 'tabla'), ('mosaico', '8B8F8C', 'losa'), ('yeso', '8E8A86'), ('madera', '553A2B', 'tabla'),
           ('madera2', '855F3F', 'tabla'), ('tapiz_verde', '4F6B5C'), ('tapiz_vino', '74424A'), ('tapiz_azul', '4A5F7D'), ('tapiz_ocre', '94794E'),
           ('tapiz_lila', '6A5A7E'), ('tapiz_gris', '7C7F88'), ('zoclo', '3F2C24'), ('ventana', '7FA3C0', 'liso', .3), ('foco', 'FFD9A0', 'liso', 2.2),
-          ('foco_calle', 'BFD6FF', 'liso', 1.6), ('brasa', 'E0703A', 'liso', 1.1), ('laton', 'C99A3F'), ('acero', '3B4350'), ('metal', '8A939C'),
+          ('foco_apagable', 'FFE3B0', 'liso', .35), ('foco_calle', 'BFD6FF', 'liso', 1.6), ('brasa', 'E0703A', 'liso', 1.1), ('laton', 'C99A3F'), ('acero', '3B4350'), ('metal', '8A939C'),
           ('sabana', 'C9C4B8'), ('cortina', '7A2F3B'), ('alfombra', '7E3440'), ('alfombra2', '3C5570'), ('rojo', 'A9483E'), ('verde', '4C7F60'),
           ('mostaza', 'C99840'), ('azul', '3F5F8F'), ('hueso', 'E2D9C4'), ('hoja', '35614A'), ('hoja2', '2C4F42'), ('corteza', '3D3230'), ('piedra', '6E737C'),
           ('agua', '3E6C7C', 'liso', .15), ('negro', '20222B'), ('pista', '5FE0D0', 'liso', 1.6), ('interruptor', 'F1ECDD', 'liso', .4)]: mat(*a)
@@ -174,10 +174,10 @@ def luz(id, x, y, z, on=True, r=8.5, i=6, color='FFC98A', flicker=False):
 def lampara(zona_, x, z, sw, on=True, flicker=False, i=6, r=8.5):
     """Lámpara de techo y su interruptor: sw = (x, z, giro)."""
     luz(zona_, x, 2.45, z, on, r, i, flicker=flicker)
-    cyl('laton', x, 2.95, z, .03, .25); cyl('laton', x, 2.86, z, .3, .08, .12); d('foco', x, 2.66, z, .2, .2, .2, r=.09)
+    cyl('laton', x, 2.95, z, .03, .25); cyl('laton', x, 2.86, z, .3, .08, .12); d('foco_apagable' if sw else 'foco', x, 2.66, z, .2, .2, .2, r=.09)
     if sw: item(id='luz_' + zona_, type='lamp', prompt='Encender luz', promptAlt='Apagar luz', pos=(sw[0], F + 1.35, sw[1]), size=[.16, .24, .06], mat='interruptor', light=zona_, yaw=sw[2], zone=zona_)
 def esconder(id, zona_, texto, pos, inside, yaw, size=(.06, .3, .06)):
-    item(id='esc_' + id, type='hide', prompt=texto, promptAlt='Salir', pos=(pos[0], F + pos[1], pos[2]), size=list(size), inside=(inside[0], F + .05, inside[1]), yaw=yaw, zone=zona_)
+    item(id='esc_' + id, type='hide', prompt='Ocultarse', text=texto, promptAlt='Salir', pos=(pos[0], F + pos[1], pos[2]), size=list(size), inside=(inside[0], F + .05, inside[1]), yaw=yaw, zone=zona_)
 def investigar(id, zona_, pos, texto, size=(.3, .04, .22), m='hueso', seconds=2.2, yaw=0):
     item(id='inv_' + id, type='inspect', prompt='Investigar', promptAlt='Leer de nuevo', pos=(pos[0], F + pos[1], pos[2]), size=list(size), mat=m, text=texto, seconds=seconds, zone=zona_, yaw=yaw)
 
@@ -236,7 +236,7 @@ F = 0
 alfombra(0, -5.6, 2.4, 6.4); lampara('vestibulo', 0, -5.5, (1.3, -9.79, 0))
 for k in range(6):  # candil
     a = k * math.pi / 3; d('laton', .28 * math.sin(a) * 1.6, 2.72, -5.5 + .28 * math.cos(a) * 1.6, .05, .05, .05); d('foco', .45 * math.sin(a), 2.77, -5.5 + .45 * math.cos(a), .07, .12, .07, r=.03)
-esconder('vestibulo', 'vestibulo', 'Entrar al ropero', armario(-3.38, -3.4, 90), (-3.38, -3.4), 90)
+esconder('vestibulo', 'vestibulo', 'Ropero', armario(-3.38, -3.4, 90), (-3.38, -3.4), 90)
 b('madera', 3.5, 0, -2, .6, 2.35, .7, r=.03); d('hueso', 3.18, 1.7, -2, .04, .42, .42, r=.0); d('laton', 3.18, .5, -2, .03, .8, .3)
 mesa(3.4, -7.8, .6, 1.5, .85); cyl('azul', 3.4, .85, -7.8, .12, .4, .07); d('hoja2', 3.4, 1.2, -7.8, .3, .3, .3, r=.12)
 cuadro(-3.79, 1.3, -5.1, 90, m='verde'); cuadro(3.79, 1.3, -7.8, -90, m='alfombra2'); d('madera', -3.4, 0, -9.3, .35, .7, .35, r=.02); d('acero', -3.35, .4, -9.3, .05, .8, .05, rot=(8, 0, 6))
@@ -249,7 +249,7 @@ librero(-8.2, -3.7, 0, 3, 2.2, .5, True); librero(-4.42, -4.4, -90, 2.6)
 mesa(-8.5, -6.8, 2.2, 1.1); silla(-9, -7.7, 0); silla(-7.8, -5.95, 180); cyl('laton', -7.7, .78, -6.8, .09, .3, .03); d('foco', -7.7, 1.05, -6.8, .16, .14, .16, r=.06)
 for y, m, g in ((.78, 'rojo', 10), (.84, 'azul', -8), (.9, 'hueso', 22)): d(m, -9.3, y, -7, .34, .06, .24, rot=(0, g, 0))
 investigar('diario', 'biblioteca', (-8.5, .82, -6.5), 'Un diario abierto. La última línea dice: "Alguien movió el librero anoche. Yo no fui".')
-esconder('biblioteca', 'biblioteca', 'Entrar al armario', armario(-12.38, -8.4, 90), (-12.38, -8.4), 90)
+esconder('biblioteca', 'biblioteca', 'Armario', armario(-12.38, -8.4, 90), (-12.38, -8.4), 90)
 b('madera2', -12.3, 0, -2.6, .5, 1.05, .6, r=.02); d('madera', -12.25, 1.02, -2.6, .55, .05, .7, rot=(0, 0, -18))
 investigar('atril', 'biblioteca', (-12.2, 1.12, -2.6), 'Un plano de la casa. Alguien marcó con lápiz el hueco debajo de la escalera.', (.4, .03, .3))
 for x in (-7.35, -5.65): cortina(x, -9.72)
@@ -263,7 +263,7 @@ for x in (7.2, 8.5, 9.8):
     for z in (-5.95, -5.05): cyl('hueso', x, .78, z, .14, .02)
 for x in (7.8, 9.1): cyl('laton', x, .78, -5.5, .05, .22, .03); d('hueso', x, 1, -5.5, .05, .16, .05)
 investigar('invitacion', 'comedor', (6.55, .82, -5.5), 'Una invitación sin firma: "Cena a las nueve. Vengan todos, menos el relojero".')
-esconder('comedor', 'comedor', 'Meterse bajo la mesa', (8.4, .62, -4.86), (8.4, -5.5), 0, (.3, .05, .05))
+esconder('comedor', 'comedor', 'Bajo la mesa', (8.4, .62, -4.86), (8.4, -5.5), 0, (.3, .05, .05))
 b('piedra', 12.45, 0, -6.6, .8, 1.5, .5, r=.03); b('piedra', 12.45, 0, -4.4, .8, 1.5, .5, r=.03); b('piedra', 12.4, 1.5, -5.5, .95, .3, 2.9, r=.03); b('fachada', 12.6, 1.8, -5.5, .5, 1.4, 1.9); b('negro', 12.75, 0, -5.5, .2, 1.5, 1.7)
 for z, g in ((-5.75, 12), (-5.3, -14)): d('corteza', 12.35, .02, z, .55, .13, .13, rot=(0, g, 0))
 d('brasa', 12.45, .02, -5.5, .3, .05, .5); luz('chimenea', 12, .7, -5.5, True, 5, 3, 'FF8A4A', True)
@@ -285,12 +285,12 @@ for i in range(9): d('negro', -9.0, .75, 5.44 + i * .14, .14, .02, .05)
 for x, z in ((-9.2, 5.3), (-9.2, 7.1), (-10.4, 6.2)): cyl('negro', x, 0, z, .07, .62, .09)
 b('cortina', -8.15, 0, 6.0, .45, .48, .9, r=.04)
 investigar('partitura', 'musica', (-9.35, 1.03, 6.0), 'La partitura está al revés. En el margen hay una hora escrita: 11:55.', (.04, .3, .4))
-esconder('musica', 'musica', 'Entrar al estuche', armario(-12.4, 9.0, 90, 1.1, .8, 2.1, 'negro'), (-12.4, 9.0), 90)
+esconder('musica', 'musica', 'Estuche', armario(-12.4, 9.0, 90, 1.1, .8, 2.1, 'negro'), (-12.4, 9.0), 90)
 for x, z, g in ((-6.2, 4.2, 200), (-5.3, 5, 230), (-5.2, 3.3, 215)): silla(x, z, g, cojin='azul')
 b('sabana', -11.9, 0, 3, 1.4, 1, 1.2, r=.12); cyl('madera2', -6.2, 0, 8.9, .3, 1.15, .22); cyl('laton', -5.6, .02, 9.2, .32, .06, .02); cuadro(-12.79, 1.3, 7.6, 90, m='mostaza'); cortina(-9.65, 9.72); cortina(-11.35, 9.72)
 
 lampara('escalera', -1.6, 5.6, (.35, 1.71, 0)); d('madera', 1.42, .1, 2.85, .05, 1.75, 1); d('laton', 1.38, .95, 3.2, .05, .08, .08)
-esconder('escalera', 'escalera', 'Esconderse bajo la escalera', (1.36, .95, 2.85), (2.65, 2.7), -90)
+esconder('escalera', 'escalera', 'Hueco bajo la escalera', (1.36, .95, 2.85), (2.65, 2.7), -90)
 b('piedra', -3.3, 0, 9.2, .6, 1.1, .6, r=.03); d('hueso', -3.3, 1.1, 9.2, .3, .25, .3, r=.05); d('hueso', -3.3, 1.35, 9.2, .28, .34, .3, r=.13)
 b('madera', -3.55, 0, 4, .5, .45, 1.8, r=.03); d('alfombra', -3.55, .45, 4, .5, .08, 1.8, r=.03); cuadro(-3.79, 1.4, 4, 90, 1.3, 1, 'alfombra2')
 cyl('piedra', .9, 0, 9.4, .22, .45, .28); d('hoja2', .9, .42, 9.4, .6, .75, .6, r=.2)
@@ -302,7 +302,7 @@ b('acero', 12.4, 0, 9.05, .85, 1, .95, r=.03); cyl('negro', 12.3, 1, 8.85, .13, 
 b('madera', 12.68, 1.7, 3, .32, .7, 2, r=.02, solid=False)
 for x, m in ((7.6, 'hueso'), (7.95, 'hueso'), (8.6, 'azul'), (9, 'hueso')): cyl(m, x, .92, 5.35, .06, .1, .07)
 investigar('tazas', 'cocina', (8.3, .96, 5.95), 'Cuatro tazas servidas y una limpia. Uno de los invitados no quiso beber el té.')
-esconder('cocina', 'cocina', 'Entrar a la alacena', armario(4.62, 4.6, 90, 1.3, .85, 2.15, 'madera'), (4.62, 4.6), 90)
+esconder('cocina', 'cocina', 'Alacena', armario(4.62, 4.6, 90, 1.3, .85, 2.15, 'madera'), (4.62, 4.6), 90)
 b('madera2', 4.9, 0, 6.7, .7, .7, .7, r=.02); cyl('corteza', 5, 0, 2.5, .35, .85, .3, solid=True)
 for i in range(5): cyl('metal', 7.5 + i * .4, 1.95 - .05 * (i % 2), 5.6, .11 + .02 * (i % 3), .12); d('acero', 7.5 + i * .4, 2.05, 5.6, .02, .3, .02)
 d('acero', 8.3, 2.32, 5.6, 2, .04, .04)
@@ -313,8 +313,8 @@ lampara('dormitorio', -8.5, -5.5, (-6.0, -1.21, 180), flicker=True); alfombra(-9
 cama(-11.55, -5.3, 90, 1.9, 2.3, 'cortina')
 for z in (-3.7, -6.9): b('madera', -12.5, 0, z, .55, .6, .55, r=.02)
 cyl('laton', -12.5, .6, -3.7, .07, .25, .03); d('sabana', -12.5, .82, -3.7, .26, .22, .26, r=.05)
-esconder('cama', 'dormitorio', 'Meterse bajo la cama', (-11.2, .36, -4.32), (-11.5, -5.3), 90, (.3, .05, .05))
-esconder('ropero', 'dormitorio', 'Entrar al ropero', armario(-9.6, -1.65, 180, 1.6), (-9.6, -1.65), 180)
+esconder('cama', 'dormitorio', 'Bajo la cama', (-11.2, .36, -4.32), (-11.5, -5.3), 90, (.3, .05, .05))
+esconder('ropero', 'dormitorio', 'Ropero', armario(-9.6, -1.65, 180, 1.6), (-9.6, -1.65), 180)
 b('madera2', -8.5, 0, -9.5, 1.5, .8, .55, r=.02); d('laton', -8.5, .85, -9.74, .9, 1.1, .05, r=.0); d('ventana', -8.5, .92, -9.72, .76, .96, .05); silla(-8.5, -8.6, 180)
 investigar('joyero', 'dormitorio', (-8.2, .86, -9.45), 'El joyero está intacto. Quien entró no buscaba dinero.', (.32, .12, .22), 'rojo')
 b('sabana', -5.2, 0, -8.8, 1.3, .9, 1, r=.12); cuadro(-4.21, 1.3, -2.9, -90, m='verde'); cortina(-11.35, -9.72); cortina(-9.65, -9.72)
@@ -329,11 +329,11 @@ librero(-3.75, -2.6, 90, 2.2); librero(3.75, -2.6, -90, 2.2)
 for k in range(3): b('metal', 3.5, k * .42, -9.3, .65, .41, .6, r=.01); d('laton', 3.5, k * .42 + .2, -8.99, .18, .04, .03)
 for x in (1.3, 1.68, 2.06, 2.44): d('cortina', x, .05, -9.42, .4, 2.75, .14, r=.05)
 BARRERAS2 = [(1.87, -9.42)]
-esconder('cortina', 'despacho', 'Esconderse tras la cortina', (1.87, 1.0, -9.3), (1.87, -9.5), 0, (.05, .3, .05))
+esconder('cortina', 'despacho', 'Tras la cortina', (1.87, 1.0, -9.3), (1.87, -9.5), 0, (.05, .3, .05))
 d('hueso', -1.2, 1.2, -1.21, 1.5, 1, .03); d('rojo', -1.5, 1.7, -1.24, .08, .08, .03); d('azul', -.8, 1.5, -1.24, .08, .08, .03)
 
 lampara('juegos', 8.5, -5.5, (8.5, -1.21, 180), on=False); alfombra(8.5, -5.6, 4, 4, 'alfombra2', 'rojo')
-esconder('baul', 'juegos', 'Meterse en el baúl', (11.55, .55, -8.9), (12.2, -8.9), -90)
+esconder('baul', 'juegos', 'Baúl', (11.55, .55, -8.9), (12.2, -8.9), -90)
 b('rojo', 12.2, 0, -8.9, 1.1, .75, 1.6, r=.04); d('mostaza', 12.2, .75, -8.9, 1.16, .18, 1.66, r=.07)
 for z in (-9.4, -8.4): d('laton', 12.2, 0, z, 1.18, .94, .07)
 d('madera2', 7, .45, -7.6, .35, .4, .9, r=.12); d('madera2', 7, .75, -7.05, .22, .5, .28, r=.08); d('madera2', 7, 1.1, -6.92, .2, .22, .42, r=.07)
@@ -354,7 +354,7 @@ for x, m in ((-10.6, 'azul'), (-3, 'mostaza'), (4.6, 'rojo'), (10.4, 'verde')): 
 b('sabana', -12.45, 0, .25, .7, 1.1, .9, r=.12); b('madera', 12.5, 0, .25, .45, .8, 1.1, r=.02); cyl('azul', 12.5, .8, .25, .12, .3, .08)
 
 lampara('huespedes', -8.5, 5.8, (-7.55, 1.71, 0)); cama(-11.2, 8.5, 180, 1.3, 2.1, 'verde'); cama(-8.6, 8.5, 180, 1.3, 2.1, 'mostaza'); b('madera', -9.9, 0, 9.4, .6, .6, .5, r=.02)
-esconder('huespedes', 'huespedes', 'Entrar al ropero', armario(-12.38, 3, 90), (-12.38, 3), 90); alfombra(-8.4, 5, 3.4, 2, 'alfombra2')
+esconder('huespedes', 'huespedes', 'Ropero', armario(-12.38, 3, 90), (-12.38, 3), 90); alfombra(-8.4, 5, 3.4, 2, 'alfombra2')
 b('madera2', -5, 0, 9, .9, .75, .9, r=.03); d('corteza', -5, .75, 9, .7, .22, .45, r=.03); b('sabana', -5.1, 0, 2.9, 1.2, .8, 1, r=.12); cuadro(-4.21, 1.3, 3.9, -90, m='rojo')
 
 cuadro(-3.79, 1.2, 3.4, 90, 1.2, 1.4, 'verde'); cuadro(-3.79, 1.2, 8.4, 90, 1.2, 1.4, 'azul'); b('madera', -1.2, 0, 5.6, .6, .45, 2.2, r=.03); d('alfombra', -1.2, .45, 5.6, .6, .08, 2.2, r=.03)
@@ -373,7 +373,7 @@ investigar('engrane', 'taller', (12.1, .96, 5.8), 'Falta un engrane. Su forma co
 b('madera', 6.2, 0, 9.4, 2.2, 2, .6, r=.02)
 for i in range(4):
     for y in (.5, 1.15): d('hueso', 5.4 + i * .53, y, 9.08, .34, .34, .05, r=.0); d('negro', 5.4 + i * .53, y + .16, 9.05, .03, .14, .02); d('negro', 5.45 + i * .53, y + .16, 9.05, .11, .03, .02)
-esconder('reloj', 'taller', 'Entrar al reloj', armario(12.35, 2.35, -90, 1.2, .9, 2.6, 'madera'), (12.35, 2.35), -90); cyl('hueso', 11.86, 1.83, 2.35, .4, .05, rot=(0, 0, 90)); d('negro', 11.82, 1.85, 2.35, .03, .3, .04); d('negro', 11.82, 1.84, 2.25, .03, .04, .22)
+esconder('reloj', 'taller', 'Reloj', armario(12.35, 2.35, -90, 1.2, .9, 2.6, 'madera'), (12.35, 2.35), -90); cyl('hueso', 11.86, 1.83, 2.35, .4, .05, rot=(0, 0, 90)); d('negro', 11.82, 1.85, 2.35, .03, .3, .04); d('negro', 11.82, 1.84, 2.25, .03, .04, .22)
 mesa(8.3, 5.6, 1.6, 1); cyl('laton', 8.6, .78, 5.6, .2, .05); silla(8.3, 6.5, 180)
 investigar('nota', 'taller', (8.0, .82, 5.4), 'Una nota del relojero: "Todos los relojes de la casa mienten. Solo el del vestíbulo dice la verdad".')
 
@@ -408,11 +408,11 @@ def arbol(x, z, h=4.2, g=0):
 for q in ((-13, -19.5, 4.6, 0), (12.5, -20.5, 4.2, 70), (-15.8, -8, 4, 30), (16.2, -2, 4.4, 120), (-15.5, 11.8, 3.9, 200), (13.5, -13.6, 3.8, 15)): arbol(*q)
 for x, z, w, l in ((-4.6, -11, 3.4, .8), (4.9, -11, 3.8, .8), (-10.5, -11, 4, .8), (10.8, -11, 4, .8), (-8.5, -15, .9, 4), (8.5, -15, .9, 4)): b('hoja', x, 0, z, w, .85, l, r=.12)
 b('hoja2', -11.5, 0, -14.2, 2, 1.5, 1.6, r=.4); d('hoja', -12, .8, -14, 1.1, 1, 1, r=.35)
-esconder('seto', 'jardin', 'Meterse en el seto', (-10.44, .8, -14.2), (-11.5, -14.2), 90)
+esconder('seto', 'jardin', 'Seto', (-10.44, .8, -14.2), (-11.5, -14.2), 90)
 b('piedra', 10.5, 0, -17.5, 1.8, .45, .5, r=.03)
 for x, z in ((-14.5, -14.5), (-16.5, -16), (15.5, -17)): b('piedra', x, 0, z, .7, 1, .25, r=.1)
 b('madera', -9, 0, 12.9, 2, 2.1, 1.4, r=.02); d('techo', -9, 2.1, 12.8, 2.4, .14, 1.9, rot=(-8, 0, 0)); d('madera2', -9, .1, 12.17, .9, 1.8, .05)
-esconder('lenera', 'jardin', 'Entrar a la leñera', (-8.75, 1.0, 12.1), (-9, 12.9), 180)
+esconder('lenera', 'jardin', 'Leñera', (-8.75, 1.0, 12.1), (-9, 12.9), 180)
 for i in range(4):
     for k in range(4 - i): cyl('corteza', 3.4 + k * .3 + i * .15, i * .26 - .3, 12.9, .15, 1.0, rot=(90, 0, 0))
 b('corteza', 3.85, 0, 12.9, 1.2, .5, 1, r=.1); b('piedra', 14.5, 0, 6, 1.3, .8, 1.3, r=.05); d('negro', 14.5, .79, 6, .9, .02, .9)
@@ -421,6 +421,8 @@ b('corteza', 3.85, 0, 12.9, 1.2, .5, 1, r=.1); b('piedra', 14.5, 0, 6, 1.3, .8, 
 def guardar():
     for q in B: q.setdefault('hidden', False)
     ocultos = [dict(mat='madera', shape='box', pos=r3((x, PISO2 + .5, z)), size=r3((w, 1.0, l)), rot=[0, 0, 0], radius=0, solid=True, hidden=True) for x, z, w, l in BARRERAS]
+    for x, z, w, l in ((0, 14.1, 38.6, .3), (0, -24.1, 38.6, .3), (-19.1, -5, .3, 38.6), (19.1, -5, .3, 38.6)):  # nadie sale por arriba de la barda
+        ocultos.append(dict(mat='fachada', shape='box', pos=r3((x, 5, z)), size=r3((w, 10, l)), rot=[0, 0, 0], radius=0, solid=True, hidden=True))
     for x, z, w, l, h in BAJO:
         y = min((0, PISO2), key=lambda f: min(abs(q['pos'][1] - f - h - .06) + abs(q['pos'][0] - x) + abs(q['pos'][2] - z) for q in B))
         ocultos.append(dict(mat='madera', shape='box', pos=r3((x, y + h / 2, z)), size=r3((w, h, l)), rot=[0, 0, 0], radius=0, solid=True, hidden=True))

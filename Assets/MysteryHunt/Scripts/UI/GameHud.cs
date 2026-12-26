@@ -77,7 +77,7 @@ namespace MysteryHunt.UI
                 runButton.SetActiveState(runActive);
             };
 
-            useButton = TouchButton.Create("Usar", parent, new Vector2(-168f, 196f), 134f, 24, UiKit.Mint, UiKit.Ink);
+            useButton = TouchButton.Create("Usar", parent, new Vector2(-168f, 196f), 134f, 22, UiKit.Mint, UiKit.Ink);
             useButton.Pressed += delegate { useQueued = true; };
             useButton.SetVisible(false);
 

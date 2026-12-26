@@ -2,7 +2,12 @@
 
 Juego 3D de misterio para Android. Unity 6.3 LTS (6000.3.30f1), C#, URP.
 
-**Estado: Fase 1 escrita, pendiente de compilar en Unity.** Personaje, cámara en tercera persona, controles táctiles y patio de entrenamiento.
+**Estado: Fases 1 y 2 escritas, pendientes de generar el APK y probarlo en un teléfono.**
+
+- Fase 1: personaje, cámara en tercera persona, controles táctiles y patio de entrenamiento.
+- Fase 2: mansión abandonada de dos pisos, con 12 habitaciones y dos pasillos, jardín, 14 escondites y 11 rastros en 7 zonas de investigación.
+
+Al abrir el juego se elige el mapa. El botón **Mapas** regresa a esa pantalla.
 
 ## Qué está probado y qué no
 
@@ -10,7 +15,9 @@ Juego 3D de misterio para Android. Unity 6.3 LTS (6000.3.30f1), C#, URP.
 |---|---|
 | Reglas de movimiento, salto, resistencia, animación, mallas 3D, órbita de cámara y metas (`Scripts/Core`) | Ejecutadas y probadas fuera de Unity, traduciendo el mismo código C# a TypeScript |
 | Mapa: aparición, puerta, escalera, cajas, pasillo y las 4 pistas alcanzables | Recorrido completo simulado |
-| Capa de Unity (`Gameplay`, `UI`, `App`, `Editor`) | Revisada, **sin compilar todavía** |
+| Reglas de escondites, zonas, investigación y metas | Pruebas automáticas ejecutadas en C# |
+| Mansión: todas las zonas, puertas, escondites, interruptores y rastros se alcanzan | Recorrido simulado con el tamaño real del personaje (`Herramientas/Mapas/recorrer.py`) |
+| Capa de Unity (`Gameplay`, `UI`, `App`, `Editor`) | Compila contra las librerías de Unity 6000.3.30f1 (**Actions > Revisar código**). URP y el sistema de entrada se revisan con declaraciones mínimas. **Sin ejecutar todavía** |
 | APK en un teléfono real | **Sin probar todavía** |
 
 ## Opción A: APK desde GitHub, sin dejar Unity abierto en tu computadora
@@ -52,5 +59,15 @@ Android 8.0 o posterior. Abre el APK y permite instalar desde esa fuente. Los AP
 - [ ] Abrir y cerrar la puerta, encender la luz y recoger las 4 pistas
 - [ ] FPS (arriba a la derecha) en un equipo modesto durante 5 minutos
 - [ ] Recibir una llamada o cambiar de app y volver: el personaje no se queda caminando
+
+## Qué revisar en el teléfono para cerrar la Fase 2
+
+- [ ] Elegir la mansión, entrar y recorrer los dos pisos; subir y bajar la escalera
+- [ ] Abrir puertas en los dos sentidos y encontrar el librero que se mueve
+- [ ] Ocultarse, mirar alrededor y salir en varios escondites
+- [ ] Investigar: la barra avanza quieto y se cancela al caminar; la nota alcanza a leerse
+- [ ] La cámara no atraviesa muros en los pasillos ni en la escalera
+- [ ] FPS en la mansión durante 5 minutos
+- [ ] Volver con **Mapas** y entrar al patio: debe seguir igual
 
 Más detalle en `Documentacion/ARQUITECTURA.md`.

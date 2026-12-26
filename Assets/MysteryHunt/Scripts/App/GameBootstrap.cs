@@ -156,6 +156,7 @@ namespace MysteryHunt.App
         {
             sounds.PlayHide();
             if (!hidden) return;
+            hud.ShowNote("Escondido", spot.Definition.text + ". Desliza el dedo para vigilar. Toca Salir para volver.");
             if (exploration != null) exploration.HidOnce = true;
             // La vista arranca hacia afuera del escondite; el jugador puede girarla.
             rig.Orbit.Yaw = spot.Definition.yaw;

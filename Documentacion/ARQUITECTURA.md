@@ -27,12 +27,20 @@ En línea, el teléfono enviará comandos y no posiciones. El servidor ejecuta l
 
 | Fase | Qué se agrega | Qué se reutiliza |
 |---|---|---|
-| 2. Mansión | `Resources/Mapas/mansion.json` y tipos nuevos de objeto (escondite) en `MapView` | `MapView`, colisiones, luces |
+| 2. Mansión (hecha) | `Resources/Mapas/mansion.json`, zonas, y objetos `hide` (escondite) e `inspect` (rastro) en `MapView` | `MapView`, colisiones, luces |
 | 3. Roles | Reglas de ronda en `Core` (roles, cronómetro, victoria) y bots como `ICommandSource` | `PlayerAvatar`, `InteractionRules` |
 | 4. En línea | Red que implementa `ICommandSource` en el servidor; predicción y corrección en el cliente | `PlayerCommand`, `LocomotionSimulator` |
 | 5. Menús | Pantallas con `UiKit`; personalización con `CharacterView.SetOutfit` | atuendos y accesorios del JSON |
 | 6. Rendimiento | Medición en equipos reales, niveles de detalle | `QualityTuner` |
 | 7. APK final | Llave de firma propia y versión sin modo de desarrollo | `BuildAndroid` |
+
+## Fase 2: escondites, zonas e investigación
+
+- **Mapa:** `mansion.json` lo genera `Herramientas/Mapas/mansion.py`. Para cambiar la casa se edita ese archivo y se vuelve a correr; después, `recorrer.py mansion` confirma que todo se alcanza.
+- **Zonas:** cada habitación es una zona con nombre. Un objeto con `zone` solo se usa desde ella, así nadie lo alcanza a través de una pared.
+- **Escondites:** `HidingRules` decide cuándo se entra y se sale. Mientras tanto el comando se limita a mirar, y el cuerpo no se dibuja ni choca. Cabe un jugador por escondite.
+- **Investigación:** `InvestigationState` exige quedarse quieto y cerca. En la Fase 3 el asesino podrá aprovechar ese momento.
+- Las tres reglas viven en `Core`: las usarán igual los bots y el servidor.
 
 ## Decisión pendiente para la Fase 4
 
@@ -41,6 +49,7 @@ En línea, el teléfono enviará comandos y no posiciones. El servidor ejecuta l
 ## Rendimiento
 
 - Personaje: unos 4,600 triángulos sin accesorios. Patio: unos 8,800.
+- Mansión: unos 50,000 triángulos en total y 270 grupos de dibujo antes de descartar lo que no se ve; 20 luces sin sombra. Falta medirla en un teléfono.
 - La geometría se junta por material y zona; las mallas y los materiales se comparten entre personajes.
 - Texturas y sonidos se generan por código.
 - `QualityTuner` elige nivel según la memoria y baja la resolución del 3D (no la interfaz) si no llega a 48 FPS.
