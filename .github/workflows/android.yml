@@ -1,0 +1,72 @@
+name: Probar y generar APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['Assets/**', 'Packages/**', 'ProjectSettings/**', '.github/workflows/android.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Debe coincidir con ProjectSettings/ProjectVersion.txt
+  IMAGEN_UNITY: unityci/editor:ubuntu-6000.3.30f1-android-4
+  UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+  UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+  UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Liberar espacio
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - uses: actions/checkout@v4
+
+      - name: Revisar secretos
+        run: |
+          for s in UNITY_LICENSE UNITY_EMAIL UNITY_PASSWORD; do
+            if [ -z "${!s}" ]; then echo "::error::Falta el secreto $s (Settings > Secrets and variables > Actions)"; exit 1; fi
+          done
+
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-Android-
+
+      - name: Pruebas
+        uses: game-ci/unity-test-runner@v4
+        with:
+          customImage: ${{ env.IMAGEN_UNITY }}
+          testMode: editmode
+          artifactsPath: artifacts
+
+      - name: APK
+        uses: game-ci/unity-builder@v4
+        with:
+          customImage: ${{ env.IMAGEN_UNITY }}
+          targetPlatform: Android
+          buildName: MysteryHunt
+          buildMethod: MysteryHunt.EditorTools.BuildAndroid.BuildFromCommandLine
+          versioning: None
+          allowDirtyBuild: true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MysteryHunt-APK
+          path: build/Android/*.apk
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados-pruebas
+          path: artifacts

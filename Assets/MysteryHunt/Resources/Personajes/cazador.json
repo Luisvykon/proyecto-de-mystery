@@ -1,0 +1,1508 @@
+{
+ "id": "cazador",
+ "joints": [
+  {
+   "name": "cadera",
+   "parent": -1,
+   "pos": [
+    0,
+    0.74,
+    0
+   ]
+  },
+  {
+   "name": "torso",
+   "parent": 0,
+   "pos": [
+    0,
+    0.08,
+    0
+   ]
+  },
+  {
+   "name": "cabeza",
+   "parent": 1,
+   "pos": [
+    0,
+    0.55,
+    0
+   ]
+  },
+  {
+   "name": "brazoI",
+   "parent": 1,
+   "pos": [
+    -0.29,
+    0.46,
+    0
+   ]
+  },
+  {
+   "name": "antebrazoI",
+   "parent": 3,
+   "pos": [
+    0,
+    -0.25,
+    0
+   ]
+  },
+  {
+   "name": "brazoD",
+   "parent": 1,
+   "pos": [
+    0.29,
+    0.46,
+    0
+   ]
+  },
+  {
+   "name": "antebrazoD",
+   "parent": 5,
+   "pos": [
+    0,
+    -0.25,
+    0
+   ]
+  },
+  {
+   "name": "piernaI",
+   "parent": 0,
+   "pos": [
+    -0.115,
+    -0.02,
+    0
+   ]
+  },
+  {
+   "name": "espinillaI",
+   "parent": 7,
+   "pos": [
+    0,
+    -0.33,
+    0
+   ]
+  },
+  {
+   "name": "piernaD",
+   "parent": 0,
+   "pos": [
+    0.115,
+    -0.02,
+    0
+   ]
+  },
+  {
+   "name": "espinillaD",
+   "parent": 9,
+   "pos": [
+    0,
+    -0.33,
+    0
+   ]
+  }
+ ],
+ "pieces": [
+  {
+   "joint": 0,
+   "shape": "box",
+   "slot": "pantalon",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    0.38,
+    0.22,
+    0.27
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.08
+  },
+  {
+   "joint": 1,
+   "shape": "box",
+   "slot": "ropa",
+   "pos": [
+    0,
+    0.27,
+    0
+   ],
+   "size": [
+    0.47,
+    0.52,
+    0.31
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.11
+  },
+  {
+   "joint": 0,
+   "shape": "box",
+   "slot": "ropa",
+   "pos": [
+    0,
+    -0.03,
+    0
+   ],
+   "size": [
+    0.44,
+    0.24,
+    0.33
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.07
+  },
+  {
+   "joint": 0,
+   "shape": "box",
+   "slot": "acento",
+   "pos": [
+    0,
+    0.095,
+    0
+   ],
+   "size": [
+    0.455,
+    0.06,
+    0.335
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.025
+  },
+  {
+   "joint": 0,
+   "shape": "box",
+   "slot": "ojos",
+   "pos": [
+    0,
+    0.095,
+    0.165
+   ],
+   "size": [
+    0.09,
+    0.075,
+    0.03
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.012
+  },
+  {
+   "joint": 1,
+   "shape": "box",
+   "slot": "acento",
+   "pos": [
+    0,
+    0.51,
+    0.01
+   ],
+   "size": [
+    0.3,
+    0.1,
+    0.27
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.045
+  },
+  {
+   "joint": 1,
+   "shape": "box",
+   "slot": "acento",
+   "pos": [
+    -0.075,
+    0.4,
+    0.148
+   ],
+   "size": [
+    0.055,
+    0.2,
+    0.03
+   ],
+   "rot": [
+    0,
+    0,
+    24
+   ],
+   "radius": 0.012
+  },
+  {
+   "joint": 1,
+   "shape": "box",
+   "slot": "acento",
+   "pos": [
+    0.075,
+    0.4,
+    0.148
+   ],
+   "size": [
+    0.055,
+    0.2,
+    0.03
+   ],
+   "rot": [
+    0,
+    0,
+    -24
+   ],
+   "radius": 0.012
+  },
+  {
+   "joint": 1,
+   "shape": "box",
+   "slot": "ojos",
+   "pos": [
+    0,
+    0.24,
+    0.155
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.02
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.01
+  },
+  {
+   "joint": 1,
+   "shape": "box",
+   "slot": "ojos",
+   "pos": [
+    0,
+    0.15,
+    0.155
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.02
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.01
+  },
+  {
+   "joint": 2,
+   "shape": "box",
+   "slot": "piel",
+   "pos": [
+    0,
+    0.25,
+    0
+   ],
+   "size": [
+    0.5,
+    0.46,
+    0.46
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.18
+  },
+  {
+   "joint": 2,
+   "shape": "box",
+   "slot": "piel",
+   "pos": [
+    -0.25,
+    0.23,
+    0
+   ],
+   "size": [
+    0.07,
+    0.12,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.034
+  },
+  {
+   "joint": 2,
+   "shape": "box",
+   "slot": "piel",
+   "pos": [
+    0.25,
+    0.23,
+    0
+   ],
+   "size": [
+    0.07,
+    0.12,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.034
+  },
+  {
+   "joint": 2,
+   "shape": "box",
+   "slot": "piel",
+   "pos": [
+    0,
+    0.2,
+    0.235
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.024
+  },
+  {
+   "joint": 2,
+   "shape": "box",
+   "slot": "ojos",
+   "pos": [
+    -0.105,
+    0.265,
+    0.222
+   ],
+   "size": [
+    0.062,
+    0.105,
+    0.03
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.014
+  },
+  {
+   "joint": 2,
+   "shape": "box",
+   "slot": "ojos",
+   "pos": [
+    0.105,
+    0.265,
+    0.222
+   ],
+   "size": [
+    0.062,
+    0.105,
+    0.03
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.014
+  },
+  {
+   "joint": 2,
+   "shape": "box",
+   "slot": "pelo",
+   "pos": [
+    -0.105,
+    0.35,
+    0.222
+   ],
+   "size": [
+    0.1,
+    0.026,
+    0.03
+   ],
+   "rot": [
+    0,
+    0,
+    7
+   ],
+   "radius": 0.01
+  },
+  {
+   "joint": 2,
+   "shape": "box",
+   "slot": "pelo",
+   "pos": [
+    0.105,
+    0.35,
+    0.222
+   ],
+   "size": [
+    0.1,
+    0.026,
+    0.03
+   ],
+   "rot": [
+    0,
+    0,
+    -7
+   ],
+   "radius": 0.01
+  },
+  {
+   "joint": 2,
+   "shape": "box",
+   "slot": "ojos",
+   "pos": [
+    0,
+    0.125,
+    0.222
+   ],
+   "size": [
+    0.1,
+    0.02,
+    0.02
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.008
+  },
+  {
+   "joint": 2,
+   "shape": "box",
+   "slot": "ojos",
+   "pos": [
+    -0.058,
+    0.136,
+    0.22
+   ],
+   "size": [
+    0.03,
+    0.02,
+    0.02
+   ],
+   "rot": [
+    0,
+    0,
+    -35
+   ],
+   "radius": 0.008
+  },
+  {
+   "joint": 2,
+   "shape": "box",
+   "slot": "ojos",
+   "pos": [
+    0.058,
+    0.136,
+    0.22
+   ],
+   "size": [
+    0.03,
+    0.02,
+    0.02
+   ],
+   "rot": [
+    0,
+    0,
+    35
+   ],
+   "radius": 0.008
+  },
+  {
+   "joint": 2,
+   "shape": "box",
+   "slot": "pelo",
+   "pos": [
+    0,
+    0.36,
+    -0.045
+   ],
+   "size": [
+    0.53,
+    0.3,
+    0.44
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.15
+  },
+  {
+   "joint": 2,
+   "shape": "box",
+   "slot": "pelo",
+   "pos": [
+    0,
+    0.22,
+    -0.14
+   ],
+   "size": [
+    0.51,
+    0.32,
+    0.24
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.11
+  },
+  {
+   "joint": 3,
+   "shape": "box",
+   "slot": "ropa",
+   "pos": [
+    0,
+    -0.11,
+    0
+   ],
+   "size": [
+    0.17,
+    0.31,
+    0.18
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.08
+  },
+  {
+   "joint": 4,
+   "shape": "box",
+   "slot": "ropa",
+   "pos": [
+    0,
+    -0.08,
+    0
+   ],
+   "size": [
+    0.15,
+    0.22,
+    0.16
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.065
+  },
+  {
+   "joint": 4,
+   "shape": "box",
+   "slot": "acento",
+   "pos": [
+    0,
+    -0.18,
+    0
+   ],
+   "size": [
+    0.165,
+    0.05,
+    0.175
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.024
+  },
+  {
+   "joint": 4,
+   "shape": "box",
+   "slot": "piel",
+   "pos": [
+    0,
+    -0.25,
+    0
+   ],
+   "size": [
+    0.14,
+    0.14,
+    0.14
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.07
+  },
+  {
+   "joint": 5,
+   "shape": "box",
+   "slot": "ropa",
+   "pos": [
+    0,
+    -0.11,
+    0
+   ],
+   "size": [
+    0.17,
+    0.31,
+    0.18
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.08
+  },
+  {
+   "joint": 6,
+   "shape": "box",
+   "slot": "ropa",
+   "pos": [
+    0,
+    -0.08,
+    0
+   ],
+   "size": [
+    0.15,
+    0.22,
+    0.16
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.065
+  },
+  {
+   "joint": 6,
+   "shape": "box",
+   "slot": "acento",
+   "pos": [
+    0,
+    -0.18,
+    0
+   ],
+   "size": [
+    0.165,
+    0.05,
+    0.175
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.024
+  },
+  {
+   "joint": 6,
+   "shape": "box",
+   "slot": "piel",
+   "pos": [
+    0,
+    -0.25,
+    0
+   ],
+   "size": [
+    0.14,
+    0.14,
+    0.14
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.07
+  },
+  {
+   "joint": 7,
+   "shape": "box",
+   "slot": "pantalon",
+   "pos": [
+    0,
+    -0.16,
+    0
+   ],
+   "size": [
+    0.19,
+    0.38,
+    0.21
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.08
+  },
+  {
+   "joint": 8,
+   "shape": "box",
+   "slot": "pantalon",
+   "pos": [
+    0,
+    -0.12,
+    0
+   ],
+   "size": [
+    0.17,
+    0.28,
+    0.19
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.07
+  },
+  {
+   "joint": 8,
+   "shape": "box",
+   "slot": "zapatos",
+   "pos": [
+    0,
+    -0.31,
+    0.035
+   ],
+   "size": [
+    0.2,
+    0.13,
+    0.31
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.055
+  },
+  {
+   "joint": 8,
+   "shape": "box",
+   "slot": "acento",
+   "pos": [
+    0,
+    -0.355,
+    0.035
+   ],
+   "size": [
+    0.206,
+    0.035,
+    0.316
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.015
+  },
+  {
+   "joint": 9,
+   "shape": "box",
+   "slot": "pantalon",
+   "pos": [
+    0,
+    -0.16,
+    0
+   ],
+   "size": [
+    0.19,
+    0.38,
+    0.21
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.08
+  },
+  {
+   "joint": 10,
+   "shape": "box",
+   "slot": "pantalon",
+   "pos": [
+    0,
+    -0.12,
+    0
+   ],
+   "size": [
+    0.17,
+    0.28,
+    0.19
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.07
+  },
+  {
+   "joint": 10,
+   "shape": "box",
+   "slot": "zapatos",
+   "pos": [
+    0,
+    -0.31,
+    0.035
+   ],
+   "size": [
+    0.2,
+    0.13,
+    0.31
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.055
+  },
+  {
+   "joint": 10,
+   "shape": "box",
+   "slot": "acento",
+   "pos": [
+    0,
+    -0.355,
+    0.035
+   ],
+   "size": [
+    0.206,
+    0.035,
+    0.316
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.015
+  }
+ ],
+ "accessories": [
+  {
+   "id": "sombrero",
+   "pieces": [
+    {
+     "joint": 2,
+     "shape": "cyl",
+     "slot": "ropa",
+     "pos": [
+      0,
+      0.43,
+      0
+     ],
+     "size": [
+      0.41,
+      0.035,
+      0.39
+     ],
+     "rot": [
+      -4,
+      0,
+      0
+     ],
+     "radius": 0
+    },
+    {
+     "joint": 2,
+     "shape": "cyl",
+     "slot": "ropa",
+     "pos": [
+      0,
+      0.55,
+      -0.01
+     ],
+     "size": [
+      0.275,
+      0.22,
+      0.23
+     ],
+     "rot": [
+      -4,
+      0,
+      0
+     ],
+     "radius": 0
+    },
+    {
+     "joint": 2,
+     "shape": "cyl",
+     "slot": "acento",
+     "pos": [
+      0,
+      0.475,
+      -0.005
+     ],
+     "size": [
+      0.281,
+      0.065,
+      0.272
+     ],
+     "rot": [
+      -4,
+      0,
+      0
+     ],
+     "radius": 0
+    }
+   ]
+  },
+  {
+   "id": "boina",
+   "pieces": [
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "acento",
+     "pos": [
+      0.04,
+      0.5,
+      -0.02
+     ],
+     "size": [
+      0.56,
+      0.15,
+      0.52
+     ],
+     "rot": [
+      0,
+      0,
+      -9
+     ],
+     "radius": 0.074
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "acento",
+     "pos": [
+      0.05,
+      0.585,
+      -0.02
+     ],
+     "size": [
+      0.04,
+      0.06,
+      0.04
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.018
+    }
+   ]
+  },
+  {
+   "id": "bufanda",
+   "pieces": [
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "acento",
+     "pos": [
+      0,
+      0.535,
+      0.01
+     ],
+     "size": [
+      0.4,
+      0.13,
+      0.37
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.06
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "acento",
+     "pos": [
+      0.1,
+      0.38,
+      0.19
+     ],
+     "size": [
+      0.11,
+      0.28,
+      0.05
+     ],
+     "rot": [
+      -4,
+      0,
+      5
+     ],
+     "radius": 0.022
+    }
+   ]
+  },
+  {
+   "id": "lentes",
+   "pieces": [
+    {
+     "joint": 2,
+     "shape": "cyl",
+     "slot": "acento",
+     "pos": [
+      -0.11,
+      0.265,
+      0.245
+     ],
+     "size": [
+      0.085,
+      0.03,
+      0.085
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "radius": 0
+    },
+    {
+     "joint": 2,
+     "shape": "cyl",
+     "slot": "acento",
+     "pos": [
+      0.11,
+      0.265,
+      0.245
+     ],
+     "size": [
+      0.085,
+      0.03,
+      0.085
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "radius": 0
+    },
+    {
+     "joint": 2,
+     "shape": "cyl",
+     "slot": "ojos",
+     "pos": [
+      -0.11,
+      0.265,
+      0.25
+     ],
+     "size": [
+      0.066,
+      0.03,
+      0.066
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "radius": 0
+    },
+    {
+     "joint": 2,
+     "shape": "cyl",
+     "slot": "ojos",
+     "pos": [
+      0.11,
+      0.265,
+      0.25
+     ],
+     "size": [
+      0.066,
+      0.03,
+      0.066
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "radius": 0
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "acento",
+     "pos": [
+      0,
+      0.275,
+      0.25
+     ],
+     "size": [
+      0.07,
+      0.022,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.008
+    }
+   ]
+  },
+  {
+   "id": "mochila",
+   "pieces": [
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "acento",
+     "pos": [
+      0,
+      0.27,
+      -0.23
+     ],
+     "size": [
+      0.36,
+      0.4,
+      0.18
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.07
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "zapatos",
+     "pos": [
+      0,
+      0.18,
+      -0.32
+     ],
+     "size": [
+      0.24,
+      0.16,
+      0.06
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.025
+    }
+   ]
+  },
+  {
+   "id": "audifonos",
+   "pieces": [
+    {
+     "joint": 2,
+     "shape": "cyl",
+     "slot": "acento",
+     "pos": [
+      -0.285,
+      0.25,
+      0
+     ],
+     "size": [
+      0.105,
+      0.07,
+      0.095
+     ],
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "radius": 0
+    },
+    {
+     "joint": 2,
+     "shape": "cyl",
+     "slot": "acento",
+     "pos": [
+      0.285,
+      0.25,
+      0
+     ],
+     "size": [
+      0.095,
+      0.07,
+      0.105
+     ],
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "radius": 0
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "acento",
+     "pos": [
+      0,
+      0.525,
+      0
+     ],
+     "size": [
+      0.5,
+      0.045,
+      0.08
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.02
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "acento",
+     "pos": [
+      -0.27,
+      0.41,
+      0
+     ],
+     "size": [
+      0.045,
+      0.27,
+      0.075
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.02
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "acento",
+     "pos": [
+      0.27,
+      0.41,
+      0
+     ],
+     "size": [
+      0.045,
+      0.27,
+      0.075
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.02
+    }
+   ]
+  }
+ ],
+ "outfits": [
+  {
+   "id": "detective",
+   "nombre": "Detective",
+   "accessories": [
+    "sombrero"
+   ],
+   "colors": [
+    {
+     "slot": "piel",
+     "color": "E0A47C"
+    },
+    {
+     "slot": "ropa",
+     "color": "2F5D73"
+    },
+    {
+     "slot": "acento",
+     "color": "F2B33D"
+    },
+    {
+     "slot": "pantalon",
+     "color": "26313F"
+    },
+    {
+     "slot": "zapatos",
+     "color": "5A3A28"
+    },
+    {
+     "slot": "pelo",
+     "color": "3A241B"
+    },
+    {
+     "slot": "ojos",
+     "color": "1B1A22"
+    }
+   ]
+  },
+  {
+   "id": "mensajera",
+   "nombre": "Mensajera",
+   "accessories": [
+    "boina",
+    "mochila"
+   ],
+   "colors": [
+    {
+     "slot": "piel",
+     "color": "8D5A3C"
+    },
+    {
+     "slot": "ropa",
+     "color": "D9583F"
+    },
+    {
+     "slot": "acento",
+     "color": "F4E3C1"
+    },
+    {
+     "slot": "pantalon",
+     "color": "3D4A66"
+    },
+    {
+     "slot": "zapatos",
+     "color": "2B2530"
+    },
+    {
+     "slot": "pelo",
+     "color": "1F1614"
+    },
+    {
+     "slot": "ojos",
+     "color": "15131A"
+    }
+   ]
+  },
+  {
+   "id": "botanico",
+   "nombre": "Botánico",
+   "accessories": [
+    "bufanda",
+    "lentes"
+   ],
+   "colors": [
+    {
+     "slot": "piel",
+     "color": "F0C3A0"
+    },
+    {
+     "slot": "ropa",
+     "color": "4F8A5B"
+    },
+    {
+     "slot": "acento",
+     "color": "E9D27A"
+    },
+    {
+     "slot": "pantalon",
+     "color": "5B4636"
+    },
+    {
+     "slot": "zapatos",
+     "color": "37291F"
+    },
+    {
+     "slot": "pelo",
+     "color": "B5562B"
+    },
+    {
+     "slot": "ojos",
+     "color": "1B1A22"
+    }
+   ]
+  },
+  {
+   "id": "nocturna",
+   "nombre": "Nocturna",
+   "accessories": [
+    "audifonos"
+   ],
+   "colors": [
+    {
+     "slot": "piel",
+     "color": "C68660"
+    },
+    {
+     "slot": "ropa",
+     "color": "6A4C93"
+    },
+    {
+     "slot": "acento",
+     "color": "5FD3C6"
+    },
+    {
+     "slot": "pantalon",
+     "color": "22223A"
+    },
+    {
+     "slot": "zapatos",
+     "color": "E8E6F0"
+    },
+    {
+     "slot": "pelo",
+     "color": "2A1A3E"
+    },
+    {
+     "slot": "ojos",
+     "color": "15131A"
+    }
+   ]
+  }
+ ]
+}

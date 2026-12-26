@@ -1,0 +1,80 @@
+using System;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace MysteryHunt.UI
+{
+    /// <summary>Botón redondo que responde al tocar, no al soltar: menos retraso para saltar.</summary>
+    public sealed class TouchButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+    {
+        private Image face;
+        private Text label;
+        private Color normalFace;
+        private Color normalText;
+        private bool pressed;
+        private bool active;
+
+        public event Action Pressed;
+
+        public static TouchButton Create(string text, Transform parent, Vector2 position, float size, int fontSize, Color faceColor, Color textColor)
+        {
+            Image image = UiKit.CreateImage("Boton_" + text, parent, UiKit.Disc, faceColor);
+            image.raycastTarget = true;
+            UiKit.Place(image.rectTransform, new Vector2(1f, 0f), position, Vector2.one * size);
+
+            TouchButton button = image.gameObject.AddComponent<TouchButton>();
+            button.face = image;
+            button.normalFace = faceColor;
+            button.normalText = textColor;
+            button.label = UiKit.CreateText("Texto", image.transform, fontSize, textColor, TextAnchor.MiddleCenter);
+            UiKit.Stretch(button.label.rectTransform);
+            button.label.rectTransform.offsetMin = Vector2.one * 10f;
+            button.label.rectTransform.offsetMax = Vector2.one * -10f;
+            button.SetText(text);
+            return button;
+        }
+
+        public void SetText(string text)
+        {
+            if (label.text != text) label.text = text;
+        }
+
+        public void SetActiveState(bool value)
+        {
+            active = value;
+            Refresh();
+        }
+
+        public void SetVisible(bool value)
+        {
+            if (gameObject.activeSelf != value) gameObject.SetActive(value);
+        }
+
+        public void OnPointerDown(PointerEventData data)
+        {
+            pressed = true;
+            Refresh();
+            if (Pressed != null) Pressed();
+        }
+
+        public void OnPointerUp(PointerEventData data)
+        {
+            pressed = false;
+            Refresh();
+        }
+
+        private void OnDisable()
+        {
+            pressed = false;
+            if (face != null) Refresh();
+        }
+
+        private void Refresh()
+        {
+            bool lit = pressed || active;
+            face.color = lit ? UiKit.Mustard : normalFace;
+            label.color = lit ? UiKit.Ink : normalText;
+        }
+    }
+}

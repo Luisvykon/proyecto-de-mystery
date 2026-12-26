@@ -1,0 +1,50 @@
+# Arquitectura
+
+## Idea central
+
+El personaje solo obedece a un `PlayerCommand` por tick (50 por segundo): palanca, giro de cámara y botones. No sabe quién lo envía.
+
+```
+Pantalla táctil ─┐
+Bot (Fase 3) ────┼─> PlayerCommand ─> LocomotionSimulator ─> CharacterController ─> CharacterView
+Red (Fase 4) ────┘                    (reglas, sin Unity)     (colisiones)          (solo dibujo)
+```
+
+En línea, el teléfono enviará comandos y no posiciones. El servidor ejecuta las mismas reglas y decide el resultado.
+
+## Módulos
+
+| Carpeta | Responsabilidad | Depende de |
+|---|---|---|
+| `Scripts/Core` | Reglas, datos, animación y generación de mallas. Sin Unity | nada |
+| `Scripts/Gameplay` | Personaje, mapa, cámara, objetos, sonido, calidad | Core |
+| `Scripts/UI` | Palanca, botones, HUD | Core, Gameplay |
+| `Scripts/App` | Arranque: une las piezas | todos |
+| `Scripts/Editor` | Configuración del proyecto y APK | todos |
+| `Resources/Mapas`, `Resources/Personajes` | Contenido en JSON | |
+
+## Dónde entra cada fase
+
+| Fase | Qué se agrega | Qué se reutiliza |
+|---|---|---|
+| 2. Mansión | `Resources/Mapas/mansion.json` y tipos nuevos de objeto (escondite) en `MapView` | `MapView`, colisiones, luces |
+| 3. Roles | Reglas de ronda en `Core` (roles, cronómetro, victoria) y bots como `ICommandSource` | `PlayerAvatar`, `InteractionRules` |
+| 4. En línea | Red que implementa `ICommandSource` en el servidor; predicción y corrección en el cliente | `PlayerCommand`, `LocomotionSimulator` |
+| 5. Menús | Pantallas con `UiKit`; personalización con `CharacterView.SetOutfit` | atuendos y accesorios del JSON |
+| 6. Rendimiento | Medición en equipos reales, niveles de detalle | `QualityTuner` |
+| 7. APK final | Llave de firma propia y versión sin modo de desarrollo | `BuildAndroid` |
+
+## Decisión pendiente para la Fase 4
+
+"Evitar trampas" y "gratis" chocan entre sí. Si el teléfono de un jugador hace de anfitrión, ese jugador puede ver los roles y alterar resultados. Un servidor autoritativo de verdad necesita un servidor dedicado encendido, que normalmente tiene costo. No se contratará nada sin autorización.
+
+## Rendimiento
+
+- Personaje: unos 4,600 triángulos sin accesorios. Patio: unos 8,800.
+- La geometría se junta por material y zona; las mallas y los materiales se comparten entre personajes.
+- Texturas y sonidos se generan por código.
+- `QualityTuner` elige nivel según la memoria y baja la resolución del 3D (no la interfaz) si no llega a 48 FPS.
+
+## Recursos
+
+Modelos, mapa, texturas y sonidos son originales de este proyecto. Tipografía: Bricolage Grotesque, licencia SIL OFL 1.1 (incluida en `Resources/Fonts`).

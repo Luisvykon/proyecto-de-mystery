@@ -1,0 +1,146 @@
+using System.Collections.Generic;
+using MysteryHunt.Core;
+using UnityEngine;
+
+namespace MysteryHunt.Gameplay
+{
+    /// <summary>
+    /// Cuerpo visible del personaje: huesos, piezas de color y animación. No decide nada del juego.
+    /// SetOutfit cambia ropa y accesorios en caliente; el inventario de la Fase 5 solo tendrá que llamarlo.
+    /// </summary>
+    public sealed class CharacterView : MonoBehaviour
+    {
+        // Las mallas se comparten entre todos los personajes con el mismo atuendo.
+        private static readonly Dictionary<string, Mesh> MeshCache = new Dictionary<string, Mesh>();
+
+        private readonly CharacterPoser poser = new CharacterPoser();
+        private readonly List<Renderer> renderers = new List<Renderer>();
+        private CharacterDefinition definition;
+        private Transform[] bones;
+        private Vector3 hipsRest;
+        private bool visible = true;
+
+        public bool FootstepThisFrame { get { return poser.Footstep; } }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetCache()
+        {
+            MeshCache.Clear();
+        }
+
+        public static CharacterView Create(string name, CharacterDefinition definition, string outfitId)
+        {
+            GameObject go = new GameObject(name);
+            CharacterView view = go.AddComponent<CharacterView>();
+            view.definition = definition;
+            view.BuildBones();
+            view.SetOutfit(outfitId);
+            return view;
+        }
+
+        private void BuildBones()
+        {
+            bones = new Transform[definition.joints.Length];
+            for (int i = 0; i < bones.Length; i++)
+            {
+                JointDefinition joint = definition.joints[i];
+                Transform bone = new GameObject(joint.name).transform;
+                bone.SetParent(joint.parent < 0 ? transform : bones[joint.parent], false);
+                bone.localPosition = GameContent.ToVector(joint.pos);
+                bones[i] = bone;
+            }
+            hipsRest = bones[BodyJoint.Hips].localPosition;
+        }
+
+        public void SetOutfit(string outfitId)
+        {
+            foreach (Renderer old in renderers) Destroy(old.gameObject);
+            renderers.Clear();
+
+            OutfitDefinition outfit = FindOutfit(outfitId);
+            Dictionary<string, List<PieceDefinition>> groups = new Dictionary<string, List<PieceDefinition>>();
+            GroupPieces(definition.pieces, groups);
+            foreach (AccessoryDefinition accessory in definition.accessories)
+            {
+                if (System.Array.IndexOf(outfit.accessories, accessory.id) >= 0) GroupPieces(accessory.pieces, groups);
+            }
+
+            foreach (KeyValuePair<string, List<PieceDefinition>> group in groups)
+            {
+                PieceDefinition first = group.Value[0];
+                string key = definition.id + "|" + outfit.id + "|" + group.Key;
+                Mesh mesh;
+                if (!MeshCache.TryGetValue(key, out mesh) || mesh == null)
+                {
+                    MeshBuilder builder = new MeshBuilder();
+                    foreach (PieceDefinition piece in group.Value)
+                        MeshAssembler.AddPiece(builder, piece.shape, piece.pos, piece.size, piece.rot, piece.radius, 2, 14);
+                    mesh = MeshAssembler.ToMesh(builder, key);
+                    MeshCache[key] = mesh;
+                }
+
+                Material material = MaterialLibrary.Get(FindColor(outfit, first.slot), "liso", 0f);
+                Renderer renderer = MeshAssembler.CreateRenderer(first.slot, bones[first.joint], mesh, material);
+                renderer.enabled = visible;
+                renderers.Add(renderer);
+            }
+        }
+
+        private static void GroupPieces(PieceDefinition[] pieces, Dictionary<string, List<PieceDefinition>> groups)
+        {
+            foreach (PieceDefinition piece in pieces)
+            {
+                string key = piece.joint + "|" + piece.slot;
+                List<PieceDefinition> list;
+                if (!groups.TryGetValue(key, out list))
+                {
+                    list = new List<PieceDefinition>();
+                    groups[key] = list;
+                }
+                list.Add(piece);
+            }
+        }
+
+        private OutfitDefinition FindOutfit(string id)
+        {
+            foreach (OutfitDefinition outfit in definition.outfits)
+            {
+                if (outfit.id == id) return outfit;
+            }
+            Debug.LogWarning("Atuendo desconocido: " + id + ". Se usa el primero.");
+            return definition.outfits[0];
+        }
+
+        private static string FindColor(OutfitDefinition outfit, string slot)
+        {
+            foreach (SlotColor entry in outfit.colors)
+            {
+                if (entry.slot == slot) return entry.color;
+            }
+            return "FF00FF";
+        }
+
+        public void NotifyLanded()
+        {
+            poser.NotifyLanded();
+        }
+
+        public void Animate(LocomotionState state, LocomotionConfig config, float dt)
+        {
+            poser.Tick(state, config, dt);
+            if (!visible) return;
+
+            float[] a = poser.Angles;
+            for (int i = 0; i < bones.Length; i++)
+                bones[i].localRotation = Quaternion.Euler(a[i * 3], a[i * 3 + 1], a[i * 3 + 2]);
+            bones[BodyJoint.Hips].localPosition = hipsRest + Vector3.up * poser.HipsOffset;
+        }
+
+        public void SetVisible(bool value)
+        {
+            if (visible == value) return;
+            visible = value;
+            foreach (Renderer item in renderers) item.enabled = value;
+        }
+    }
+}

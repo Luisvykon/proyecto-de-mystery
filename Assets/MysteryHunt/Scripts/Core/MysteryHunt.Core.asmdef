@@ -1,0 +1,7 @@
+{
+  "name": "MysteryHunt.Core",
+  "rootNamespace": "MysteryHunt.Core",
+  "references": [],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

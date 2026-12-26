@@ -1,3 +1,22 @@
 pruebas/capturas/
 node_modules/
 .env*
+
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]serSettings/
+[Bb]uild/
+[Bb]uilds/
+artifacts/
+*.apk
+*.aab
+*.keystore
+*.csproj
+*.sln
+*.slnx
+.vs/
+.idea/
+.DS_Store

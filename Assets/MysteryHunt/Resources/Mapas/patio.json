@@ -1,0 +1,3884 @@
+{
+ "id": "patio",
+ "nombre": "Patio de entrenamiento",
+ "sky": "1C2E4A",
+ "ambient": "5A6C8C",
+ "fogDensity": 0.013,
+ "moonColor": "B4C8F0",
+ "moonIntensity": 0.9,
+ "moonAngles": [
+  48,
+  -32,
+  0
+ ],
+ "materials": [
+  {
+   "id": "losa",
+   "color": "5E6B78",
+   "pattern": "losa",
+   "emission": 0
+  },
+  {
+   "id": "ladrillo",
+   "color": "6B4A4D",
+   "pattern": "ladrillo",
+   "emission": 0
+  },
+  {
+   "id": "remate",
+   "color": "7C8794",
+   "pattern": "liso",
+   "emission": 0
+  },
+  {
+   "id": "muro",
+   "color": "A99B86",
+   "pattern": "liso",
+   "emission": 0
+  },
+  {
+   "id": "tabla",
+   "color": "8A6242",
+   "pattern": "tabla",
+   "emission": 0
+  },
+  {
+   "id": "madera",
+   "color": "5F412E",
+   "pattern": "tabla",
+   "emission": 0
+  },
+  {
+   "id": "techo",
+   "color": "3A4658",
+   "pattern": "liso",
+   "emission": 0
+  },
+  {
+   "id": "ventana",
+   "color": "8FB6C9",
+   "pattern": "liso",
+   "emission": 0.25
+  },
+  {
+   "id": "caja",
+   "color": "A67A48",
+   "pattern": "tabla",
+   "emission": 0
+  },
+  {
+   "id": "acero",
+   "color": "3B4350",
+   "pattern": "liso",
+   "emission": 0
+  },
+  {
+   "id": "laton",
+   "color": "C99A3F",
+   "pattern": "liso",
+   "emission": 0
+  },
+  {
+   "id": "foco",
+   "color": "FFD9A0",
+   "pattern": "liso",
+   "emission": 2.2
+  },
+  {
+   "id": "foco2",
+   "color": "FFE3B0",
+   "pattern": "liso",
+   "emission": 0.6
+  },
+  {
+   "id": "hoja",
+   "color": "3F7A58",
+   "pattern": "liso",
+   "emission": 0
+  },
+  {
+   "id": "tierra",
+   "color": "3E2F29",
+   "pattern": "liso",
+   "emission": 0
+  },
+  {
+   "id": "rojo",
+   "color": "B8483B",
+   "pattern": "liso",
+   "emission": 0
+  },
+  {
+   "id": "verde",
+   "color": "4E8A63",
+   "pattern": "liso",
+   "emission": 0
+  },
+  {
+   "id": "mostaza",
+   "color": "D9A441",
+   "pattern": "liso",
+   "emission": 0
+  },
+  {
+   "id": "morado",
+   "color": "6F5596",
+   "pattern": "liso",
+   "emission": 0
+  },
+  {
+   "id": "alfombra",
+   "color": "8C3B4A",
+   "pattern": "liso",
+   "emission": 0
+  },
+  {
+   "id": "pista",
+   "color": "5FE0D0",
+   "pattern": "liso",
+   "emission": 1.6
+  },
+  {
+   "id": "interruptor",
+   "color": "F1ECDD",
+   "pattern": "liso",
+   "emission": 0.4
+  }
+ ],
+ "blocks": [
+  {
+   "mat": "losa",
+   "shape": "box",
+   "pos": [
+    -7.5,
+    -0.25,
+    -7.5
+   ],
+   "size": [
+    15,
+    0.5,
+    15
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "losa",
+   "shape": "box",
+   "pos": [
+    -7.5,
+    -0.25,
+    7.5
+   ],
+   "size": [
+    15,
+    0.5,
+    15
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "losa",
+   "shape": "box",
+   "pos": [
+    7.5,
+    -0.25,
+    -7.5
+   ],
+   "size": [
+    15,
+    0.5,
+    15
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "losa",
+   "shape": "box",
+   "pos": [
+    7.5,
+    -0.25,
+    7.5
+   ],
+   "size": [
+    15,
+    0.5,
+    15
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "ladrillo",
+   "shape": "box",
+   "pos": [
+    0,
+    1.7,
+    15.2
+   ],
+   "size": [
+    31,
+    3.4,
+    0.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    0,
+    3.49,
+    15.2
+   ],
+   "size": [
+    31.2,
+    0.18,
+    0.6000000000000001
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "ladrillo",
+   "shape": "box",
+   "pos": [
+    0,
+    1.7,
+    -15.2
+   ],
+   "size": [
+    31,
+    3.4,
+    0.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    0,
+    3.49,
+    -15.2
+   ],
+   "size": [
+    31.2,
+    0.18,
+    0.6000000000000001
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "ladrillo",
+   "shape": "box",
+   "pos": [
+    15.2,
+    1.7,
+    0
+   ],
+   "size": [
+    0.4,
+    3.4,
+    30
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    15.2,
+    3.49,
+    0
+   ],
+   "size": [
+    0.6000000000000001,
+    0.18,
+    30.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "ladrillo",
+   "shape": "box",
+   "pos": [
+    -15.2,
+    1.7,
+    0
+   ],
+   "size": [
+    0.4,
+    3.4,
+    30
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    -15.2,
+    3.49,
+    0
+   ],
+   "size": [
+    0.6000000000000001,
+    0.18,
+    30.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    -15,
+    1.95,
+    -15
+   ],
+   "size": [
+    0.8,
+    3.9,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.06,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    -15,
+    1.95,
+    15
+   ],
+   "size": [
+    0.8,
+    3.9,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.06,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    -7.5,
+    1.95,
+    -15
+   ],
+   "size": [
+    0.8,
+    3.9,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.06,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    -7.5,
+    1.95,
+    15
+   ],
+   "size": [
+    0.8,
+    3.9,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.06,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    0,
+    1.95,
+    -15
+   ],
+   "size": [
+    0.8,
+    3.9,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.06,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    0,
+    1.95,
+    15
+   ],
+   "size": [
+    0.8,
+    3.9,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.06,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    7.5,
+    1.95,
+    -15
+   ],
+   "size": [
+    0.8,
+    3.9,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.06,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    7.5,
+    1.95,
+    15
+   ],
+   "size": [
+    0.8,
+    3.9,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.06,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    15,
+    1.95,
+    -15
+   ],
+   "size": [
+    0.8,
+    3.9,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.06,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    15,
+    1.95,
+    15
+   ],
+   "size": [
+    0.8,
+    3.9,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.06,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    -15,
+    1.95,
+    -7.5
+   ],
+   "size": [
+    0.8,
+    3.9,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.06,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    15,
+    1.95,
+    -7.5
+   ],
+   "size": [
+    0.8,
+    3.9,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.06,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    -15,
+    1.95,
+    0
+   ],
+   "size": [
+    0.8,
+    3.9,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.06,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    15,
+    1.95,
+    0
+   ],
+   "size": [
+    0.8,
+    3.9,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.06,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    -15,
+    1.95,
+    7.5
+   ],
+   "size": [
+    0.8,
+    3.9,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.06,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    15,
+    1.95,
+    7.5
+   ],
+   "size": [
+    0.8,
+    3.9,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.06,
+   "solid": true
+  },
+  {
+   "mat": "tabla",
+   "shape": "box",
+   "pos": [
+    8,
+    0.03,
+    8
+   ],
+   "size": [
+    8,
+    0.06,
+    8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "muro",
+   "shape": "box",
+   "pos": [
+    5.65,
+    1.5,
+    4
+   ],
+   "size": [
+    3.3,
+    3,
+    0.3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "muro",
+   "shape": "box",
+   "pos": [
+    10.35,
+    1.5,
+    4
+   ],
+   "size": [
+    3.3,
+    3,
+    0.3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "muro",
+   "shape": "box",
+   "pos": [
+    8,
+    2.65,
+    4
+   ],
+   "size": [
+    1.4,
+    0.7,
+    0.3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "muro",
+   "shape": "box",
+   "pos": [
+    8,
+    1.5,
+    12
+   ],
+   "size": [
+    8.3,
+    3,
+    0.3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "muro",
+   "shape": "box",
+   "pos": [
+    12,
+    1.5,
+    8
+   ],
+   "size": [
+    0.3,
+    3,
+    7.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "muro",
+   "shape": "box",
+   "pos": [
+    4,
+    1.5,
+    5.35
+   ],
+   "size": [
+    0.3,
+    3,
+    2.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "muro",
+   "shape": "box",
+   "pos": [
+    4,
+    1.5,
+    10.15
+   ],
+   "size": [
+    0.3,
+    3,
+    3.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "muro",
+   "shape": "box",
+   "pos": [
+    4,
+    0.5,
+    7.5
+   ],
+   "size": [
+    0.3,
+    1,
+    1.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "muro",
+   "shape": "box",
+   "pos": [
+    4,
+    2.6,
+    7.5
+   ],
+   "size": [
+    0.3,
+    0.8,
+    1.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "ventana",
+   "shape": "box",
+   "pos": [
+    4,
+    1.6,
+    7.5
+   ],
+   "size": [
+    0.06,
+    1.2,
+    1.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    4,
+    1.6,
+    7.5
+   ],
+   "size": [
+    0.12,
+    1.2,
+    0.08
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    4,
+    1.61,
+    7.5
+   ],
+   "size": [
+    0.12,
+    0.08,
+    1.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "techo",
+   "shape": "box",
+   "pos": [
+    8,
+    3.11,
+    8
+   ],
+   "size": [
+    9,
+    0.22,
+    9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.05,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    8,
+    3.32,
+    8
+   ],
+   "size": [
+    8,
+    0.2,
+    8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.05,
+   "solid": false
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    11,
+    3.7,
+    10.5
+   ],
+   "size": [
+    0.8,
+    1,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.04,
+   "solid": false
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    7.25,
+    1.2,
+    3.82
+   ],
+   "size": [
+    0.12,
+    2.4,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    8.75,
+    1.2,
+    3.82
+   ],
+   "size": [
+    0.12,
+    2.4,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    8,
+    2.42,
+    3.82
+   ],
+   "size": [
+    1.62,
+    0.12,
+    0.12
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    10.9,
+    0.75,
+    8.5
+   ],
+   "size": [
+    1,
+    0.1,
+    2.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.03,
+   "solid": true
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    10.5,
+    0.39,
+    7.4
+   ],
+   "size": [
+    0.1,
+    0.66,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    10.5,
+    0.39,
+    9.6
+   ],
+   "size": [
+    0.1,
+    0.66,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    11.3,
+    0.39,
+    7.4
+   ],
+   "size": [
+    0.1,
+    0.66,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    11.3,
+    0.39,
+    9.6
+   ],
+   "size": [
+    0.1,
+    0.66,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    5.5,
+    1.06,
+    11.55
+   ],
+   "size": [
+    2.2,
+    2,
+    0.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.03,
+   "solid": true
+  },
+  {
+   "mat": "rojo",
+   "shape": "box",
+   "pos": [
+    4.65,
+    1.3,
+    11.27
+   ],
+   "size": [
+    0.13,
+    0.3,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.015,
+   "solid": false
+  },
+  {
+   "mat": "verde",
+   "shape": "box",
+   "pos": [
+    4.82,
+    1.33,
+    11.27
+   ],
+   "size": [
+    0.13,
+    0.36,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.015,
+   "solid": false
+  },
+  {
+   "mat": "mostaza",
+   "shape": "box",
+   "pos": [
+    4.98,
+    1.29,
+    11.27
+   ],
+   "size": [
+    0.13,
+    0.28,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.015,
+   "solid": false
+  },
+  {
+   "mat": "morado",
+   "shape": "box",
+   "pos": [
+    5.3,
+    1.32,
+    11.27
+   ],
+   "size": [
+    0.13,
+    0.34,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.015,
+   "solid": false
+  },
+  {
+   "mat": "rojo",
+   "shape": "box",
+   "pos": [
+    5.46,
+    1.3,
+    11.27
+   ],
+   "size": [
+    0.13,
+    0.3,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.015,
+   "solid": false
+  },
+  {
+   "mat": "mostaza",
+   "shape": "box",
+   "pos": [
+    5.9,
+    1.33,
+    11.27
+   ],
+   "size": [
+    0.13,
+    0.36,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.015,
+   "solid": false
+  },
+  {
+   "mat": "verde",
+   "shape": "box",
+   "pos": [
+    6.1,
+    1.305,
+    11.27
+   ],
+   "size": [
+    0.13,
+    0.31,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.015,
+   "solid": false
+  },
+  {
+   "mat": "alfombra",
+   "shape": "box",
+   "pos": [
+    7.6,
+    0.075,
+    8
+   ],
+   "size": [
+    3.2,
+    0.03,
+    3.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.012,
+   "solid": false
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    -10,
+    0.75,
+    10.5
+   ],
+   "size": [
+    6,
+    1.5,
+    5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.03,
+   "solid": true
+  },
+  {
+   "mat": "tabla",
+   "shape": "box",
+   "pos": [
+    -10,
+    1.53,
+    10.5
+   ],
+   "size": [
+    6.1,
+    0.06,
+    5.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "tabla",
+   "shape": "box",
+   "pos": [
+    -10,
+    0.125,
+    5.6
+   ],
+   "size": [
+    2.4,
+    0.25,
+    0.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "tabla",
+   "shape": "box",
+   "pos": [
+    -10,
+    0.25,
+    6.0
+   ],
+   "size": [
+    2.4,
+    0.5,
+    0.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "tabla",
+   "shape": "box",
+   "pos": [
+    -10,
+    0.375,
+    6.4
+   ],
+   "size": [
+    2.4,
+    0.75,
+    0.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "tabla",
+   "shape": "box",
+   "pos": [
+    -10,
+    0.5,
+    6.8
+   ],
+   "size": [
+    2.4,
+    1.0,
+    0.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "tabla",
+   "shape": "box",
+   "pos": [
+    -10,
+    0.625,
+    7.2
+   ],
+   "size": [
+    2.4,
+    1.25,
+    0.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "tabla",
+   "shape": "box",
+   "pos": [
+    -10,
+    0.75,
+    7.6
+   ],
+   "size": [
+    2.4,
+    1.5,
+    0.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    -12.9,
+    2.01,
+    8.1
+   ],
+   "size": [
+    0.12,
+    0.9,
+    0.12
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    -11.4,
+    2.01,
+    8.1
+   ],
+   "size": [
+    0.12,
+    0.9,
+    0.12
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    -8.6,
+    2.01,
+    8.1
+   ],
+   "size": [
+    0.12,
+    0.9,
+    0.12
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    -7.1,
+    2.01,
+    8.1
+   ],
+   "size": [
+    0.12,
+    0.9,
+    0.12
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    -12.15,
+    2.41,
+    8.1
+   ],
+   "size": [
+    1.6,
+    0.1,
+    0.14
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    -7.85,
+    2.41,
+    8.1
+   ],
+   "size": [
+    1.6,
+    0.1,
+    0.14
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    -7.1,
+    2.41,
+    10.5
+   ],
+   "size": [
+    0.14,
+    0.1,
+    4.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    -7.1,
+    2.01,
+    10.4
+   ],
+   "size": [
+    0.12,
+    0.9,
+    0.12
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "madera",
+   "shape": "box",
+   "pos": [
+    -7.1,
+    2.01,
+    12.7
+   ],
+   "size": [
+    0.12,
+    0.9,
+    0.12
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "caja",
+   "shape": "box",
+   "pos": [
+    -10,
+    0.5,
+    -9
+   ],
+   "size": [
+    1.6,
+    1,
+    1.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.05,
+   "solid": true
+  },
+  {
+   "mat": "caja",
+   "shape": "box",
+   "pos": [
+    -10,
+    1.0,
+    -11
+   ],
+   "size": [
+    1.8,
+    2,
+    1.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.05,
+   "solid": true
+  },
+  {
+   "mat": "caja",
+   "shape": "box",
+   "pos": [
+    -7.6,
+    0.7,
+    -11.2
+   ],
+   "size": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.05,
+   "solid": true
+  },
+  {
+   "mat": "caja",
+   "shape": "box",
+   "pos": [
+    -12.4,
+    0.6,
+    -10.6
+   ],
+   "size": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.05,
+   "solid": true
+  },
+  {
+   "mat": "caja",
+   "shape": "box",
+   "pos": [
+    -12.3,
+    1.6,
+    -10.7
+   ],
+   "size": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.04,
+   "solid": true
+  },
+  {
+   "mat": "rojo",
+   "shape": "cyl",
+   "pos": [
+    -7.4,
+    0.475,
+    -8.6
+   ],
+   "size": [
+    0.36,
+    0.95,
+    0.36
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    -7.4,
+    0.33,
+    -8.6
+   ],
+   "size": [
+    0.375,
+    0.06,
+    0.375
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    -7.4,
+    0.68,
+    -8.6
+   ],
+   "size": [
+    0.375,
+    0.06,
+    0.375
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "muro",
+   "shape": "box",
+   "pos": [
+    5,
+    1.3,
+    -7
+   ],
+   "size": [
+    0.3,
+    2.6,
+    8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "muro",
+   "shape": "box",
+   "pos": [
+    7,
+    1.3,
+    -6
+   ],
+   "size": [
+    0.3,
+    2.6,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "muro",
+   "shape": "box",
+   "pos": [
+    9.0,
+    1.3,
+    -10.85
+   ],
+   "size": [
+    8.3,
+    2.6,
+    0.3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "muro",
+   "shape": "box",
+   "pos": [
+    10,
+    1.3,
+    -6
+   ],
+   "size": [
+    0.3,
+    2.6,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "muro",
+   "shape": "box",
+   "pos": [
+    8.5,
+    1.3,
+    -3.15
+   ],
+   "size": [
+    2.7,
+    2.6,
+    0.3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "muro",
+   "shape": "box",
+   "pos": [
+    13,
+    1.3,
+    -7
+   ],
+   "size": [
+    0.3,
+    2.6,
+    8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    5,
+    2.66,
+    -7
+   ],
+   "size": [
+    0.4,
+    0.12,
+    8.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.03,
+   "solid": false
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    7,
+    2.66,
+    -6
+   ],
+   "size": [
+    0.4,
+    0.12,
+    6.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.03,
+   "solid": false
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    9,
+    2.66,
+    -10.85
+   ],
+   "size": [
+    8.4,
+    0.12,
+    0.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.03,
+   "solid": false
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    10,
+    2.66,
+    -6
+   ],
+   "size": [
+    0.4,
+    0.12,
+    6.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.03,
+   "solid": false
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    8.5,
+    2.66,
+    -3.15
+   ],
+   "size": [
+    3.4,
+    0.12,
+    0.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.03,
+   "solid": false
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    13,
+    2.66,
+    -7
+   ],
+   "size": [
+    0.4,
+    0.12,
+    8.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.03,
+   "solid": false
+  },
+  {
+   "mat": "remate",
+   "shape": "cyl",
+   "pos": [
+    0,
+    0.15,
+    0
+   ],
+   "size": [
+    2.1,
+    0.3,
+    2.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "remate",
+   "shape": "box",
+   "pos": [
+    0,
+    0.15,
+    0
+   ],
+   "size": [
+    2.9,
+    0.3,
+    2.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.02,
+   "solid": true
+  },
+  {
+   "mat": "muro",
+   "shape": "cyl",
+   "pos": [
+    0,
+    0.75,
+    0
+   ],
+   "size": [
+    0.75,
+    0.9,
+    0.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "muro",
+   "shape": "box",
+   "pos": [
+    0,
+    0.75,
+    0
+   ],
+   "size": [
+    1.05,
+    0.9,
+    1.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.1,
+   "solid": true
+  },
+  {
+   "mat": "laton",
+   "shape": "cyl",
+   "pos": [
+    0,
+    1.25,
+    0
+   ],
+   "size": [
+    0.5,
+    0.1,
+    0.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "laton",
+   "shape": "box",
+   "pos": [
+    0,
+    1.775,
+    0
+   ],
+   "size": [
+    0.85,
+    0.85,
+    0.85
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.425,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    0,
+    1.725,
+    0
+   ],
+   "size": [
+    0.62,
+    0.05,
+    0.62
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "tabla",
+   "shape": "box",
+   "pos": [
+    0,
+    0.425,
+    -5
+   ],
+   "size": [
+    1.9,
+    0.09,
+    0.55
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.03,
+   "solid": true
+  },
+  {
+   "mat": "acero",
+   "shape": "box",
+   "pos": [
+    -0.7,
+    0.19,
+    -5
+   ],
+   "size": [
+    0.1,
+    0.38,
+    0.45
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "box",
+   "pos": [
+    0.7,
+    0.19,
+    -5
+   ],
+   "size": [
+    0.1,
+    0.38,
+    0.45
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "tabla",
+   "shape": "box",
+   "pos": [
+    -4.6,
+    0.425,
+    0
+   ],
+   "size": [
+    0.55,
+    0.09,
+    1.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.03,
+   "solid": true
+  },
+  {
+   "mat": "acero",
+   "shape": "box",
+   "pos": [
+    -4.6,
+    0.19,
+    -0.7
+   ],
+   "size": [
+    0.45,
+    0.38,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "box",
+   "pos": [
+    -4.6,
+    0.19,
+    0.7
+   ],
+   "size": [
+    0.45,
+    0.38,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "tabla",
+   "shape": "box",
+   "pos": [
+    4.2,
+    0.425,
+    1.2
+   ],
+   "size": [
+    0.55,
+    0.09,
+    1.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.03,
+   "solid": true
+  },
+  {
+   "mat": "acero",
+   "shape": "box",
+   "pos": [
+    4.2,
+    0.19,
+    0.5
+   ],
+   "size": [
+    0.45,
+    0.38,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "box",
+   "pos": [
+    4.2,
+    0.19,
+    1.9
+   ],
+   "size": [
+    0.45,
+    0.38,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "ladrillo",
+   "shape": "box",
+   "pos": [
+    -3,
+    0.275,
+    13.6
+   ],
+   "size": [
+    1.9,
+    0.55,
+    1.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "tierra",
+   "shape": "box",
+   "pos": [
+    -3,
+    0.54,
+    13.6
+   ],
+   "size": [
+    1.6,
+    0.08,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    -3.5,
+    0.825,
+    13.525
+   ],
+   "size": [
+    0.75,
+    0.75,
+    0.75
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.315,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    -2.95,
+    0.925,
+    13.607
+   ],
+   "size": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.39899999999999997,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    -2.45,
+    0.8,
+    13.682
+   ],
+   "size": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.294,
+   "solid": false
+  },
+  {
+   "mat": "ladrillo",
+   "shape": "box",
+   "pos": [
+    1.2,
+    0.275,
+    13.6
+   ],
+   "size": [
+    1.9,
+    0.55,
+    1.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "tierra",
+   "shape": "box",
+   "pos": [
+    1.2,
+    0.54,
+    13.6
+   ],
+   "size": [
+    1.6,
+    0.08,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    0.7,
+    0.825,
+    13.525
+   ],
+   "size": [
+    0.75,
+    0.75,
+    0.75
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.315,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    1.25,
+    0.925,
+    13.607
+   ],
+   "size": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.39899999999999997,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    1.75,
+    0.8,
+    13.682
+   ],
+   "size": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.294,
+   "solid": false
+  },
+  {
+   "mat": "ladrillo",
+   "shape": "box",
+   "pos": [
+    -13.8,
+    0.275,
+    2
+   ],
+   "size": [
+    1.9,
+    0.55,
+    1.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "tierra",
+   "shape": "box",
+   "pos": [
+    -13.8,
+    0.54,
+    2
+   ],
+   "size": [
+    1.6,
+    0.08,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    -14.3,
+    0.825,
+    1.925
+   ],
+   "size": [
+    0.75,
+    0.75,
+    0.75
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.315,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    -13.75,
+    0.925,
+    2.007
+   ],
+   "size": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.39899999999999997,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    -13.25,
+    0.8,
+    2.083
+   ],
+   "size": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.294,
+   "solid": false
+  },
+  {
+   "mat": "ladrillo",
+   "shape": "box",
+   "pos": [
+    -13.8,
+    0.275,
+    -3
+   ],
+   "size": [
+    1.9,
+    0.55,
+    1.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "tierra",
+   "shape": "box",
+   "pos": [
+    -13.8,
+    0.54,
+    -3
+   ],
+   "size": [
+    1.6,
+    0.08,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    -14.3,
+    0.825,
+    -3.075
+   ],
+   "size": [
+    0.75,
+    0.75,
+    0.75
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.315,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    -13.75,
+    0.925,
+    -2.993
+   ],
+   "size": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.39899999999999997,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    -13.25,
+    0.8,
+    -2.917
+   ],
+   "size": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.294,
+   "solid": false
+  },
+  {
+   "mat": "ladrillo",
+   "shape": "box",
+   "pos": [
+    13.9,
+    0.275,
+    1
+   ],
+   "size": [
+    1.9,
+    0.55,
+    1.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "tierra",
+   "shape": "box",
+   "pos": [
+    13.9,
+    0.54,
+    1
+   ],
+   "size": [
+    1.6,
+    0.08,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    13.4,
+    0.825,
+    0.925
+   ],
+   "size": [
+    0.75,
+    0.75,
+    0.75
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.315,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    13.95,
+    0.925,
+    1.008
+   ],
+   "size": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.39899999999999997,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    14.45,
+    0.8,
+    1.083
+   ],
+   "size": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.294,
+   "solid": false
+  },
+  {
+   "mat": "ladrillo",
+   "shape": "box",
+   "pos": [
+    3,
+    0.275,
+    -13.8
+   ],
+   "size": [
+    1.9,
+    0.55,
+    1.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": true
+  },
+  {
+   "mat": "tierra",
+   "shape": "box",
+   "pos": [
+    3,
+    0.54,
+    -13.8
+   ],
+   "size": [
+    1.6,
+    0.08,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    2.5,
+    0.825,
+    -13.875
+   ],
+   "size": [
+    0.75,
+    0.75,
+    0.75
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.315,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    3.05,
+    0.925,
+    -13.793
+   ],
+   "size": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.39899999999999997,
+   "solid": false
+  },
+  {
+   "mat": "hoja",
+   "shape": "box",
+   "pos": [
+    3.55,
+    0.8,
+    -13.718
+   ],
+   "size": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.294,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    -4.5,
+    0.125,
+    -4.5
+   ],
+   "size": [
+    0.2,
+    0.25,
+    0.12
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    -4.5,
+    1.65,
+    -4.5
+   ],
+   "size": [
+    0.06,
+    2.9,
+    0.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "foco",
+   "shape": "box",
+   "pos": [
+    -4.5,
+    3.26,
+    -4.5
+   ],
+   "size": [
+    0.34,
+    0.42,
+    0.34
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.08,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    -4.5,
+    3.52,
+    -4.5
+   ],
+   "size": [
+    0.3,
+    0.14,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    4,
+    0.125,
+    -13
+   ],
+   "size": [
+    0.2,
+    0.25,
+    0.12
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    4,
+    1.65,
+    -13
+   ],
+   "size": [
+    0.06,
+    2.9,
+    0.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "foco",
+   "shape": "box",
+   "pos": [
+    4,
+    3.26,
+    -13
+   ],
+   "size": [
+    0.34,
+    0.42,
+    0.34
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.08,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    4,
+    3.52,
+    -13
+   ],
+   "size": [
+    0.3,
+    0.14,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    -4.5,
+    0.125,
+    5
+   ],
+   "size": [
+    0.2,
+    0.25,
+    0.12
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    -4.5,
+    1.65,
+    5
+   ],
+   "size": [
+    0.06,
+    2.9,
+    0.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "foco",
+   "shape": "box",
+   "pos": [
+    -4.5,
+    3.26,
+    5
+   ],
+   "size": [
+    0.34,
+    0.42,
+    0.34
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.08,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    -4.5,
+    3.52,
+    5
+   ],
+   "size": [
+    0.3,
+    0.14,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    2.4,
+    0.125,
+    5.6
+   ],
+   "size": [
+    0.2,
+    0.25,
+    0.12
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    2.4,
+    1.65,
+    5.6
+   ],
+   "size": [
+    0.06,
+    2.9,
+    0.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "foco",
+   "shape": "box",
+   "pos": [
+    2.4,
+    3.26,
+    5.6
+   ],
+   "size": [
+    0.34,
+    0.42,
+    0.34
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.08,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    2.4,
+    3.52,
+    5.6
+   ],
+   "size": [
+    0.3,
+    0.14,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    -13,
+    0.125,
+    -6
+   ],
+   "size": [
+    0.2,
+    0.25,
+    0.12
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    -13,
+    1.65,
+    -6
+   ],
+   "size": [
+    0.06,
+    2.9,
+    0.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "foco",
+   "shape": "box",
+   "pos": [
+    -13,
+    3.26,
+    -6
+   ],
+   "size": [
+    0.34,
+    0.42,
+    0.34
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.08,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    -13,
+    3.52,
+    -6
+   ],
+   "size": [
+    0.3,
+    0.14,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "acero",
+   "shape": "cyl",
+   "pos": [
+    8,
+    2.86,
+    8
+   ],
+   "size": [
+    0.05,
+    0.28,
+    0.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  },
+  {
+   "mat": "foco2",
+   "shape": "cyl",
+   "pos": [
+    8,
+    2.64,
+    8
+   ],
+   "size": [
+    0.24,
+    0.18,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0,
+   "solid": false
+  }
+ ],
+ "lights": [
+  {
+   "id": "farol0",
+   "pos": [
+    -4.5,
+    3.1,
+    -4.5
+   ],
+   "color": "FFC27A",
+   "range": 11,
+   "intensity": 8,
+   "on": true
+  },
+  {
+   "id": "farol1",
+   "pos": [
+    4,
+    3.1,
+    -13
+   ],
+   "color": "FFC27A",
+   "range": 11,
+   "intensity": 8,
+   "on": true
+  },
+  {
+   "id": "farol2",
+   "pos": [
+    -4.5,
+    3.1,
+    5
+   ],
+   "color": "FFC27A",
+   "range": 11,
+   "intensity": 8,
+   "on": true
+  },
+  {
+   "id": "farol3",
+   "pos": [
+    2.4,
+    3.1,
+    5.6
+   ],
+   "color": "FFC27A",
+   "range": 11,
+   "intensity": 8,
+   "on": true
+  },
+  {
+   "id": "farol4",
+   "pos": [
+    -13,
+    3.1,
+    -6
+   ],
+   "color": "FFC27A",
+   "range": 11,
+   "intensity": 8,
+   "on": true
+  },
+  {
+   "id": "caseta",
+   "pos": [
+    8,
+    2.55,
+    8
+   ],
+   "color": "FFDCA0",
+   "range": 8,
+   "intensity": 6,
+   "on": false
+  }
+ ],
+ "spawns": [
+  {
+   "pos": [
+    0,
+    0.05,
+    -9
+   ],
+   "yaw": 0,
+   "outfit": ""
+  },
+  {
+   "pos": [
+    -3,
+    0.05,
+    -8
+   ],
+   "yaw": 20,
+   "outfit": ""
+  },
+  {
+   "pos": [
+    2.6,
+    0.05,
+    -7
+   ],
+   "yaw": -20,
+   "outfit": ""
+  }
+ ],
+ "mannequins": [
+  {
+   "pos": [
+    -2.6,
+    0,
+    9.5
+   ],
+   "yaw": 180,
+   "outfit": "mensajera"
+  },
+  {
+   "pos": [
+    -0.9,
+    0,
+    10
+   ],
+   "yaw": 180,
+   "outfit": "botanico"
+  },
+  {
+   "pos": [
+    0.8,
+    0,
+    9.5
+   ],
+   "yaw": 180,
+   "outfit": "nocturna"
+  }
+ ],
+ "interactables": [
+  {
+   "id": "puerta",
+   "type": "door",
+   "prompt": "Abrir puerta",
+   "promptAlt": "Cerrar puerta",
+   "pos": [
+    7.3,
+    1.18,
+    4
+   ],
+   "size": [
+    1.4,
+    2.24,
+    0.12
+   ],
+   "mat": "madera",
+   "openYaw": -105,
+   "light": ""
+  },
+  {
+   "id": "luz",
+   "type": "lamp",
+   "prompt": "Encender luz",
+   "promptAlt": "Apagar luz",
+   "pos": [
+    9.3,
+    1.35,
+    4.19
+   ],
+   "size": [
+    0.16,
+    0.24,
+    0.06
+   ],
+   "mat": "interruptor",
+   "openYaw": 0,
+   "light": "caseta"
+  },
+  {
+   "id": "pista1",
+   "type": "clue",
+   "prompt": "Recoger pista",
+   "promptAlt": "",
+   "pos": [
+    10.9,
+    1.0,
+    8.5
+   ],
+   "size": [
+    0.34,
+    0.34,
+    0.34
+   ],
+   "mat": "pista",
+   "openYaw": 0,
+   "light": ""
+  },
+  {
+   "id": "pista2",
+   "type": "clue",
+   "prompt": "Recoger pista",
+   "promptAlt": "",
+   "pos": [
+    -10,
+    2.0,
+    11.6
+   ],
+   "size": [
+    0.34,
+    0.34,
+    0.34
+   ],
+   "mat": "pista",
+   "openYaw": 0,
+   "light": ""
+  },
+  {
+   "id": "pista3",
+   "type": "clue",
+   "prompt": "Recoger pista",
+   "promptAlt": "",
+   "pos": [
+    -10,
+    2.45,
+    -11
+   ],
+   "size": [
+    0.34,
+    0.34,
+    0.34
+   ],
+   "mat": "pista",
+   "openYaw": 0,
+   "light": ""
+  },
+  {
+   "id": "pista4",
+   "type": "clue",
+   "prompt": "Recoger pista",
+   "promptAlt": "",
+   "pos": [
+    8.5,
+    0.6,
+    -4.2
+   ],
+   "size": [
+    0.34,
+    0.34,
+    0.34
+   ],
+   "mat": "pista",
+   "openYaw": 0,
+   "light": ""
+  }
+ ]
+}
