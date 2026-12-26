@@ -19,7 +19,7 @@ namespace MysteryHunt.Gameplay
         public void Bind(Collider leafCollider, float width)
         {
             leaf = leafCollider;
-            center = transform.position + Vector3.right * (width * 0.5f);
+            center = transform.position + transform.right * (width * 0.5f);
         }
 
         public override bool Use(Vector3 userPosition)
@@ -36,7 +36,7 @@ namespace MysteryHunt.Gameplay
             float target = IsOpen ? Definition.openYaw : 0f;
             if (Mathf.Approximately(angle, target)) return;
             angle = Mathf.MoveTowards(angle, target, DegreesPerSecond * Time.deltaTime);
-            transform.localRotation = Quaternion.Euler(0f, angle, 0f);
+            transform.localRotation = Quaternion.Euler(0f, Definition.yaw + angle, 0f);
         }
     }
 }

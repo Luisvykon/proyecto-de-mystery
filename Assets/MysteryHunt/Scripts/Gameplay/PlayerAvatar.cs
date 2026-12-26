@@ -25,15 +25,22 @@ namespace MysteryHunt.Gameplay
         private bool grounded = true;
         private bool hitCeiling;
         private int tick;
+        private HideInteractable hideSpot;
+        private InspectInteractable inspecting;
+        private Vector3 hideEntry;
 
         public LocomotionConfig Config { get; private set; }
         public LocomotionState State { get; private set; }
         public CharacterView View { get { return view; } }
         public Interactable Reachable { get; private set; }
+        public HidingState Hiding { get; private set; }
+        public InvestigationState Investigation { get; private set; }
 
         /// <summary>Se dispara al terminar cada tick, con su duración.</summary>
         public event Action<float> Ticked;
         public event Action<Interactable> Used;
+        /// <summary>Entró (verdadero) o salió (falso) de un escondite.</summary>
+        public event Action<HideInteractable, bool> HidingChanged;
 
         public static PlayerAvatar Create(string name, CharacterView view, MapView map, SpawnDefinition spawn, ICommandSource commands)
         {
@@ -57,6 +64,8 @@ namespace MysteryHunt.Gameplay
             avatar.view = view;
             avatar.Config = new LocomotionConfig();
             avatar.State = LocomotionSimulator.Create(avatar.Config, spawn.yaw);
+            avatar.Hiding = new HidingState();
+            avatar.Investigation = new InvestigationState();
             avatar.previousPosition = go.transform.position;
             view.transform.SetPositionAndRotation(go.transform.position, Quaternion.Euler(0f, spawn.yaw, 0f));
             return avatar;
@@ -69,6 +78,14 @@ namespace MysteryHunt.Gameplay
             PlayerCommand command = commands.Next(tick);
             previousPosition = transform.position;
 
+            if (Hiding.Hidden) StepHidden(command, dt);
+            else StepActive(command, dt);
+
+            if (Ticked != null) Ticked(dt);
+        }
+
+        private void StepActive(PlayerCommand command, float dt)
+        {
             LocomotionSimulator.Step(State, Config, command, grounded, hitCeiling, dt);
             Move(dt);
             if (State.LandedThisTick) view.NotifyLanded();
@@ -77,10 +94,77 @@ namespace MysteryHunt.Gameplay
             if (command.Interact && Reachable != null)
             {
                 Interactable target = Reachable;
-                if (target.Use(transform.position) && Used != null) Used(target);
+                if (target.Use(transform.position)) OnUsed(target);
+            }
+            StepInvestigation(dt);
+        }
+
+        private void OnUsed(Interactable target)
+        {
+            HideInteractable hide = target as HideInteractable;
+            if (hide != null)
+            {
+                EnterHiding(hide);
+                return;
             }
 
-            if (Ticked != null) Ticked(dt);
+            InspectInteractable inspect = target as InspectInteractable;
+            if (inspect != null)
+            {
+                // El resultado se avisa al terminar de investigar, no al empezar.
+                if (Investigation.Active && inspecting == inspect) return;
+                inspecting = inspect;
+                Investigation.Begin(inspect.SecondsNeeded);
+                return;
+            }
+
+            if (Used != null) Used(target);
+        }
+
+        private void StepInvestigation(float dt)
+        {
+            if (!Investigation.Active) return;
+            bool still = State.Grounded && State.VelX * State.VelX + State.VelZ * State.VelZ < 0.04f;
+            if (!Investigation.Tick(still, Reachable == inspecting, dt)) return;
+            if (Used != null) Used(inspecting);
+            inspecting.MarkDone();
+        }
+
+        private void EnterHiding(HideInteractable spot)
+        {
+            Investigation.Cancel();
+            hideSpot = spot;
+            hideEntry = transform.position;
+            State.VelX = 0f;
+            State.VelY = 0f;
+            State.VelZ = 0f;
+            HidingRules.Enter(Hiding);
+            view.SetConcealed(true);
+            // Sin colisión mientras está dentro del mueble; al salir vuelve al punto libre por donde entró.
+            Teleport(spot.Inside, false);
+            if (HidingChanged != null) HidingChanged(spot, true);
+        }
+
+        private void StepHidden(PlayerCommand command, float dt)
+        {
+            Reachable = hideSpot;
+            LocomotionSimulator.Step(State, Config, HidingRules.Restrict(command), true, false, dt);
+            if (!HidingRules.Tick(Hiding, command.Interact, dt)) return;
+
+            HideInteractable spot = hideSpot;
+            hideSpot = null;
+            Teleport(hideEntry, true);
+            view.SetConcealed(false);
+            spot.Release();
+            if (HidingChanged != null) HidingChanged(spot, false);
+        }
+
+        private void Teleport(Vector3 position, bool collides)
+        {
+            body.enabled = false;
+            transform.position = position;
+            previousPosition = position;
+            body.enabled = collides;
         }
 
         private void Move(float dt)

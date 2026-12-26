@@ -14,6 +14,7 @@ namespace MysteryHunt.Gameplay
         private AudioClip use;
         private AudioClip clue;
         private AudioClip goal;
+        private AudioClip hide;
 
         private void Awake()
         {
@@ -25,6 +26,7 @@ namespace MysteryHunt.Gameplay
             land = Synth("caida", 0.14f, 120f, 50f, 0.6f, 26f);
             use = Synth("usar", 0.1f, 380f, 300f, 0.25f, 30f);
             clue = Synth("pista", 0.45f, 660f, 1320f, 0f, 7f);
+            hide = Synth("escondite", 0.22f, 190f, 90f, 0.45f, 16f);
             goal = Synth("meta", 0.6f, 440f, 880f, 0f, 5f);
         }
 
@@ -53,6 +55,7 @@ namespace MysteryHunt.Gameplay
         public void PlayLand() { source.PlayOneShot(land, 0.5f); }
         public void PlayUse() { source.PlayOneShot(use, 0.5f); }
         public void PlayClue() { source.PlayOneShot(clue, 0.5f); }
+        public void PlayHide() { source.PlayOneShot(hide, 0.5f); }
         public void PlayGoal() { source.PlayOneShot(goal, 0.4f); }
     }
 }

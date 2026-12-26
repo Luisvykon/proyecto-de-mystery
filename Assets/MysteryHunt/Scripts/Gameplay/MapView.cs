@@ -12,7 +12,7 @@ namespace MysteryHunt.Gameplay
     public sealed class MapView : MonoBehaviour
     {
         // La geometría se junta por material y por zona: pocas llamadas de dibujo y no se dibuja lo que no se ve.
-        private const float ChunkSize = 15f;
+        private const float DefaultChunkSize = 15f;
 
         private readonly Dictionary<string, MaterialDefinition> materials = new Dictionary<string, MaterialDefinition>();
         private readonly Dictionary<string, Light> lights = new Dictionary<string, Light>();
@@ -21,6 +21,7 @@ namespace MysteryHunt.Gameplay
         public MapDefinition Definition { get; private set; }
         public Light Moon { get; private set; }
         public int ClueCount { get; private set; }
+        public IEnumerable<Interactable> Interactables { get { return interactables; } }
 
         public static MapView Create(MapDefinition definition)
         {
@@ -70,11 +71,15 @@ namespace MysteryHunt.Gameplay
             GameObject colliders = new GameObject("Colisiones");
             colliders.transform.SetParent(transform, false);
 
+            float chunk = Definition.chunkSize > 0f ? Definition.chunkSize : DefaultChunkSize;
             foreach (BlockDefinition block in Definition.blocks)
             {
-                int cx = Mathf.FloorToInt(block.pos[0] / ChunkSize);
-                int cz = Mathf.FloorToInt(block.pos[2] / ChunkSize);
-                string key = block.mat + "_" + cx + "_" + cz;
+                if (block.solid) AddCollider(colliders.transform, block);
+                if (block.hidden) continue;
+                int cx = Mathf.FloorToInt(block.pos[0] / chunk);
+                int cz = Mathf.FloorToInt(block.pos[2] / chunk);
+                int floor = Definition.floorHeight > 0f ? Mathf.FloorToInt(block.pos[1] / Definition.floorHeight) : 0;
+                string key = block.mat + "_" + cx + "_" + cz + "_" + floor;
                 MeshBuilder builder;
                 if (!chunks.TryGetValue(key, out builder))
                 {
@@ -83,13 +88,12 @@ namespace MysteryHunt.Gameplay
                     chunkMaterial[key] = block.mat;
                 }
                 MeshAssembler.AddPiece(builder, block.shape, block.pos, block.size, block.rot, block.radius, 1, 16);
-                if (block.solid) AddCollider(colliders.transform, block);
             }
 
-            foreach (KeyValuePair<string, MeshBuilder> chunk in chunks)
+            foreach (KeyValuePair<string, MeshBuilder> group in chunks)
             {
-                Mesh mesh = MeshAssembler.ToMesh(chunk.Value, chunk.Key);
-                MeshAssembler.CreateRenderer(chunk.Key, transform, mesh, FindMaterial(chunkMaterial[chunk.Key]));
+                Mesh mesh = MeshAssembler.ToMesh(group.Value, group.Key);
+                MeshAssembler.CreateRenderer(group.Key, transform, mesh, FindMaterial(chunkMaterial[group.Key]));
             }
         }
 
@@ -117,6 +121,7 @@ namespace MysteryHunt.Gameplay
                 lamp.intensity = definition.intensity;
                 lamp.shadows = LightShadows.None;
                 lamp.enabled = definition.on;
+                if (definition.flicker) lamp.gameObject.AddComponent<LightFlicker>();
                 lights[definition.id] = lamp;
             }
         }
@@ -128,6 +133,7 @@ namespace MysteryHunt.Gameplay
                 GameObject go = new GameObject("Objeto_" + definition.id);
                 go.transform.SetParent(transform, false);
                 go.transform.localPosition = GameContent.ToVector(definition.pos);
+                if (definition.type != "hide") go.transform.localRotation = Quaternion.Euler(0f, definition.yaw, 0f);
                 Vector3 size = GameContent.ToVector(definition.size);
 
                 Interactable item;
@@ -136,6 +142,8 @@ namespace MysteryHunt.Gameplay
                     case "door": item = BuildDoor(go, size); break;
                     case "lamp": item = BuildLamp(go, definition); break;
                     case "clue": item = go.AddComponent<ClueInteractable>(); ClueCount++; break;
+                    case "hide": item = go.AddComponent<HideInteractable>(); break;
+                    case "inspect": item = BuildInspect(go, size); break;
                     default: throw new System.InvalidOperationException("Tipo de objeto desconocido: " + definition.type);
                 }
                 item.Setup(definition);
@@ -166,6 +174,20 @@ namespace MysteryHunt.Gameplay
             return door;
         }
 
+        private Interactable BuildInspect(GameObject go, Vector3 size)
+        {
+            MeshBuilder gem = new MeshBuilder();
+            gem.SetRotation(45f, 0f, 45f);
+            gem.AddBox(0f, 0f, 0f, 0.16f, 0.16f, 0.16f, 0.03f, 1);
+            Material material = FindMaterial("pista");
+            MeshRenderer marker = MeshAssembler.CreateRenderer("Marca", go.transform, MeshAssembler.ToMesh(gem, "marca"), material);
+            marker.shadowCastingMode = ShadowCastingMode.Off;
+
+            InspectInteractable inspect = go.AddComponent<InspectInteractable>();
+            inspect.Bind(marker.transform, size.y * 0.5f + 0.35f);
+            return inspect;
+        }
+
         private Interactable BuildLamp(GameObject go, InteractableDefinition definition)
         {
             LampInteractable lamp = go.AddComponent<LampInteractable>();
@@ -174,14 +196,23 @@ namespace MysteryHunt.Gameplay
             return lamp;
         }
 
+        /// <summary>Zona que contiene un punto, o null si está fuera de todas.</summary>
+        public ZoneDefinition FindZone(Vector3 feet)
+        {
+            int index = ZoneRules.Find(Definition.zones, feet.x, feet.y, feet.z);
+            return index < 0 ? null : Definition.zones[index];
+        }
+
         /// <summary>El mejor objeto a la mano según posición y dirección, o null.</summary>
         public Interactable FindReachable(Vector3 feet, float facingYaw)
         {
             Interactable best = null;
             float bestScore = float.MaxValue;
+            ZoneDefinition zone = FindZone(feet);
+            string zoneId = zone != null ? zone.id : null;
             foreach (Interactable item in interactables)
             {
-                if (!item.Available) continue;
+                if (!item.Available || !ZoneRules.Allows(item.Definition.zone, zoneId)) continue;
                 Vector3 to = item.Center - feet;
                 float score = InteractionRules.Score(to.x, to.y - 0.9f, to.z, facingYaw);
                 if (score < 0f || score >= bestScore) continue;

@@ -80,6 +80,8 @@ namespace MysteryHunt.Core
         public float[] rot;
         public float radius;
         public bool solid;
+        /// <summary>Solo colisión, sin dibujo.</summary>
+        public bool hidden;
     }
 
     [System.Serializable]
@@ -91,6 +93,8 @@ namespace MysteryHunt.Core
         public float range;
         public float intensity;
         public bool on;
+        /// <summary>Parpadea como un foco viejo.</summary>
+        public bool flicker;
     }
 
     [System.Serializable]
@@ -106,7 +110,7 @@ namespace MysteryHunt.Core
     public sealed class InteractableDefinition
     {
         public string id;
-        /// <summary>door, lamp o clue.</summary>
+        /// <summary>door, lamp, clue, hide (escondite) o inspect (lugar para investigar).</summary>
         public string type;
         public string prompt;
         public string promptAlt;
@@ -117,6 +121,26 @@ namespace MysteryHunt.Core
         public float openYaw;
         /// <summary>Interruptor: luz que controla.</summary>
         public string light;
+        /// <summary>Puerta: giro cuando está cerrada. Escondite: hacia dónde se mira desde adentro.</summary>
+        public float yaw;
+        /// <summary>Zona desde la que se puede usar; vacía si se usa desde cualquier lado.</summary>
+        public string zone;
+        /// <summary>Escondite: dónde queda el jugador mientras está oculto.</summary>
+        public float[] inside;
+        /// <summary>Lugar para investigar: lo que se descubre y cuánto tarda.</summary>
+        public string text;
+        public float seconds;
+    }
+
+    [System.Serializable]
+    public sealed class ZoneDefinition
+    {
+        public string id;
+        public string nombre;
+        public float[] pos;
+        public float[] size;
+        /// <summary>Verdadero para el exterior: jardín, patios.</summary>
+        public bool outside;
     }
 
     [System.Serializable]
@@ -136,5 +160,13 @@ namespace MysteryHunt.Core
         public SpawnDefinition[] spawns;
         public SpawnDefinition[] mannequins;
         public InteractableDefinition[] interactables;
+        /// <summary>Habitaciones y áreas con nombre. Un mapa sin zonas (el patio) lo omite.</summary>
+        public ZoneDefinition[] zones;
+        /// <summary>Lado de los bloques en que se agrupa la geometría; 0 usa el valor normal.</summary>
+        public float chunkSize;
+        /// <summary>Alto de cada piso, para agrupar por piso; 0 si el mapa tiene uno solo.</summary>
+        public float floorHeight;
+        /// <summary>entrenamiento (o vacío) o exploracion.</summary>
+        public string metas;
     }
 }

@@ -19,6 +19,8 @@ namespace MysteryHunt.Gameplay
         private Transform[] bones;
         private Vector3 hipsRest;
         private bool visible = true;
+        private bool wanted = true;
+        private bool concealed;
 
         public bool FootstepThisFrame { get { return poser.Footstep; } }
 
@@ -136,8 +138,23 @@ namespace MysteryHunt.Gameplay
             bones[BodyJoint.Hips].localPosition = hipsRest + Vector3.up * poser.HipsOffset;
         }
 
+        /// <summary>La cámara oculta el cuerpo cuando está demasiado cerca.</summary>
         public void SetVisible(bool value)
         {
+            wanted = value;
+            RefreshVisible();
+        }
+
+        /// <summary>Un jugador dentro de un escondite no se dibuja, sin importar la cámara.</summary>
+        public void SetConcealed(bool value)
+        {
+            concealed = value;
+            RefreshVisible();
+        }
+
+        private void RefreshVisible()
+        {
+            bool value = wanted && !concealed;
             if (visible == value) return;
             visible = value;
             foreach (Renderer item in renderers) item.enabled = value;

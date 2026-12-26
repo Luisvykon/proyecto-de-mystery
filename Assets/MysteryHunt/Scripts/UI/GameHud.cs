@@ -1,11 +1,8 @@
+using System;
 using MysteryHunt.Core;
 using MysteryHunt.Gameplay;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
-#if ENABLE_INPUT_SYSTEM
-using UnityEngine.InputSystem.UI;
-#endif
 
 namespace MysteryHunt.UI
 {
@@ -16,6 +13,17 @@ namespace MysteryHunt.UI
         private LookPad look;
         private TouchButton runButton;
         private TouchButton useButton;
+        private TouchButton jumpButton;
+        private TouchButton celebrateButton;
+        private Text goalTitle;
+        private Text zoneText;
+        private CanvasGroup shade;
+        private GameObject progressPanel;
+        private RectTransform progressFill;
+        private GameObject notePanel;
+        private Text noteTitle;
+        private Text noteText;
+        private float noteLeft;
         private RectTransform goalPanel;
         private Text goalText;
         private Text fpsText;
@@ -33,47 +41,33 @@ namespace MysteryHunt.UI
         private float goalPulse;
         private int shownFps = -1;
 
+        /// <summary>El jugador pidió volver a la pantalla de mapas.</summary>
+        public event Action MapsRequested;
+
         public static GameHud Create()
         {
-            CreateEventSystem();
-
-            GameObject go = new GameObject("Interfaz");
-            Canvas canvas = go.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            CanvasScaler scaler = go.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1280f, 720f);
-            scaler.matchWidthOrHeight = 1f;
-            go.AddComponent<GraphicRaycaster>();
-
-            GameHud hud = go.AddComponent<GameHud>();
-            hud.look = LookPad.Create(go.transform);
-            RectTransform safe = UiKit.Rect("AreaSegura", go.transform);
-            UiKit.Stretch(safe);
-            safe.gameObject.AddComponent<SafeAreaFitter>();
+            Transform canvas = UiScreen.CreateCanvas("Interfaz");
+            GameHud hud = canvas.gameObject.AddComponent<GameHud>();
+            hud.look = LookPad.Create(canvas);
+            hud.shade = hud.BuildShade(canvas);
+            RectTransform safe = UiScreen.CreateSafeArea(canvas);
             hud.stick = VirtualStick.Create(safe);
             hud.BuildButtons(safe);
             hud.BuildGoal(safe);
             hud.BuildStamina(safe);
             hud.BuildFps(safe);
+            hud.BuildZone(safe);
+            hud.BuildInvestigation(safe);
+            hud.BuildNote(safe);
+            hud.BuildMapsButton(safe);
             return hud;
-        }
-
-        private static void CreateEventSystem()
-        {
-            GameObject go = new GameObject("Eventos");
-            go.AddComponent<EventSystem>();
-#if ENABLE_INPUT_SYSTEM
-            go.AddComponent<InputSystemUIInputModule>().AssignDefaultActions();
-#else
-            go.AddComponent<StandaloneInputModule>();
-#endif
         }
 
         private void BuildButtons(Transform parent)
         {
             Color dark = UiKit.WithAlpha(UiKit.Ink, 0.8f);
             TouchButton jump = TouchButton.Create("Saltar", parent, new Vector2(-38f, 58f), 156f, 28, dark, UiKit.Cream);
+            jumpButton = jump;
             jump.Pressed += delegate { jumpQueued = true; };
 
             runButton = TouchButton.Create("Correr", parent, new Vector2(-214f, 44f), 124f, 24, dark, UiKit.Cream);
@@ -88,6 +82,7 @@ namespace MysteryHunt.UI
             useButton.SetVisible(false);
 
             TouchButton celebrate = TouchButton.Create("Celebrar", parent, new Vector2(-24f, 238f), 124f, 21, dark, UiKit.Cream);
+            celebrateButton = celebrate;
             celebrate.Pressed += delegate { celebrateQueued = true; };
         }
 
@@ -102,6 +97,7 @@ namespace MysteryHunt.UI
             title.rectTransform.offsetMin = new Vector2(24f, 12f);
             title.rectTransform.offsetMax = new Vector2(-24f, -14f);
             title.text = "Entrenamiento";
+            goalTitle = title;
 
             goalText = UiKit.CreateText("Texto", goalPanel, 25, UiKit.Cream, TextAnchor.UpperLeft);
             UiKit.Stretch(goalText.rectTransform);
@@ -127,6 +123,97 @@ namespace MysteryHunt.UI
             UiKit.Place(fpsText.rectTransform, Vector2.one, new Vector2(-28f, -24f), new Vector2(160f, 30f));
             // Solo en versiones de prueba (Development Build) y en el editor.
             fpsText.gameObject.SetActive(Debug.isDebugBuild);
+        }
+
+        // Oscurece los bordes de la pantalla mientras el jugador está escondido.
+        private CanvasGroup BuildShade(Transform parent)
+        {
+            RectTransform root = UiKit.Rect("SombraEscondite", parent);
+            UiKit.Stretch(root);
+            CanvasGroup group = root.gameObject.AddComponent<CanvasGroup>();
+            group.alpha = 0f;
+            group.blocksRaycasts = false;
+
+            Color dark = UiKit.WithAlpha(Color.black, 0.72f);
+            Image left = UiKit.CreateImage("Izquierda", root, null, dark);
+            left.rectTransform.anchorMin = Vector2.zero;
+            left.rectTransform.anchorMax = new Vector2(0.2f, 1f);
+            Image right = UiKit.CreateImage("Derecha", root, null, dark);
+            right.rectTransform.anchorMin = new Vector2(0.8f, 0f);
+            right.rectTransform.anchorMax = Vector2.one;
+            left.rectTransform.sizeDelta = Vector2.zero;
+            right.rectTransform.sizeDelta = Vector2.zero;
+            left.rectTransform.anchoredPosition = Vector2.zero;
+            right.rectTransform.anchoredPosition = Vector2.zero;
+            return group;
+        }
+
+        private void BuildZone(Transform parent)
+        {
+            zoneText = UiKit.CreateText("Zona", parent, 26, UiKit.Cream, TextAnchor.UpperCenter);
+            UiKit.Place(zoneText.rectTransform, new Vector2(0.5f, 1f), new Vector2(70f, -34f), new Vector2(400f, 40f));
+        }
+
+        private void BuildInvestigation(Transform parent)
+        {
+            Image back = UiKit.CreateImage("Investigando", parent, UiKit.Panel, UiKit.WithAlpha(UiKit.Ink, 0.88f));
+            UiKit.Place(back.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, -120f), new Vector2(360f, 84f));
+            progressPanel = back.gameObject;
+
+            Text label = UiKit.CreateText("Texto", back.transform, 24, UiKit.Cream, TextAnchor.UpperCenter);
+            UiKit.Stretch(label.rectTransform);
+            label.rectTransform.offsetMax = new Vector2(0f, -10f);
+            label.text = "Investigando. No te muevas";
+
+            Image track = UiKit.CreateImage("Barra", back.transform, null, UiKit.WithAlpha(UiKit.Cream, 0.2f));
+            UiKit.Place(track.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 18f), new Vector2(312f, 14f));
+            progressFill = UiKit.CreateImage("Nivel", track.transform, null, UiKit.Mint).rectTransform;
+            UiKit.Stretch(progressFill);
+            progressPanel.SetActive(false);
+        }
+
+        private void BuildNote(Transform parent)
+        {
+            Image back = UiKit.CreateImage("Nota", parent, UiKit.Panel, UiKit.WithAlpha(UiKit.Cream, 0.96f));
+            UiKit.Place(back.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -150f), new Vector2(640f, 170f));
+            notePanel = back.gameObject;
+
+            noteTitle = UiKit.CreateText("Titulo", back.transform, 24, UiKit.Brick, TextAnchor.UpperLeft);
+            UiKit.Stretch(noteTitle.rectTransform);
+            noteTitle.rectTransform.offsetMin = new Vector2(28f, 12f);
+            noteTitle.rectTransform.offsetMax = new Vector2(-28f, -16f);
+
+            noteText = UiKit.CreateText("Texto", back.transform, 26, UiKit.Ink, TextAnchor.UpperLeft);
+            UiKit.Stretch(noteText.rectTransform);
+            noteText.rectTransform.offsetMin = new Vector2(28f, 10f);
+            noteText.rectTransform.offsetMax = new Vector2(-28f, -52f);
+            notePanel.SetActive(false);
+        }
+
+        private void BuildMapsButton(Transform parent)
+        {
+            PanelButton maps = PanelButton.Create("Mapas", parent, 24, UiKit.WithAlpha(UiKit.Ink, 0.85f), UiKit.Cream);
+            UiKit.Place(maps.Rect, Vector2.one, new Vector2(-28f, -62f), new Vector2(140f, 60f));
+            maps.Clicked += delegate { if (MapsRequested != null) MapsRequested(); };
+        }
+
+        public void SetTitle(string text)
+        {
+            goalTitle.text = text;
+        }
+
+        public void SetZone(string text)
+        {
+            if (zoneText.text != text) zoneText.text = text;
+        }
+
+        /// <summary>Muestra lo descubierto el tiempo suficiente para leerlo.</summary>
+        public void ShowNote(string title, string text)
+        {
+            noteTitle.text = title;
+            noteText.text = text;
+            noteLeft = 3f + text.Length * 0.06f;
+            notePanel.SetActive(true);
         }
 
         public void Bind(PlayerAvatar avatar, ThirdPersonCamera cameraRig, QualityTuner tuner)
@@ -179,6 +266,7 @@ namespace MysteryHunt.UI
             if (reachable != null) useButton.SetText(reachable.Prompt);
 
             UpdateStamina();
+            UpdateMystery();
 
             goalPulse = Mathf.MoveTowards(goalPulse, 0f, Time.deltaTime * 4f);
             goalPanel.localScale = Vector3.one * (1f + goalPulse * 0.06f);
@@ -189,6 +277,23 @@ namespace MysteryHunt.UI
                 shownFps = fps;
                 fpsText.text = fps + " FPS";
             }
+        }
+
+        private void UpdateMystery()
+        {
+            bool hidden = player.Hiding.Hidden;
+            shade.alpha = Mathf.MoveTowards(shade.alpha, hidden ? 1f : 0f, Time.deltaTime * 4f);
+            jumpButton.SetVisible(!hidden);
+            runButton.SetVisible(!hidden);
+            celebrateButton.SetVisible(!hidden);
+
+            bool busy = player.Investigation.Active && player.Investigation.Needed > 0f;
+            if (progressPanel.activeSelf != busy) progressPanel.SetActive(busy);
+            if (busy) progressFill.anchorMax = new Vector2(player.Investigation.Fraction, 1f);
+
+            if (!notePanel.activeSelf) return;
+            noteLeft -= Time.deltaTime;
+            if (noteLeft <= 0f) notePanel.SetActive(false);
         }
 
         private void UpdateStamina()

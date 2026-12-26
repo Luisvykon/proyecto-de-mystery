@@ -2,6 +2,7 @@ using MysteryHunt.Core;
 using MysteryHunt.Gameplay;
 using MysteryHunt.UI;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace MysteryHunt.App
 {
@@ -11,7 +12,9 @@ namespace MysteryHunt.App
     /// </summary>
     public sealed class GameBootstrap : MonoBehaviour
     {
-        [SerializeField] private string mapId = "patio";
+        // Vacío: se elige en pantalla. Con un nombre, la partida abre directo en ese mapa.
+        [SerializeField] private string mapId = "";
+        [SerializeField] private string[] availableMaps = { "patio", "mansion" };
         [SerializeField] private string characterId = "cazador";
         [SerializeField] private string outfitId = "detective";
 
@@ -19,22 +22,65 @@ namespace MysteryHunt.App
         private PlayerAvatar player;
         private GameHud hud;
         private GameSounds sounds;
+        private MapView map;
+        private ExplorationGoals exploration;
+        private ThirdPersonCamera rig;
 
         private void Start()
         {
-            MapDefinition mapDefinition = GameContent.LoadMap(mapId);
+            if (string.IsNullOrEmpty(mapId)) ShowPicker();
+            else Begin(GameContent.LoadMap(mapId));
+        }
+
+        private void ShowPicker()
+        {
+            MapDefinition[] maps = new MapDefinition[availableMaps.Length];
+            string[] names = new string[availableMaps.Length];
+            for (int i = 0; i < maps.Length; i++)
+            {
+                maps[i] = GameContent.LoadMap(availableMaps[i]);
+                names[i] = maps[i].nombre;
+            }
+
+            GameObject backdrop = new GameObject("CamaraMenu");
+            Camera lens = backdrop.AddComponent<Camera>();
+            lens.clearFlags = CameraClearFlags.SolidColor;
+            lens.backgroundColor = UiKit.Ink;
+            lens.cullingMask = 0;
+
+            MapPicker picker = null;
+            bool started = false;
+            picker = MapPicker.Create(names, delegate (int index)
+            {
+                if (started) return;
+                started = true;
+                picker.Close();
+                Destroy(backdrop);
+                Begin(maps[index]);
+            });
+        }
+
+        // Recargar la escena limpia todo el mapa anterior y vuelve a mostrar el selector.
+        private static void ReturnToPicker()
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
+        private void Begin(MapDefinition mapDefinition)
+        {
             CharacterDefinition character = GameContent.LoadCharacter(characterId);
-            MapView map = MapView.Create(mapDefinition);
+            map = MapView.Create(mapDefinition);
 
             SpawnDefinition spawn = mapDefinition.spawns[Random.Range(0, mapDefinition.spawns.Length)];
             hud = GameHud.Create();
             CharacterView body = CharacterView.Create("Cuerpo_Jugador", character, outfitId);
             player = PlayerAvatar.Create("Jugador", body, map, spawn, hud);
 
-            for (int i = 0; i < mapDefinition.mannequins.Length; i++)
+            int mannequins = mapDefinition.mannequins != null ? mapDefinition.mannequins.Length : 0;
+            for (int i = 0; i < mannequins; i++)
                 Mannequin.Create(character, mapDefinition.mannequins[i], 2f + i * 3f);
 
-            ThirdPersonCamera rig = CreateCamera(mapDefinition);
+            rig = CreateCamera(mapDefinition);
             rig.Follow(player, spawn.yaw);
 
             QualityTuner quality = gameObject.AddComponent<QualityTuner>();
@@ -43,9 +89,22 @@ namespace MysteryHunt.App
 
             goals.CluesTotal = map.ClueCount;
             hud.Bind(player, rig, quality);
-            hud.SetGoal(goals.Text(), false);
+            hud.MapsRequested += ReturnToPicker;
+            if (mapDefinition.metas == "exploracion") StartExploration();
+            hud.SetGoal(exploration != null ? exploration.Text() : goals.Text(), false);
             player.Ticked += OnPlayerTicked;
             player.Used += OnPlayerUsed;
+            player.HidingChanged += OnHidingChanged;
+        }
+
+        private void StartExploration()
+        {
+            exploration = new ExplorationGoals();
+            foreach (Interactable item in map.Interactables)
+            {
+                if (item is InspectInteractable) exploration.Register(item.Definition.zone);
+            }
+            hud.SetTitle(map.Definition.nombre);
         }
 
         private static ThirdPersonCamera CreateCamera(MapDefinition map)
@@ -67,13 +126,56 @@ namespace MysteryHunt.App
             if (player.State.JumpedThisTick) sounds.PlayJump();
             if (player.State.LandedThisTick) sounds.PlayLand();
 
+            if (exploration != null)
+            {
+                TickExploration();
+                return;
+            }
+
             bool completed = goals.Tick(player.State, dt);
             if (completed) sounds.PlayGoal();
             hud.SetGoal(goals.Text(), completed);
         }
 
+        private void TickExploration()
+        {
+            ZoneDefinition zone = map.FindZone(player.transform.position);
+            if (zone != null && !zone.outside) exploration.Entered = true;
+
+            string label = zone != null ? zone.nombre : "";
+            int pending = zone != null ? exploration.PendingIn(zone.id) : 0;
+            if (pending > 0) label += pending == 1 ? "\nQueda 1 rastro" : "\nQuedan " + pending + " rastros";
+            hud.SetZone(label);
+
+            bool completed = exploration.Tick();
+            if (completed) sounds.PlayGoal();
+            hud.SetGoal(exploration.Text(), completed);
+        }
+
+        private void OnHidingChanged(HideInteractable spot, bool hidden)
+        {
+            sounds.PlayHide();
+            if (!hidden) return;
+            if (exploration != null) exploration.HidOnce = true;
+            // La vista arranca hacia afuera del escondite; el jugador puede girarla.
+            rig.Orbit.Yaw = spot.Definition.yaw;
+        }
+
         private void OnPlayerUsed(Interactable item)
         {
+            InspectInteractable inspect = item as InspectInteractable;
+            if (inspect != null)
+            {
+                if (!inspect.Done)
+                {
+                    if (exploration != null) exploration.Investigated(inspect.Definition.zone);
+                    sounds.PlayClue();
+                }
+                ZoneDefinition zone = map.FindZone(player.transform.position);
+                hud.ShowNote(zone != null ? zone.nombre : "Hallazgo", inspect.Definition.text);
+                return;
+            }
+
             if (item is ClueInteractable)
             {
                 goals.CluesFound++;
