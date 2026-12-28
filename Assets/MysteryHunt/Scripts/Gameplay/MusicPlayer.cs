@@ -11,15 +11,19 @@ namespace MysteryHunt.Gameplay
         public const string Menu = "menu";
         public const string Round = "ronda";
         public const string Final = "final";
+        public const string Silence = "";
 
         private const string Key = "mh_musica";
-        private const float Level = 0.5f;
+        private const float MenuLevel = 0.5f;
+        // Durante el juego queda muy por debajo de pasos y avisos.
+        private const float PlayLevel = 0.14f;
         private const float FadeSeconds = 1.6f;
 
         private static MusicPlayer current;
 
         private readonly AudioSource[] decks = new AudioSource[2];
         private readonly float[] fades = new float[2];
+        private readonly float[] levels = new float[2];
         private int active;
         private string playing = "";
         private float duck = 1f;
@@ -67,6 +71,11 @@ namespace MysteryHunt.Gameplay
         private void Switch(string track)
         {
             if (track == playing) return;
+            if (track == Silence)
+            {
+                playing = Silence;
+                return;
+            }
             AudioClip clip = Resources.Load<AudioClip>("Musica/" + track);
             if (clip == null)
             {
@@ -76,6 +85,7 @@ namespace MysteryHunt.Gameplay
             playing = track;
             active = 1 - active;
             fades[active] = 0f;
+            levels[active] = track == Menu ? MenuLevel : PlayLevel;
             decks[active].clip = clip;
             decks[active].Play();
         }
@@ -84,12 +94,12 @@ namespace MysteryHunt.Gameplay
         {
             float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
             duck = Mathf.MoveTowards(duck, DuckTarget(), dt * 3f);
-            float master = Enabled ? Level * duck : 0f;
+            float master = Enabled ? duck : 0f;
             for (int i = 0; i < decks.Length; i++)
             {
-                fades[i] = Mathf.MoveTowards(fades[i], i == active ? 1f : 0f, dt / FadeSeconds);
-                decks[i].volume = Mathf.Sin(fades[i] * Mathf.PI * 0.5f) * master;
-                if (i != active && fades[i] <= 0f && decks[i].isPlaying) decks[i].Stop();
+                fades[i] = Mathf.MoveTowards(fades[i], i == active && playing != Silence ? 1f : 0f, dt / FadeSeconds);
+                decks[i].volume = Mathf.Sin(fades[i] * Mathf.PI * 0.5f) * levels[i] * master;
+                if ((i != active || playing == Silence) && fades[i] <= 0f && decks[i].isPlaying) decks[i].Stop();
             }
         }
 

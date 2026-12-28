@@ -61,7 +61,9 @@ namespace MysteryHunt.App
                 MusicPlayer.Play(MusicPlayer.Menu);
                 return;
             }
-            MusicPlayer.Play(Round.Phase == RoundPhase.Playing && Round.TimeLeft <= FinalSeconds ? MusicPlayer.Final : MusicPlayer.Round);
+            // En línea se juega sin música para que la voz se entienda; con bots queda muy baja.
+            if (OnlineLink.Current != null) MusicPlayer.Play(MusicPlayer.Silence);
+            else MusicPlayer.Play(Round.Phase == RoundPhase.Playing && Round.TimeLeft <= FinalSeconds ? MusicPlayer.Final : MusicPlayer.Round);
             if (Round.Phase == RoundPhase.Playing) panel.HideRole();
 
             Vector3 at = rig.Target.transform.position;
