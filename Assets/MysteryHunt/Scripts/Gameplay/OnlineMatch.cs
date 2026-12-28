@@ -55,6 +55,12 @@ namespace MysteryHunt.Gameplay
             return match;
         }
 
+        public static string OutfitOf(NetMessage start, int player, CharacterDefinition character)
+        {
+            int index = start.outfits != null && player < start.outfits.Length ? start.outfits[player] : player;
+            return character.outfits[index % character.outfits.Length].id;
+        }
+
         public static SpawnDefinition SpawnOf(NetMessage start, int player)
         {
             int at = player * NetMessage.Stride;
@@ -84,7 +90,7 @@ namespace MysteryHunt.Gameplay
                 PlayerAvatar avatar = local;
                 if (i != Local)
                 {
-                    CharacterView body = CharacterView.Create("Cuerpo_" + i, character, character.outfits[i % character.outfits.Length].id);
+                    CharacterView body = CharacterView.Create("Cuerpo_" + i, character, OutfitOf(start, i, character));
                     body.SetShadows(false);
                     avatar = PlayerAvatar.Create("Jugador_" + i, body, map, SpawnOf(start, i), null);
                     avatar.BecomePuppet();

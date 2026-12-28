@@ -31,6 +31,8 @@ namespace MysteryHunt.Core
         public int cn;
         public float[] p;
         public bool[] alives;
+        /// <summary>Personaje de cada jugador, en el orden de los atuendos del JSON.</summary>
+        public int[] outfits;
         public float[] net;
         public int sec;
 

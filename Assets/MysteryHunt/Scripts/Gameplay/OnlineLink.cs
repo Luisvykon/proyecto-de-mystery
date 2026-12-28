@@ -21,6 +21,7 @@ namespace MysteryHunt.Gameplay
         private NetClient client;
         private string token;
         private string playerName;
+        private int outfit;
         private string wanted;
         private bool greeted;
         private bool leaving;
@@ -49,7 +50,7 @@ namespace MysteryHunt.Gameplay
         }
 
         /// <summary>room es el código de 6 números, o "nueva" para crear una sala.</summary>
-        public static OnlineLink Open(string room, string name)
+        public static OnlineLink Open(string room, string name, int outfitIndex)
         {
             if (Current != null) Current.Leave();
             OnlineLink link = new GameObject("Conexion").AddComponent<OnlineLink>();
@@ -57,6 +58,7 @@ namespace MysteryHunt.Gameplay
             Current = link;
             link.token = LoadToken();
             link.playerName = name;
+            link.outfit = outfitIndex;
             link.wanted = room;
             link.Voice = link.gameObject.AddComponent<VoiceChat>();
             link.Voice.Bind(link);
@@ -80,7 +82,7 @@ namespace MysteryHunt.Gameplay
             if (client != null) client.Dispose();
             greeted = false;
             client = new NetClient(ServerUrl + "?sala=" + wanted);
-            client.Send(JsonUtility.ToJson(new Hello { t = "hola", v = NetMessage.Version, name = playerName, token = token }));
+            client.Send(JsonUtility.ToJson(new Hello { t = "hola", v = NetMessage.Version, name = playerName, token = token, outfit = outfit }));
         }
 
         [Serializable]
@@ -90,6 +92,7 @@ namespace MysteryHunt.Gameplay
             public int v;
             public string name;
             public string token;
+            public int outfit;
         }
 
         private void Update()
@@ -179,6 +182,13 @@ namespace MysteryHunt.Gameplay
             if (client != null) client.Dispose();
             client = null;
             if (RoomChanged != null) RoomChanged();
+        }
+
+        /// <summary>Cambia de personaje estando en la sala. Se ve desde la siguiente partida.</summary>
+        public void SetOutfit(int index)
+        {
+            outfit = index;
+            if (client != null && greeted) client.Send("{\"t\":\"ropa\",\"outfit\":" + index + "}");
         }
 
         public bool IsHost { get { return Room != null && Room.you == Room.host; } }

@@ -15,6 +15,7 @@ namespace MysteryHunt.UI
         private RectTransform safe;
         private RectTransform page;
         private Action back;
+        private CharacterDefinition character;
         private Action started;
         private OnlineLink link;
         private VoicePanel voice;
@@ -26,12 +27,13 @@ namespace MysteryHunt.UI
         private string message = "";
 
         /// <summary>started se llama cuando el servidor da inicio a la partida.</summary>
-        public static OnlineScreen Create(Action started, Action back)
+        public static OnlineScreen Create(CharacterDefinition character, Action started, Action back)
         {
             Transform canvas = UiScreen.CreateCanvas("EnLinea");
             OnlineScreen screen = canvas.gameObject.AddComponent<OnlineScreen>();
             screen.safe = UiScreen.CreateSafeArea(canvas);
             screen.back = back;
+            screen.character = character;
             screen.started = started;
             if (OnlineLink.Current != null)
             {
@@ -185,7 +187,7 @@ namespace MysteryHunt.UI
         private void Connect(string room)
         {
             if (room == "nueva" && !SaveName()) return;
-            Attach(OnlineLink.Open(room, PlayerPrefs.GetString(NameKey, "Jugador")));
+            Attach(OnlineLink.Open(room, PlayerPrefs.GetString(NameKey, "Jugador"), OutfitChoice.Index(character)));
             ShowConnecting();
         }
 
@@ -239,7 +241,19 @@ namespace MysteryHunt.UI
             else Line("Esperando a que " + room.names[Mathf.Max(0, room.host)] + " comience", 28, UiKit.Mint, -438f, 40f);
 
             Line("Los bots completan los lugares que falten, hasta 8", 21, UiKit.WithAlpha(UiKit.Cream, 0.7f), -596f, 28f);
-            Button("Salir", 0f, -632f, 220f, 62f, 25, false, LeaveRoom);
+            Button("Personaje", -122f, -632f, 230f, 62f, 25, false, ChooseOutfit);
+            Button("Salir", 122f, -632f, 230f, 62f, 25, false, LeaveRoom);
+        }
+
+        // La sala sigue conectada mientras se elige; si empieza la partida, se entra con lo último guardado.
+        private void ChooseOutfit()
+        {
+            safe.gameObject.SetActive(false);
+            OutfitScreen.Create(character, delegate (int index)
+            {
+                safe.gameObject.SetActive(true);
+                if (link != null) link.SetOutfit(index);
+            });
         }
     }
 }

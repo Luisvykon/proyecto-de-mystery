@@ -17,7 +17,6 @@ namespace MysteryHunt.App
         [SerializeField] private string[] availableMaps = { "patio", "mansion" };
         [SerializeField] private string roundMapId = "mansion";
         [SerializeField] private string characterId = "cazador";
-        [SerializeField] private string outfitId = "detective";
 
         // Sobrevive a recargar la escena: así funciona Jugar otra vez.
         private static RoundSetup pendingRound;
@@ -51,7 +50,7 @@ namespace MysteryHunt.App
         private void ShowPicker()
         {
             MapDefinition[] maps = new MapDefinition[availableMaps.Length];
-            string[] names = new string[availableMaps.Length + 2];
+            string[] names = new string[availableMaps.Length + 3];
             for (int i = 0; i < maps.Length; i++)
             {
                 maps[i] = GameContent.LoadMap(availableMaps[i]);
@@ -59,6 +58,7 @@ namespace MysteryHunt.App
             }
             names[maps.Length] = "Partida con bots";
             names[maps.Length + 1] = "Jugar en familia (en línea)";
+            names[maps.Length + 2] = "Elegir personaje";
 
             GameObject backdrop = CreateBackdrop();
 
@@ -78,7 +78,8 @@ namespace MysteryHunt.App
                 else
                 {
                     Destroy(backdrop);
-                    ShowOnline();
+                    if (index == maps.Length + 1) ShowOnline();
+                    else OutfitScreen.Create(GameContent.LoadCharacter(characterId), delegate { ReturnToPicker(); });
                 }
             });
         }
@@ -100,7 +101,7 @@ namespace MysteryHunt.App
         private void ShowOnline()
         {
             CreateBackdrop();
-            OnlineScreen.Create(ReturnToPicker, ReturnToPicker);
+            OnlineScreen.Create(GameContent.LoadCharacter(characterId), ReturnToPicker, ReturnToPicker);
         }
 
         private void BeginOnline(OnlineLink link)
@@ -109,8 +110,8 @@ namespace MysteryHunt.App
             CharacterDefinition character = GameContent.LoadCharacter(characterId);
             MapDefinition definition = GameContent.LoadMap(roundMapId);
             OnlineMatch match = null;
-            outfitId = character.outfits[start.you % character.outfits.Length].id;
-            BuildScene(definition, character, OnlineMatch.SpawnOf(start, start.you), delegate (GameHud screen)
+            string outfitId = OnlineMatch.OutfitOf(start, start.you, character);
+            BuildScene(definition, character, OnlineMatch.SpawnOf(start, start.you), outfitId, delegate (GameHud screen)
             {
                 match = OnlineMatch.Create(link, screen);
                 return match;
@@ -206,7 +207,7 @@ namespace MysteryHunt.App
         {
             CharacterDefinition character = GameContent.LoadCharacter(characterId);
             int spawnIndex = Random.Range(0, mapDefinition.spawns.Length);
-            BuildScene(mapDefinition, character, mapDefinition.spawns[spawnIndex], delegate (GameHud screen) { return screen; });
+            BuildScene(mapDefinition, character, mapDefinition.spawns[spawnIndex], character.outfits[OutfitChoice.Index(character)].id, delegate (GameHud screen) { return screen; });
 
             goals.CluesTotal = map.ClueCount;
             hud.MapsRequested += ReturnToPicker;
@@ -217,7 +218,7 @@ namespace MysteryHunt.App
         }
 
         /// <summary>Mapa, personaje, cámara y pantalla. commands dice quién maneja al personaje a partir del HUD.</summary>
-        private void BuildScene(MapDefinition mapDefinition, CharacterDefinition character, SpawnDefinition spawn, System.Func<GameHud, ICommandSource> commands)
+        private void BuildScene(MapDefinition mapDefinition, CharacterDefinition character, SpawnDefinition spawn, string outfitId, System.Func<GameHud, ICommandSource> commands)
         {
             map = MapView.Create(mapDefinition);
             hud = GameHud.Create();

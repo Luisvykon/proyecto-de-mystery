@@ -93,6 +93,10 @@ Android 8.0 o posterior. Abre el APK y permite instalar desde esa fuente. Los AP
 - [ ] FPS con los 8 personajes durante una partida completa
 - [ ] El patio y la exploración de la mansión siguen igual
 
+## Elegir personaje
+
+En el menú, **Elegir personaje**. En línea también se puede cambiar desde la sala con el botón **Personaje**. Hay 8, todos originales; se definen en `Resources/Personajes/cazador.json`. Los bots usan los que quedan libres.
+
 ## Cómo se juega en línea
 
 1. Todos instalan el mismo APK y eligen **Jugar en familia (en línea)**.
