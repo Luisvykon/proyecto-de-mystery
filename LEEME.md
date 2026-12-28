@@ -2,7 +2,7 @@
 
 Juego 3D de misterio para Android. Unity 6.3 LTS (6000.3.30f1), C#, URP.
 
-**Estado: Fases 1 y 2 escritas, pendientes de generar el APK y probarlo en un teléfono.**
+**Estado: Fases 1 y 2 en un APK de prueba, generado el 28 de diciembre de 2026. Falta probarlo en un teléfono.**
 
 - Fase 1: personaje, cámara en tercera persona, controles táctiles y patio de entrenamiento.
 - Fase 2: mansión abandonada de dos pisos, con 12 habitaciones y dos pasillos, jardín, 14 escondites y 11 rastros en 7 zonas de investigación.
@@ -17,7 +17,7 @@ Al abrir el juego se elige el mapa. El botón **Mapas** regresa a esa pantalla.
 | Mapa: aparición, puerta, escalera, cajas, pasillo y las 4 pistas alcanzables | Recorrido completo simulado |
 | Reglas de escondites, zonas, investigación y metas | Pruebas automáticas ejecutadas en C# |
 | Mansión: todas las zonas, puertas, escondites, interruptores y rastros se alcanzan | Recorrido simulado con el tamaño real del personaje (`Herramientas/Mapas/recorrer.py`) |
-| Capa de Unity (`Gameplay`, `UI`, `App`, `Editor`) | Compila contra las librerías de Unity 6000.3.30f1 (**Actions > Revisar código**). URP y el sistema de entrada se revisan con declaraciones mínimas. **Sin ejecutar todavía** |
+| Capa de Unity (`Gameplay`, `UI`, `App`, `Editor`) | Compila contra las librerías de Unity 6000.3.30f1 (**Actions > Revisar código**). Compilada completa por Unity y empaquetada en el APK. **Sin ejecutar todavía en un teléfono** |
 | APK en un teléfono real | **Sin probar todavía** |
 
 ## Opción A: APK desde GitHub, sin dejar Unity abierto en tu computadora
