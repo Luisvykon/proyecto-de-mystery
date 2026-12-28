@@ -36,6 +36,11 @@ jobs:
           WRANGLER_SEND_METRICS: 'false'
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::Falta el secreto CLOUDFLARE_API_TOKEN"; exit 1; fi
+          # Si al copiar se pegaron saltos de línea o texto extra, se usa solo la primera palabra.
+          limpio=$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '\r' | awk 'NF { print $1; exit }')
+          echo "::add-mask::$limpio"
+          echo "Líneas guardadas: $(printf '%s\n' "$CLOUDFLARE_API_TOKEN" | grep -c .); largo de la llave: ${#limpio}"
+          export CLOUDFLARE_API_TOKEN="$limpio"
           npx --yes wrangler@4 deploy
       - name: Probar en línea
         run: node Servidor/pruebas/en-linea.mjs wss://mystery-hunt.luisalvarado279.workers.dev/ws
