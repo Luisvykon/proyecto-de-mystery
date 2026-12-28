@@ -36,8 +36,10 @@ jobs:
           WRANGLER_SEND_METRICS: 'false'
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::Falta el secreto CLOUDFLARE_API_TOKEN"; exit 1; fi
-          # Si al copiar se pegaron saltos de línea o texto extra, se usa solo la primera palabra.
-          limpio=$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '\r' | awk 'NF { print $1; exit }')
+          # Cloudflare muestra el token suelto y también dentro de un comando curl de ejemplo: sirve cualquiera de los dos.
+          texto=$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '\r')
+          limpio=$(printf '%s' "$texto" | sed -nE 's/.*Bearer +([A-Za-z0-9_-]+).*/\1/p' | head -1)
+          [ -n "$limpio" ] || limpio=$(printf '%s' "$texto" | awk 'NF { print $1; exit }')
           echo "::add-mask::$limpio"
           echo "Líneas guardadas: $(printf '%s\n' "$CLOUDFLARE_API_TOKEN" | grep -c .); largo de la llave: ${#limpio}"
           export CLOUDFLARE_API_TOKEN="$limpio"
