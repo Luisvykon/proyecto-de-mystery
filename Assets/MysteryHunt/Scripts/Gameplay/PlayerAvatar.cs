@@ -54,6 +54,11 @@ namespace MysteryHunt.Gameplay
             get { return Killer && Reachable is HideInteractable ? "Revisar" : Reachable.Prompt; }
         }
 
+        /// <summary>El servidor decide lo que se usa; aquí solo se adelanta el movimiento.</summary>
+        public bool Online { get; set; }
+        /// <summary>Lo mueve la red, no la física de este teléfono.</summary>
+        public bool Puppet { get; private set; }
+
         /// <summary>Pidió la acción de su rol, con el giro de su cámara.</summary>
         public event Action<float> Acted;
         public event Action<HideInteractable> Searched;
@@ -97,6 +102,7 @@ namespace MysteryHunt.Gameplay
 
         private void FixedUpdate()
         {
+            if (Puppet) return;
             float dt = Time.fixedDeltaTime;
             tick++;
             PlayerCommand command = commands.Next(tick);
@@ -118,6 +124,7 @@ namespace MysteryHunt.Gameplay
             if (State.LandedThisTick) view.NotifyLanded();
 
             Reachable = map.FindReachable(transform.position, State.FacingYaw, Killer);
+            if (Online) return;
             if (command.Interact && Reachable != null)
             {
                 Interactable target = Reachable;
@@ -182,7 +189,7 @@ namespace MysteryHunt.Gameplay
         {
             Reachable = hideSpot;
             LocomotionSimulator.Step(State, Config, HidingRules.Restrict(command), true, false, dt);
-            if (HidingRules.Tick(Hiding, command.Interact, dt)) LeaveHiding();
+            if (!Online && HidingRules.Tick(Hiding, command.Interact, dt)) LeaveHiding();
         }
 
         /// <summary>Sale del escondite, por voluntad propia o porque lo descubrieron.</summary>
@@ -196,6 +203,64 @@ namespace MysteryHunt.Gameplay
             view.SetConcealed(false);
             spot.Release();
             if (HidingChanged != null) HidingChanged(spot, false);
+        }
+
+        // ---------- en línea ----------
+
+        public void BecomePuppet()
+        {
+            Puppet = true;
+            body.enabled = false;
+        }
+
+        /// <summary>Coloca a un jugador remoto en un momento recibido de la red.</summary>
+        public void Follow(NetSample sample)
+        {
+            bool hidden = (sample.Flags & NetMessage.FlagHidden) != 0;
+            if (hidden != Hiding.Hidden)
+            {
+                Hiding.Hidden = hidden;
+                view.SetConcealed(hidden);
+            }
+            // El servidor no dice dónde está quien se escondió, salvo a los espectadores.
+            if (hidden && sample.X == 0f && sample.Y == 0f && sample.Z == 0f) return;
+
+            bool landed = !State.Grounded && (sample.Flags & NetMessage.FlagGrounded) != 0;
+            transform.position = new Vector3(sample.X, sample.Y, sample.Z);
+            previousPosition = transform.position;
+            State.FacingYaw = sample.Yaw;
+            State.VelX = sample.VelX;
+            State.VelZ = sample.VelZ;
+            State.VelY = 0f;
+            State.Grounded = (sample.Flags & NetMessage.FlagGrounded) != 0;
+            State.Running = (sample.Flags & NetMessage.FlagRunning) != 0;
+            State.CelebrateLeft = (sample.Flags & NetMessage.FlagCelebrate) != 0 ? 0.1f : 0f;
+            State.InteractLeft = (sample.Flags & NetMessage.FlagInteract) != 0 ? 0.1f : 0f;
+            LookYaw = sample.Yaw;
+            if (landed) view.NotifyLanded();
+        }
+
+        /// <summary>Entra al escondite que confirmó el servidor.</summary>
+        public void HideIn(HideInteractable spot)
+        {
+            if (hideSpot == spot) return;
+            LeaveHiding();
+            EnterHiding(spot);
+        }
+
+        /// <summary>Avance que reporta el servidor. total en 0 significa que no investiga nada.</summary>
+        public void ShowInvestigation(float elapsed, float total)
+        {
+            Investigation.Active = total > 0f;
+            Investigation.Elapsed = elapsed;
+            Investigation.Needed = total;
+        }
+
+        /// <summary>Corrige la posición adelantada. Lo pequeño se reparte y respeta las paredes; lo grande se coloca directo.</summary>
+        public void Shift(Vector3 delta, bool direct)
+        {
+            if (direct) Teleport(transform.position + delta, true);
+            else if (body.enabled) body.Move(delta);
         }
 
         public void Stun(float seconds)
@@ -220,6 +285,7 @@ namespace MysteryHunt.Gameplay
         {
             if (tool == null) tool = key ? RoundProps.WindingKey(view.Hand) : RoundProps.NetLauncher(view.Hand, 0f);
             toolLeft = seconds;
+            State.InteractLeft = Mathf.Max(State.InteractLeft, 0.5f);
         }
 
         private void Teleport(Vector3 position, bool collides)

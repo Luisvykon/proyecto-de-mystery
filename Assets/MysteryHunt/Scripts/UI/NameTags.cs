@@ -12,13 +12,13 @@ namespace MysteryHunt.UI
         private const float MaxDistance = 10f;
 
         private readonly List<Text> tags = new List<Text>();
-        private RoundDirector director;
+        private IRoundHost director;
         private ThirdPersonCamera view;
         private Camera lens;
         private bool[] seen;
         private int nextCheck;
 
-        public static NameTags Create(GameHud hud, RoundDirector director, ThirdPersonCamera view)
+        public static NameTags Create(GameHud hud, IRoundHost director, ThirdPersonCamera view)
         {
             NameTags tags = hud.gameObject.AddComponent<NameTags>();
             tags.director = director;

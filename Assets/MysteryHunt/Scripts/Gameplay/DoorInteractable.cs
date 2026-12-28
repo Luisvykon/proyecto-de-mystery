@@ -26,7 +26,14 @@ namespace MysteryHunt.Gameplay
         {
             Vector3 toUser = userPosition - center;
             if (IsOpen && !InteractionRules.DoorCanClose(toUser.x, toUser.z)) return false;
-            IsOpen = !IsOpen;
+            return SetOpen(!IsOpen);
+        }
+
+        /// <summary>Devuelve verdadero si cambió.</summary>
+        public bool SetOpen(bool value)
+        {
+            if (IsOpen == value) return false;
+            IsOpen = value;
             leaf.enabled = !IsOpen;
             return true;
         }

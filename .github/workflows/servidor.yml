@@ -28,6 +28,7 @@ jobs:
         run: |
           node Servidor/pruebas/partidas.mjs 40
           node Servidor/pruebas/sala.mjs
+          node Servidor/pruebas/iguales.mjs
       - name: Publicar
         working-directory: Servidor
         env:

@@ -203,6 +203,12 @@ namespace MysteryHunt.Gameplay
             return index < 0 ? null : Definition.zones[index];
         }
 
+        public string ZoneName(float x, float y, float z)
+        {
+            ZoneDefinition zone = FindZone(new Vector3(x, y, z));
+            return zone != null ? zone.nombre : "la mansión";
+        }
+
         /// <summary>El mejor objeto a la mano según posición y dirección, o null. Con searching también cuentan los escondites ocupados.</summary>
         public Interactable FindReachable(Vector3 feet, float facingYaw, bool searching = false)
         {

@@ -19,8 +19,14 @@ namespace MysteryHunt.Gameplay
 
         public override bool Use(Vector3 userPosition)
         {
-            if (lamp == null) return false;
-            lamp.enabled = !lamp.enabled;
+            return lamp != null && SetOn(!lamp.enabled);
+        }
+
+        /// <summary>Devuelve verdadero si cambió.</summary>
+        public bool SetOn(bool value)
+        {
+            if (lamp == null || lamp.enabled == value) return false;
+            lamp.enabled = value;
             return true;
         }
     }

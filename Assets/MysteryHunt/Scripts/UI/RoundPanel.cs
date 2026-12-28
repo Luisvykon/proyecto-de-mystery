@@ -143,7 +143,7 @@ namespace MysteryHunt.UI
             spectatorName.text = playerName;
         }
 
-        public void ShowResult(Round round, int localIndex, bool won)
+        public void ShowResult(Round round, int localIndex, bool won, string replayText)
         {
             SetCrosshair(false);
             spectator.SetActive(false);
@@ -171,7 +171,7 @@ namespace MysteryHunt.UI
                 AddCell(row.transform, state, UiKit.WithAlpha(UiKit.Cream, 0.75f), TextAnchor.MiddleRight);
             }
 
-            AddButton(safe, "Jugar otra vez", UiKit.Mint, UiKit.Ink, -170f, delegate { if (ReplayRequested != null) ReplayRequested(); });
+            AddButton(safe, replayText, UiKit.Mint, UiKit.Ink, -170f, delegate { if (ReplayRequested != null) ReplayRequested(); });
             AddButton(safe, "Salir", UiKit.WithAlpha(UiKit.Cream, 0.16f), UiKit.Cream, 170f, delegate { if (MapsRequested != null) MapsRequested(); });
         }
 

@@ -7,15 +7,12 @@ namespace MysteryHunt.Gameplay
 {
     /// <summary>
     /// Lleva una ronda sobre el mapa: une las reglas (Round) con los personajes y los bots.
-    /// Corre después de los personajes en cada tick. En la Fase 4 esta parte vivirá en el servidor.
+    /// Corre después de los personajes en cada tick. En línea, este trabajo lo hace el servidor (Servidor/src/partida.js).
     /// </summary>
     [DefaultExecutionOrder(50)]
-    public sealed class RoundDirector : MonoBehaviour, IBotWorld
+    public sealed class RoundDirector : MonoBehaviour, IBotWorld, IRoundHost
     {
         public const int LocalPlayer = 0;
-
-        private const float ToolSeconds = 1.4f;
-        private const float StunSeconds = 2.5f;
 
         private static readonly string[] BotNames = { "Ramona", "Nacho", "Inés", "Beto", "Olga", "Chuy", "Tere", "Paco", "Lola", "Memo", "Nora" };
 
@@ -25,9 +22,11 @@ namespace MysteryHunt.Gameplay
         private NavGraph nav;
         private DoorInteractable[] doors;
         private Interactable[] targets;
-        private GameObject netOnFloor;
+        private RoundStage stage;
 
         public Round Round { get; private set; }
+        public int Local { get { return LocalPlayer; } }
+        public string Status { get { return ""; } }
         public IList<PlayerAvatar> Avatars { get { return avatars; } }
 
         /// <summary>Avisa cada suceso ya aplicado, para sonidos y pantallas.</summary>
@@ -85,6 +84,7 @@ namespace MysteryHunt.Gameplay
                 brains.Add(brain);
             }
 
+            stage = new RoundStage(avatars);
             for (int i = 0; i < avatars.Count; i++) Wire(i);
             Sync();
         }
@@ -149,74 +149,20 @@ namespace MysteryHunt.Gameplay
 
         private void Apply(RoundEvent e)
         {
-            Vector3 at = new Vector3(e.X, e.Y, e.Z);
             foreach (BotBrain brain in brains)
             {
                 if (brain != null) brain.Notify(e);
             }
 
-            switch (e.Type)
-            {
-                case RoundEventType.Started:
-                    foreach (PlayerAvatar avatar in avatars) avatar.Frozen = false;
-                    break;
-                case RoundEventType.Eliminated:
-                    avatars[e.Actor].ShowTool(true, ToolSeconds);
-                    avatars[e.Target].Remove();
-                    RoundProps.Puff(at + Vector3.up, "D9583F");
-                    RoundProps.ChalkMark(at);
-                    break;
-                case RoundEventType.Captured:
-                    ThrowNet(e.Actor, at + Vector3.up);
-                    avatars[e.Target].Frozen = true;
-                    RoundProps.Cage(at);
-                    break;
-                case RoundEventType.WrongTarget:
-                    ThrowNet(e.Actor, at + Vector3.up);
-                    avatars[e.Target].Stun(StunSeconds);
-                    Destroy(RoundProps.Cage(at), StunSeconds);
-                    break;
-                case RoundEventType.Missed:
-                    if (Round.Players[e.Actor].HasNet)
-                        ThrowNet(e.Actor, at + Vector3.up + Quaternion.Euler(0f, avatars[e.Actor].LookYaw, 0f) * Vector3.forward * 9f);
-                    else avatars[e.Actor].ShowTool(true, ToolSeconds);
-                    break;
-                case RoundEventType.NetDropped: DropNet(at); break;
-                case RoundEventType.NetPicked: if (netOnFloor != null) Destroy(netOnFloor); break;
-                case RoundEventType.Ended:
-                    foreach (PlayerAvatar avatar in avatars) avatar.Frozen = true;
-                    break;
-            }
+            stage.Apply(e);
             if (Happened != null) Happened(e);
         }
-
-        private void ThrowNet(int actor, Vector3 to)
-        {
-            PlayerAvatar avatar = avatars[actor];
-            avatar.ShowTool(false, ToolSeconds);
-            Vector3 from = avatar.transform.position + Vector3.up * 1.2f;
-            RaycastHit hit;
-            if (Physics.Linecast(from, to, out hit, WorldMask, QueryTriggerInteraction.Ignore)) to = hit.point;
-            RoundProps.Flight(from, to);
-        }
-
-        private void DropNet(Vector3 floor)
-        {
-            netOnFloor = new GameObject("RedEnElPiso");
-            netOnFloor.transform.position = floor + Vector3.up * 0.9f;
-            RoundProps.NetLauncher(netOnFloor.transform, 1.3f);
-            netOnFloor.AddComponent<SlowSpin>();
-        }
-
-        private static int WorldMask { get { return ~(1 << PlayerAvatar.CharacterLayer); } }
 
         // ---------- lo que preguntan los bots y las reglas ----------
 
         public bool CanSee(int from, int to)
         {
-            Vector3 a = avatars[from].transform.position + Vector3.up * 1.35f;
-            Vector3 b = avatars[to].transform.position + Vector3.up * 1.2f;
-            return !Physics.Linecast(a, b, WorldMask, QueryTriggerInteraction.Ignore);
+            return RoundStage.CanSee(avatars[from], avatars[to]);
         }
 
         public bool DoorIsOpen(int door)
@@ -238,8 +184,7 @@ namespace MysteryHunt.Gameplay
 
         public string ZoneName(float x, float y, float z)
         {
-            int index = ZoneRules.Find(map.Definition.zones, x, y, z);
-            return index < 0 ? "la mansión" : map.Definition.zones[index].nombre;
+            return map.ZoneName(x, y, z);
         }
     }
 

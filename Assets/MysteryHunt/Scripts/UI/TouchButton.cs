@@ -17,6 +17,7 @@ namespace MysteryHunt.UI
         private bool dimmed;
 
         public event Action Pressed;
+        public event Action Released;
 
         public static TouchButton Create(string text, Transform parent, Vector2 position, float size, int fontSize, Color faceColor, Color textColor)
         {
@@ -69,13 +70,20 @@ namespace MysteryHunt.UI
 
         public void OnPointerUp(PointerEventData data)
         {
-            pressed = false;
+            Release();
             Refresh();
+        }
+
+        private void Release()
+        {
+            if (!pressed) return;
+            pressed = false;
+            if (Released != null) Released();
         }
 
         private void OnDisable()
         {
-            pressed = false;
+            Release();
             if (face != null) Refresh();
         }
 

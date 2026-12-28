@@ -33,7 +33,12 @@ namespace MysteryHunt.App
 
         private void Start()
         {
-            if (pendingRound != null)
+            if (OnlineLink.Current != null)
+            {
+                if (OnlineLink.Current.PendingStart != null) BeginOnline(OnlineLink.Current);
+                else ShowOnline();
+            }
+            else if (pendingRound != null)
             {
                 RoundSetup setup = pendingRound;
                 pendingRound = null;
@@ -46,19 +51,16 @@ namespace MysteryHunt.App
         private void ShowPicker()
         {
             MapDefinition[] maps = new MapDefinition[availableMaps.Length];
-            string[] names = new string[availableMaps.Length + 1];
+            string[] names = new string[availableMaps.Length + 2];
             for (int i = 0; i < maps.Length; i++)
             {
                 maps[i] = GameContent.LoadMap(availableMaps[i]);
                 names[i] = maps[i].metas == "exploracion" ? "Explorar: " + maps[i].nombre : maps[i].nombre;
             }
             names[maps.Length] = "Partida con bots";
+            names[maps.Length + 1] = "Jugar en familia (en línea)";
 
-            GameObject backdrop = new GameObject("CamaraMenu");
-            Camera lens = backdrop.AddComponent<Camera>();
-            lens.clearFlags = CameraClearFlags.SolidColor;
-            lens.backgroundColor = UiKit.Ink;
-            lens.cullingMask = 0;
+            GameObject backdrop = CreateBackdrop();
 
             MapPicker picker = null;
             bool started = false;
@@ -72,8 +74,90 @@ namespace MysteryHunt.App
                     Destroy(backdrop);
                     Begin(maps[index], null);
                 }
-                else ShowMatchSetup(backdrop);
+                else if (index == maps.Length) ShowMatchSetup(backdrop);
+                else
+                {
+                    Destroy(backdrop);
+                    ShowOnline();
+                }
             });
+        }
+
+        private static GameObject CreateBackdrop()
+        {
+            GameObject backdrop = new GameObject("CamaraMenu");
+            Camera lens = backdrop.AddComponent<Camera>();
+            lens.clearFlags = CameraClearFlags.SolidColor;
+            lens.backgroundColor = UiKit.Ink;
+            lens.cullingMask = 0;
+            // La voz de la sala necesita quien escuche, aunque todavía no haya partida.
+            backdrop.AddComponent<AudioListener>();
+            return backdrop;
+        }
+
+        // ---------- en línea ----------
+
+        private void ShowOnline()
+        {
+            CreateBackdrop();
+            OnlineScreen.Create(ReturnToPicker, ReturnToPicker);
+        }
+
+        private void BeginOnline(OnlineLink link)
+        {
+            NetMessage start = link.TakeStart();
+            CharacterDefinition character = GameContent.LoadCharacter(characterId);
+            MapDefinition definition = GameContent.LoadMap(roundMapId);
+            OnlineMatch match = null;
+            outfitId = character.outfits[start.you % character.outfits.Length].id;
+            BuildScene(definition, character, OnlineMatch.SpawnOf(start, start.you), delegate (GameHud screen)
+            {
+                match = OnlineMatch.Create(link, screen);
+                return match;
+            });
+            match.Begin(start, map, player, character);
+
+            RoundPanel panel = RoundPanel.Create(hud);
+            VoicePanel.Create(link, new Vector2(16f, 330f));
+            round = RoundSession.Create(match, panel, hud, rig, sounds, map);
+            round.ReplayText = "Volver a la sala";
+            panel.ReplayRequested += ReturnToPicker;
+            panel.MapsRequested += LeaveOnline;
+            hud.MapsRequested += LeaveOnline;
+            WireScene();
+
+            match.ClueRead += delegate (Interactable item, bool fresh)
+            {
+                if (fresh) sounds.PlayClue();
+                hud.ShowNote(map.ZoneName(player.transform.position.x, player.transform.position.y, player.transform.position.z), item.Definition.text);
+            };
+            match.SpotTaken += delegate { hud.ShowNote("Ocupado", "Ya hay alguien escondido ahí."); };
+            match.ItemChanged += delegate (Interactable item)
+            {
+                if (Vector3.Distance(item.Center, rig.Target.transform.position) < 7f) sounds.PlayUse();
+            };
+            // Si el anfitrión empieza otra ronda mientras se ve el resultado, se entra directo.
+            // Si la sala se cierra, la pantalla en línea explica por qué.
+            System.Action check = null;
+            check = delegate
+            {
+                bool over = match.Round.Phase == RoundPhase.Ended;
+                // La ronda terminó mientras no había conexión.
+                bool missedEnd = !over && link.Room != null && !link.Room.playing;
+                if (link.Error == null && !missedEnd && !(over && link.PendingStart != null)) return;
+                link.RoomChanged -= check;
+                link.Ready = false;
+                ReturnToPicker();
+            };
+            link.RoomChanged += check;
+            match.Closed += delegate { link.RoomChanged -= check; };
+            match.Happened += delegate (RoundEvent e) { if (e.Type == RoundEventType.Ended) link.Ready = false; };
+        }
+
+        private static void LeaveOnline()
+        {
+            if (OnlineLink.Current != null) OnlineLink.Current.Leave();
+            ReturnToPicker();
         }
 
         private void ShowMatchSetup(GameObject backdrop)
@@ -121,13 +205,24 @@ namespace MysteryHunt.App
         private void Begin(MapDefinition mapDefinition, RoundSetup setup)
         {
             CharacterDefinition character = GameContent.LoadCharacter(characterId);
-            map = MapView.Create(mapDefinition);
-
             int spawnIndex = Random.Range(0, mapDefinition.spawns.Length);
-            SpawnDefinition spawn = mapDefinition.spawns[spawnIndex];
+            BuildScene(mapDefinition, character, mapDefinition.spawns[spawnIndex], delegate (GameHud screen) { return screen; });
+
+            goals.CluesTotal = map.ClueCount;
+            hud.MapsRequested += ReturnToPicker;
+            if (setup != null) StartRound(setup, character, spawnIndex);
+            else if (mapDefinition.metas == "exploracion") StartExploration();
+            if (round == null) hud.SetGoal(exploration != null ? exploration.Text() : goals.Text(), false);
+            WireScene();
+        }
+
+        /// <summary>Mapa, personaje, cámara y pantalla. commands dice quién maneja al personaje a partir del HUD.</summary>
+        private void BuildScene(MapDefinition mapDefinition, CharacterDefinition character, SpawnDefinition spawn, System.Func<GameHud, ICommandSource> commands)
+        {
+            map = MapView.Create(mapDefinition);
             hud = GameHud.Create();
             CharacterView body = CharacterView.Create("Cuerpo_Jugador", character, outfitId);
-            player = PlayerAvatar.Create("Jugador", body, map, spawn, hud);
+            player = PlayerAvatar.Create("Jugador", body, map, spawn, commands(hud));
 
             int mannequins = mapDefinition.mannequins != null ? mapDefinition.mannequins.Length : 0;
             for (int i = 0; i < mannequins; i++)
@@ -140,12 +235,11 @@ namespace MysteryHunt.App
             quality.Apply(map.Moon);
             sounds = gameObject.AddComponent<GameSounds>();
 
-            goals.CluesTotal = map.ClueCount;
             hud.Bind(player, rig, quality);
-            hud.MapsRequested += ReturnToPicker;
-            if (setup != null) StartRound(setup, character, spawnIndex);
-            else if (mapDefinition.metas == "exploracion") StartExploration();
-            if (round == null) hud.SetGoal(exploration != null ? exploration.Text() : goals.Text(), false);
+        }
+
+        private void WireScene()
+        {
             player.Ticked += OnPlayerTicked;
             player.Used += OnPlayerUsed;
             player.HidingChanged += OnHidingChanged;

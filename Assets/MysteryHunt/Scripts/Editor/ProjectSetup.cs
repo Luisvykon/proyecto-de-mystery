@@ -72,6 +72,8 @@ namespace MysteryHunt.EditorTools
             // Android 8.0 o posterior.
             PlayerSettings.Android.minSdkVersion = (AndroidSdkVersions)26;
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
+            // Partidas en línea. El permiso del micrófono lo agrega Unity al detectar que se usa.
+            PlayerSettings.Android.forceInternetPermission = true;
         }
 
         private static void ConfigurePipeline()
