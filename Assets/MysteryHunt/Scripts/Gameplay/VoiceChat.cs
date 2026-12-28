@@ -93,6 +93,18 @@ namespace MysteryHunt.Gameplay
             speaker.Push(frame);
         }
 
+        public bool AnyoneTalking
+        {
+            get
+            {
+                foreach (KeyValuePair<int, VoiceSpeaker> entry in speakers)
+                {
+                    if (entry.Value.Active) return true;
+                }
+                return false;
+            }
+        }
+
         /// <summary>Nombres de quienes se están oyendo, o vacío.</summary>
         public string Heard()
         {

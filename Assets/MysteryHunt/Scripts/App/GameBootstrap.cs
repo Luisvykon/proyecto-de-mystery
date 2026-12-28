@@ -61,6 +61,7 @@ namespace MysteryHunt.App
             names[maps.Length + 2] = "Elegir personaje";
 
             GameObject backdrop = CreateBackdrop();
+            MusicPlayer.Play(MusicPlayer.Menu);
 
             MapPicker picker = null;
             bool started = false;
@@ -77,8 +78,12 @@ namespace MysteryHunt.App
                 else if (index == maps.Length) ShowMatchSetup(backdrop);
                 else
                 {
-                    Destroy(backdrop);
-                    if (index == maps.Length + 1) ShowOnline();
+                    // Al elegir personaje se conserva: ahí está quien escucha la música.
+                    if (index == maps.Length + 1)
+                    {
+                        Destroy(backdrop);
+                        ShowOnline();
+                    }
                     else OutfitScreen.Create(GameContent.LoadCharacter(characterId), delegate { ReturnToPicker(); });
                 }
             });
@@ -101,6 +106,7 @@ namespace MysteryHunt.App
         private void ShowOnline()
         {
             CreateBackdrop();
+            MusicPlayer.Play(MusicPlayer.Menu);
             OnlineScreen.Create(GameContent.LoadCharacter(characterId), ReturnToPicker, ReturnToPicker);
         }
 
@@ -213,6 +219,7 @@ namespace MysteryHunt.App
             hud.MapsRequested += ReturnToPicker;
             if (setup != null) StartRound(setup, character, spawnIndex);
             else if (mapDefinition.metas == "exploracion") StartExploration();
+            if (round == null) MusicPlayer.Play(exploration != null ? MusicPlayer.Round : MusicPlayer.Menu);
             if (round == null) hud.SetGoal(exploration != null ? exploration.Text() : goals.Text(), false);
             WireScene();
         }

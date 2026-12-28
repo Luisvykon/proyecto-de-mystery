@@ -97,6 +97,10 @@ Android 8.0 o posterior. Abre el APK y permite instalar desde esa fuente. Los AP
 
 En el menú, **Elegir personaje**. En línea también se puede cambiar desde la sala con el botón **Personaje**. Hay 8 originales y 4 de la familia (en amarillo); se definen en `Resources/Personajes/cazador.json`. Los de la familia se retocan en `Herramientas/Personajes/familia.py`. Los bots usan solo los originales que quedan libres.
 
+## Música
+
+Tres piezas originales: menú, partida y últimos 45 segundos. Se componen y se generan con `python3 Herramientas/Musica/componer.py`, sin grabaciones ni muestras ajenas. Baja sola cuando alguien habla y se apaga en el menú con **Música: sí/no**.
+
 ## Cómo se juega en línea
 
 1. Todos instalan el mismo APK y eligen **Jugar en familia (en línea)**.

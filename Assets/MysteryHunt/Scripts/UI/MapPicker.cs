@@ -1,4 +1,5 @@
 using System;
+using MysteryHunt.Gameplay;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -28,7 +29,21 @@ namespace MysteryHunt.UI
                 UiKit.Place(button.Rect, new Vector2(0.5f, 1f), new Vector2(0f, -212f - i * 96f), new Vector2(560f, 84f));
                 button.Clicked += delegate { chosen(index); };
             }
+
+            PanelButton music = PanelButton.Create("", safe, 25, UiKit.WithAlpha(UiKit.Cream, 0.16f), UiKit.Cream);
+            UiKit.Place(music.Rect, Vector2.one, new Vector2(-24f, -24f), new Vector2(210f, 66f));
+            music.SetText(MusicText());
+            music.Clicked += delegate
+            {
+                MusicPlayer.SetEnabled(!MusicPlayer.Enabled);
+                music.SetText(MusicText());
+            };
             return picker;
+        }
+
+        private static string MusicText()
+        {
+            return MusicPlayer.Enabled ? "Música: sí" : "Música: no";
         }
 
         public void Close()

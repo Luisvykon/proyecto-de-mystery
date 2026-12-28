@@ -10,6 +10,7 @@ namespace MysteryHunt.UI
     {
         private Image face;
         private Color normal;
+        private Text label;
 
         public event Action Clicked;
 
@@ -20,7 +21,7 @@ namespace MysteryHunt.UI
             PanelButton button = image.gameObject.AddComponent<PanelButton>();
             button.face = image;
             button.normal = faceColor;
-            Text label = UiKit.CreateText("Texto", image.transform, fontSize, textColor, TextAnchor.MiddleCenter);
+            Text label = button.label = UiKit.CreateText("Texto", image.transform, fontSize, textColor, TextAnchor.MiddleCenter);
             UiKit.Stretch(label.rectTransform);
             label.text = text;
             return button;
@@ -31,6 +32,11 @@ namespace MysteryHunt.UI
         {
             normal = color;
             face.color = color;
+        }
+
+        public void SetText(string text)
+        {
+            label.text = text;
         }
 
         public RectTransform Rect { get { return face.rectTransform; } }

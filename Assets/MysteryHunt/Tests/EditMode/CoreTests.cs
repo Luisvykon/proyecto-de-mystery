@@ -107,5 +107,17 @@ namespace MysteryHunt.Tests
                 }
             }
         }
+
+        [Test]
+        public void MusicIsIncluded()
+        {
+            foreach (string track in new[] { MusicPlayer.Menu, MusicPlayer.Round, MusicPlayer.Final })
+            {
+                AudioClip clip = Resources.Load<AudioClip>("Musica/" + track);
+                Assert.IsNotNull(clip, track);
+                Assert.Greater(clip.length, 20f, track);
+                Assert.AreEqual(AudioClipLoadType.CompressedInMemory, clip.loadType, track);
+            }
+        }
     }
 }

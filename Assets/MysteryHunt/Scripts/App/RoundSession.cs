@@ -18,6 +18,7 @@ namespace MysteryHunt.App
     public sealed class RoundSession : MonoBehaviour
     {
         private const float HearingRange = 11f;
+        private const float FinalSeconds = 45f;
 
         /// <summary>Botón principal al terminar.</summary>
         public string ReplayText = "Jugar otra vez";
@@ -55,7 +56,12 @@ namespace MysteryHunt.App
         private void Update()
         {
             panel.SetTime(Round.TimeLeft, Round.AliveCount());
-            if (Round.Phase == RoundPhase.Ended) return;
+            if (Round.Phase == RoundPhase.Ended)
+            {
+                MusicPlayer.Play(MusicPlayer.Menu);
+                return;
+            }
+            MusicPlayer.Play(Round.Phase == RoundPhase.Playing && Round.TimeLeft <= FinalSeconds ? MusicPlayer.Final : MusicPlayer.Round);
             if (Round.Phase == RoundPhase.Playing) panel.HideRole();
 
             Vector3 at = rig.Target.transform.position;
