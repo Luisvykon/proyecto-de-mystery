@@ -4,7 +4,8 @@ import { Partida, DT, Role, RoundPhase, RoundEventType, MAPA } from './partida.j
 const VERSION = 1, MAX_PERSONAS = 8, PERSONAJES = 8;
 const TICKS_POR_FOTO = 3, PASO_MS = 60;
 const CALLADO_MS = 20000, ESPERA_LOBBY_MS = 30000, RELEVO_BOT_MS = 4000, ABANDONO_MS = 90000, OCIO_MS = 25 * 60000;
-const ATUENDOS = 8, atuendo = v => Number.isInteger(v) && v >= 0 && v < ATUENDOS ? v : 0;
+// Los últimos 4 son de la familia: solo los usan personas, nunca los bots.
+const ATUENDOS = 12, DE_BOTS = 8, atuendo = v => Number.isInteger(v) && v >= 0 && v < ATUENDOS ? v : 0;
 const r2 = v => Math.round(v * 100) / 100;
 
 export class Sala {
@@ -137,8 +138,8 @@ export class Sala {
     this.partida = new Partida({ semilla: crypto.getRandomValues(new Uint32Array(1))[0], humanos: van.map(q => q.nombre), total: Math.max(PERSONAJES, van.length), minutos: Number(minutos) || 4 });
     // Cada persona sale como eligió; los bots usan los personajes que quedaron libres.
     this.ropa = van.map(q => q.ropa);
-    const libres = [...Array(ATUENDOS).keys()].filter(i => !this.ropa.includes(i));
-    for (let i = 0; this.ropa.length < this.partida.nombres.length; i++) this.ropa.push(libres.length ? libres[i % libres.length] : i % ATUENDOS);
+    const libres = [...Array(DE_BOTS).keys()].filter(i => !this.ropa.includes(i));
+    for (let i = 0; this.ropa.length < this.partida.nombres.length; i++) this.ropa.push(libres.length ? libres[i % libres.length] : i % DE_BOTS);
     for (const q of van) this.mandarInicio(q);
     this.antes = Date.now(); this.debe = 0;
     this.reloj = setInterval(() => this.latir(), PASO_MS);

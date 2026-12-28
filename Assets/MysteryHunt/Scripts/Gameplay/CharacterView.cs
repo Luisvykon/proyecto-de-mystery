@@ -19,6 +19,7 @@ namespace MysteryHunt.Gameplay
         private CharacterDefinition definition;
         private Transform[] bones;
         private Vector3 hipsRest;
+        private float height = 1f;
         private bool visible = true;
         private bool wanted = true;
         private bool concealed;
@@ -64,11 +65,14 @@ namespace MysteryHunt.Gameplay
             renderers.Clear();
 
             OutfitDefinition outfit = FindOutfit(outfitId);
+            height = outfit.escala > 0f ? outfit.escala : 1f;
+            bones[BodyJoint.Hips].localScale = Vector3.one * height;
+            bones[BodyJoint.Hips].localPosition = hipsRest * height;
             Dictionary<string, List<PieceDefinition>> groups = new Dictionary<string, List<PieceDefinition>>();
-            GroupPieces(definition.pieces, groups);
+            GroupPieces(outfit, definition.pieces, groups);
             foreach (AccessoryDefinition accessory in definition.accessories)
             {
-                if (System.Array.IndexOf(outfit.accessories, accessory.id) >= 0) GroupPieces(accessory.pieces, groups);
+                if (System.Array.IndexOf(outfit.accessories, accessory.id) >= 0) GroupPieces(outfit, accessory.pieces, groups);
             }
 
             foreach (KeyValuePair<string, List<PieceDefinition>> group in groups)
@@ -93,11 +97,14 @@ namespace MysteryHunt.Gameplay
             }
         }
 
-        private static void GroupPieces(PieceDefinition[] pieces, Dictionary<string, List<PieceDefinition>> groups)
+        // Un hueso y un color forman una sola malla, aunque sean partes distintas.
+        private static void GroupPieces(OutfitDefinition outfit, PieceDefinition[] pieces, Dictionary<string, List<PieceDefinition>> groups)
         {
             foreach (PieceDefinition piece in pieces)
             {
-                string key = piece.joint + "|" + piece.slot;
+                string color = FindColor(outfit, piece.slot);
+                if (color.Length == 0) continue; // Sin color: ese atuendo no lleva la parte.
+                string key = piece.joint + "|" + color;
                 List<PieceDefinition> list;
                 if (!groups.TryGetValue(key, out list))
                 {
@@ -140,7 +147,7 @@ namespace MysteryHunt.Gameplay
             float[] a = poser.Angles;
             for (int i = 0; i < bones.Length; i++)
                 bones[i].localRotation = Quaternion.Euler(a[i * 3], a[i * 3 + 1], a[i * 3 + 2]);
-            bones[BodyJoint.Hips].localPosition = hipsRest + Vector3.up * poser.HipsOffset;
+            bones[BodyJoint.Hips].localPosition = (hipsRest + Vector3.up * poser.HipsOffset) * height;
         }
 
         public void SetShadows(bool value)

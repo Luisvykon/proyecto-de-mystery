@@ -18,6 +18,14 @@ namespace MysteryHunt.Gameplay
             return 0;
         }
 
+        /// <summary>Los personajes que pueden usar los bots; los de la familia van después de estos.</summary>
+        public static int CountForBots(CharacterDefinition character)
+        {
+            int count = 0;
+            while (count < character.outfits.Length && !character.outfits[count].familia) count++;
+            return count;
+        }
+
         public static void Save(CharacterDefinition character, int index)
         {
             PlayerPrefs.SetString(Key, character.outfits[index].id);

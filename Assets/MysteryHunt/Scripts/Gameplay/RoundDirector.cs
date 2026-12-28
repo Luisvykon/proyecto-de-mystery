@@ -70,10 +70,11 @@ namespace MysteryHunt.Gameplay
             avatars.Add(local);
             brains.Add(null);
             int localOutfit = OutfitChoice.Index(character);
+            int botOutfits = OutfitChoice.CountForBots(character);
             int spawnCount = map.Definition.spawns.Length;
             for (int i = 1; i < playerCount; i++)
             {
-                OutfitDefinition outfit = character.outfits[(localOutfit + i) % character.outfits.Length];
+                OutfitDefinition outfit = character.outfits[(localOutfit + i) % botOutfits];
                 CharacterView body = CharacterView.Create("Cuerpo_" + names[i], character, outfit.id);
                 body.SetShadows(false);
                 BotDriver driver = new BotDriver();

@@ -115,7 +115,7 @@ namespace MysteryHunt.Tests
         {
             using (NetClient client = new NetClient(OnlineLink.ServerUrl + "?sala=nueva"))
             {
-                client.Send("{\"t\":\"hola\",\"v\":1,\"name\":\"Prueba\",\"outfit\":6,\"token\":\"" + Guid.NewGuid().ToString("N") + "\"}");
+                client.Send("{\"t\":\"hola\",\"v\":1,\"name\":\"Prueba\",\"outfit\":9,\"token\":\"" + Guid.NewGuid().ToString("N") + "\"}");
                 NetMessage room = Wait(client, "sala");
                 if (room == null) Assert.Inconclusive("Sin internet o sin servidor: " + client.Failure);
                 Assert.AreEqual(6, room.code.Length);
@@ -127,8 +127,9 @@ namespace MysteryHunt.Tests
                 Assert.IsNotNull(start);
                 Assert.AreEqual(8, start.names.Length);
                 Assert.AreEqual(8 * NetMessage.Stride, start.p.Length);
-                Assert.AreEqual(6, start.outfits[0], "Sale con el personaje que eligió");
-                Assert.AreEqual(8, GameContent.LoadCharacter("cazador").outfits.Length, "Si cambia, ajustar ATUENDOS en Servidor/src/sala.js");
+                Assert.AreEqual(9, start.outfits[0], "Sale con el personaje que eligió");
+                Assert.AreEqual(8, OutfitChoice.CountForBots(GameContent.LoadCharacter("cazador")), "Si cambia, ajustar DE_BOTS en Servidor/src/sala.js");
+                Assert.AreEqual(12, GameContent.LoadCharacter("cazador").outfits.Length, "Si cambia, ajustar ATUENDOS en Servidor/src/sala.js");
                 Assert.AreNotEqual(Role.None, start.role);
                 Assert.IsNotNull(Wait(client, "mundo").lamps);
                 NetMessage photo = Wait(client, "s");

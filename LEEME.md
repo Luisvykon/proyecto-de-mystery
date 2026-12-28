@@ -95,7 +95,7 @@ Android 8.0 o posterior. Abre el APK y permite instalar desde esa fuente. Los AP
 
 ## Elegir personaje
 
-En el menú, **Elegir personaje**. En línea también se puede cambiar desde la sala con el botón **Personaje**. Hay 8, todos originales; se definen en `Resources/Personajes/cazador.json`. Los bots usan los que quedan libres.
+En el menú, **Elegir personaje**. En línea también se puede cambiar desde la sala con el botón **Personaje**. Hay 8 originales y 4 de la familia (en amarillo); se definen en `Resources/Personajes/cazador.json`. Los de la familia se retocan en `Herramientas/Personajes/familia.py`. Los bots usan solo los originales que quedan libres.
 
 ## Cómo se juega en línea
 

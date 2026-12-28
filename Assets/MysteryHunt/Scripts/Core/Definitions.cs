@@ -30,6 +30,7 @@ namespace MysteryHunt.Core
     public sealed class SlotColor
     {
         public string slot;
+        /// <summary>Vacío: ese atuendo no lleva la parte.</summary>
         public string color;
     }
 
@@ -41,6 +42,10 @@ namespace MysteryHunt.Core
         public SlotColor[] colors;
         /// <summary>Accesorios visibles con este atuendo.</summary>
         public string[] accessories;
+        /// <summary>Personaje de una persona de la familia: los bots nunca lo usan. Van al final de la lista.</summary>
+        public bool familia;
+        /// <summary>Estatura visible (0 = normal). No cambia alcance, velocidad ni choques.</summary>
+        public float escala;
     }
 
     [System.Serializable]

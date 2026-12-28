@@ -63,21 +63,21 @@ namespace MysteryHunt.UI
         private void BuildPanel(Transform safe, Action<int> done)
         {
             Text title = UiKit.CreateText("Titulo", safe, 44, UiKit.Cream, TextAnchor.MiddleCenter);
-            UiKit.Place(title.rectTransform, Vector2.one, new Vector2(-40f, -34f), new Vector2(540f, 58f));
+            UiKit.Place(title.rectTransform, Vector2.one, new Vector2(-40f, -26f), new Vector2(540f, 58f));
             title.text = "Elige tu personaje";
 
             buttons = new PanelButton[character.outfits.Length];
             for (int i = 0; i < buttons.Length; i++)
             {
                 int index = i;
-                PanelButton button = PanelButton.Create(character.outfits[i].nombre, safe, 28, UiKit.Ink, UiKit.Cream);
-                UiKit.Place(button.Rect, Vector2.one, new Vector2(i % 2 == 0 ? -318f : -40f, -118f - i / 2 * 100f), new Vector2(262f, 86f));
+                PanelButton button = PanelButton.Create(character.outfits[i].nombre, safe, 27, UiKit.Ink, character.outfits[i].familia ? UiKit.Mustard : UiKit.Cream);
+                UiKit.Place(button.Rect, Vector2.one, new Vector2(i % 2 == 0 ? -318f : -40f, -100f - i / 2 * 77f), new Vector2(262f, 67f));
                 button.Clicked += delegate { Choose(index); };
                 buttons[i] = button;
             }
 
             PanelButton ready = PanelButton.Create("Listo", safe, 32, UiKit.Mint, UiKit.Ink);
-            UiKit.Place(ready.Rect, new Vector2(1f, 0f), new Vector2(-40f, 36f), new Vector2(540f, 92f));
+            UiKit.Place(ready.Rect, new Vector2(1f, 0f), new Vector2(-40f, 26f), new Vector2(540f, 84f));
             ready.Clicked += delegate
             {
                 OutfitChoice.Save(character, chosen);

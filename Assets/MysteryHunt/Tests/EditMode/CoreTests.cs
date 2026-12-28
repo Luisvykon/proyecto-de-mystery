@@ -92,6 +92,20 @@ namespace MysteryHunt.Tests
             CharacterDefinition character = GameContent.LoadCharacter("cazador");
             Assert.AreEqual(BodyJoint.Count, character.joints.Length);
             foreach (PieceDefinition piece in character.pieces) Assert.Less(piece.joint, BodyJoint.Count);
+
+            // Cada parte visible debe tener color; si falta, saldría en magenta.
+            foreach (OutfitDefinition outfit in character.outfits)
+            {
+                HashSet<string> painted = new HashSet<string>();
+                foreach (SlotColor entry in outfit.colors) painted.Add(entry.slot);
+                foreach (PieceDefinition piece in character.pieces) Assert.IsTrue(painted.Contains(piece.slot), outfit.id + ": " + piece.slot);
+                foreach (string id in outfit.accessories)
+                {
+                    AccessoryDefinition accessory = System.Array.Find(character.accessories, a => a.id == id);
+                    Assert.IsNotNull(accessory, outfit.id + ": " + id);
+                    foreach (PieceDefinition piece in accessory.pieces) Assert.IsTrue(painted.Contains(piece.slot), outfit.id + ": " + piece.slot);
+                }
+            }
         }
     }
 }
