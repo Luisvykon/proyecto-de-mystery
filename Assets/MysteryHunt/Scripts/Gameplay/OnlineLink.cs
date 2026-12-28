@@ -96,7 +96,7 @@ namespace MysteryHunt.Gameplay
         {
             if (client == null) return;
             string text;
-            while (!Paused && client.Texts.TryDequeue(out text)) Handle(JsonUtility.FromJson<NetMessage>(text));
+            while (client != null && !Paused && client.Texts.TryDequeue(out text)) Handle(JsonUtility.FromJson<NetMessage>(text));
             if (client == null) return;
 
             byte[] packet;
@@ -175,7 +175,8 @@ namespace MysteryHunt.Gameplay
         private void Fail(string reason)
         {
             Error = reason;
-            client.Dispose();
+            Voice.End();
+            if (client != null) client.Dispose();
             client = null;
             if (RoomChanged != null) RoomChanged();
         }

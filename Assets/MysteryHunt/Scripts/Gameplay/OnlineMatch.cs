@@ -208,11 +208,23 @@ namespace MysteryHunt.Gameplay
             avatar.ShowInvestigation(m.me[3], m.me[4]);
             if (m.hide >= 0)
             {
+                if (!avatar.Hiding.Hidden) ForgetHistory();
                 avatar.HideIn((HideInteractable)items[m.hide]);
                 return;
             }
-            if (avatar.Hiding.Hidden) avatar.LeaveHiding();
+            if (avatar.Hiding.Hidden)
+            {
+                avatar.LeaveHiding();
+                ForgetHistory();
+                return;
+            }
             Reconcile(avatar, m.ack, new Vector3(m.me[0], m.me[1], m.me[2]));
+        }
+
+        // Entrar o salir de un escondite mueve de golpe: lo anterior ya no sirve para comparar.
+        private void ForgetHistory()
+        {
+            Array.Clear(historySequence, 0, historySequence.Length);
         }
 
         /// <summary>Compara dónde dijo el servidor que quedó un comando con dónde se había adelantado este teléfono.</summary>
