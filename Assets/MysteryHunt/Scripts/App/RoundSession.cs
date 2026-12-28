@@ -75,7 +75,7 @@ namespace MysteryHunt.App
 
         private string GoalText()
         {
-            string clues = Round.CaseSolved ? "Expediente completo" : "Rastros: " + Round.CluesFound + " de " + Round.CluesNeeded;
+            string clues = Round.CaseSolved ? "Expediente listo" : "Rastros: " + Round.CluesFound + " de " + Round.CluesNeeded;
             if (!Local.Alive || spectating) return clues;
             if (Local.Role == Role.Killer) return "Elimina a todos. " + clues;
             if (Local.Role == Role.Sheriff) return "Atrapa al asesino. " + clues;

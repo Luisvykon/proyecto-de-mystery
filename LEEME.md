@@ -2,10 +2,11 @@
 
 Juego 3D de misterio para Android. Unity 6.3 LTS (6000.3.30f1), C#, URP.
 
-**Estado: Fases 1 y 2 en un APK de prueba, generado el 28 de diciembre de 2026. Falta probarlo en un teléfono.**
+**Estado: Fases 1 y 2 probadas por Luis en su teléfono el 28 de diciembre de 2026. Fase 3 escrita, falta probarla en el teléfono.**
 
 - Fase 1: personaje, cámara en tercera persona, controles táctiles y patio de entrenamiento.
 - Fase 2: mansión abandonada de dos pisos, con 12 habitaciones y dos pasillos, jardín, 14 escondites y 11 rastros en 7 zonas de investigación.
+- Fase 3: partidas con 7 bots, roles secretos (asesino, sheriff e inocentes), cronómetro de 3 a 5 minutos, victoria y derrota, y modo espectador.
 
 Al abrir el juego se elige el mapa. El botón **Mapas** regresa a esa pantalla.
 
@@ -17,8 +18,10 @@ Al abrir el juego se elige el mapa. El botón **Mapas** regresa a esa pantalla.
 | Mapa: aparición, puerta, escalera, cajas, pasillo y las 4 pistas alcanzables | Recorrido completo simulado |
 | Reglas de escondites, zonas, investigación y metas | Pruebas automáticas ejecutadas en C# |
 | Mansión: todas las zonas, puertas, escondites, interruptores y rastros se alcanzan | Recorrido simulado con el tamaño real del personaje (`Herramientas/Mapas/recorrer.py`) |
-| Capa de Unity (`Gameplay`, `UI`, `App`, `Editor`) | Compila contra las librerías de Unity 6000.3.30f1 (**Actions > Revisar código**). Compilada completa por Unity y empaquetada en el APK. **Sin ejecutar todavía en un teléfono** |
-| APK en un teléfono real | **Sin probar todavía** |
+| Capa de Unity (`Gameplay`, `UI`, `App`, `Editor`) | Compila contra las librerías de Unity 6000.3.30f1 (**Actions > Revisar código**). Compilada completa por Unity y empaquetada en el APK. |
+| Reglas de la ronda: roles, ataque, red, cronómetro y final | Pruebas automáticas en C# |
+| Bots: recorren la casa, investigan, se esconden, huyen y terminan la partida | Más de 200 partidas simuladas con las paredes, puertas y escaleras del mapa, traduciendo el mismo código C# a JavaScript |
+| APK en un teléfono real | Fases 1 y 2: funcionan, según la prueba de Luis. Fase 3: **sin probar todavía** |
 
 ## Opción A: APK desde GitHub, sin dejar Unity abierto en tu computadora
 
@@ -69,5 +72,23 @@ Android 8.0 o posterior. Abre el APK y permite instalar desde esa fuente. Los AP
 - [ ] La cámara no atraviesa muros en los pasillos ni en la escalera
 - [ ] FPS en la mansión durante 5 minutos
 - [ ] Volver con **Mapas** y entrar al patio: debe seguir igual
+
+## Cómo se juega la Fase 3
+
+- **Asesino:** elimina a todos antes de que acabe el tiempo. No puede esconderse, pero revisa los escondites. Puede fingir que investiga.
+- **Sheriff:** tiene la única red. Si atrapa al asesino, gana su equipo. Si atrapa a un inocente, pierde la placa y la red queda en el piso.
+- **Inocentes:** investigan rastros. Con 10 completan el expediente, que avisa a todos en qué cuarto está el asesino cada 18 segundos. También pueden recoger la red.
+- Si se acaba el tiempo, ganan los inocentes. Quien cae sigue la partida como espectador.
+
+## Qué revisar en el teléfono para cerrar la Fase 3
+
+- [ ] Una partida con cada rol: Inocente, Sheriff y Asesino
+- [ ] El botón de acción: Atacar y Lanzar red, con su espera
+- [ ] Los bots caminan, abren puertas, suben la escalera y no se atoran
+- [ ] Ser eliminado y cambiar de jugador en modo espectador
+- [ ] Pantalla final, Jugar otra vez y Salir
+- [ ] La dificultad: si es muy fácil o muy difícil con cada rol
+- [ ] FPS con los 8 personajes durante una partida completa
+- [ ] El patio y la exploración de la mansión siguen igual
 
 Más detalle en `Documentacion/ARQUITECTURA.md`.

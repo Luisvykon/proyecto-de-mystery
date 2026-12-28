@@ -28,7 +28,7 @@ En línea, el teléfono enviará comandos y no posiciones. El servidor ejecuta l
 | Fase | Qué se agrega | Qué se reutiliza |
 |---|---|---|
 | 2. Mansión (hecha) | `Resources/Mapas/mansion.json`, zonas, y objetos `hide` (escondite) e `inspect` (rastro) en `MapView` | `MapView`, colisiones, luces |
-| 3. Roles | Reglas de ronda en `Core` (roles, cronómetro, victoria) y bots como `ICommandSource` | `PlayerAvatar`, `InteractionRules` |
+| 3. Roles (hecha) | `Round` (reglas), `BotBrain` y `NavGraph` en `Core`; `RoundDirector` y `BotDriver` en `Gameplay`; `RoundSession` en `App` | `PlayerAvatar`, `InteractionRules` |
 | 4. En línea | Red que implementa `ICommandSource` en el servidor; predicción y corrección en el cliente | `PlayerCommand`, `LocomotionSimulator` |
 | 5. Menús | Pantallas con `UiKit`; personalización con `CharacterView.SetOutfit` | atuendos y accesorios del JSON |
 | 6. Rendimiento | Medición en equipos reales, niveles de detalle | `QualityTuner` |
@@ -41,6 +41,15 @@ En línea, el teléfono enviará comandos y no posiciones. El servidor ejecuta l
 - **Escondites:** `HidingRules` decide cuándo se entra y se sale. Mientras tanto el comando se limita a mirar, y el cuerpo no se dibuja ni choca. Cabe un jugador por escondite.
 - **Investigación:** `InvestigationState` exige quedarse quieto y cerca. En la Fase 3 el asesino podrá aprovechar ese momento.
 - Las tres reglas viven en `Core`: las usarán igual los bots y el servidor.
+
+## Fase 3: ronda y bots
+
+- **`Round`** tiene todas las reglas: reparto de roles, ataque, red, expediente, cronómetro y final. No conoce a Unity ni a la pantalla. En la Fase 4 corre solo en el servidor.
+- **`BotBrain`** decide y entrega un `PlayerCommand`, igual que la pantalla táctil. Solo usa lo que ve: aprende quién es el asesino si presencia un ataque, si lo sacan de un escondite o por deducción con el expediente. Apunta con tiempo de reacción y error.
+- **Rutas:** `Resources/Rutas/mansion.json` lo genera `Herramientas/Mapas/rutas.py`. Hay que correrlo cada vez que cambie el mapa; una prueba avisa si falta algo.
+- **`RoundDirector`** conecta las reglas con los personajes; **`RoundSession`** las conecta con la pantalla del jugador local.
+- El ritmo y la dificultad se ajustan en `RoundConfig`. En las simulaciones entre bots, cada bando gana cerca de la mitad de las partidas, que duran unos 2 minutos.
+- Los personajes no chocan entre sí, para que nadie bloquee una puerta.
 
 ## Decisión pendiente para la Fase 4
 
