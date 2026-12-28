@@ -20,3 +20,9 @@ artifacts/
 .vs/
 .idea/
 .DS_Store
+
+# Servidor
+Servidor/src/generado/
+Servidor/node_modules/
+Servidor/.wrangler/
+__pycache__/

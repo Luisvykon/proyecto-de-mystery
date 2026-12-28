@@ -47,6 +47,10 @@ namespace MysteryHunt.Core
         public float X;
         public float Y;
         public float Z;
+        /// <summary>Hacia dónde se lanzó, si falló.</summary>
+        public float Yaw;
+        /// <summary>Verdadero si fue la red y no un ataque.</summary>
+        public bool Net;
     }
 
     [System.Serializable]
@@ -302,6 +306,9 @@ namespace MysteryHunt.Core
             if (target < 0)
             {
                 this.Emit(RoundEventType.Missed, id, -1);
+                RoundEvent miss = this.Events[this.Events.Count - 1];
+                miss.Yaw = lookYaw;
+                miss.Net = true;
                 return true;
             }
             if (this.Players[target].Role == Role.Killer)

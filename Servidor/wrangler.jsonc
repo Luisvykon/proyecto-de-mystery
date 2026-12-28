@@ -1,0 +1,10 @@
+{
+  // Servidor de Mystery Hunt. Plan gratuito de Cloudflare: al llegar al tope diario deja de responder, no cobra.
+  "name": "mystery-hunt",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "SALAS", "class_name": "Sala" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sala"] }]
+}
