@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using MysteryHunt.Gameplay;
 using UnityEngine;
 using UnityEngine.UI;
@@ -38,7 +39,30 @@ namespace MysteryHunt.UI
                 MusicPlayer.SetEnabled(!MusicPlayer.Enabled);
                 music.SetText(MusicText());
             };
+
+            PanelButton steps = PanelButton.Create("", safe, 25, UiKit.WithAlpha(UiKit.Cream, 0.16f), UiKit.Cream);
+            UiKit.Place(steps.Rect, Vector2.one, new Vector2(-24f, -100f), new Vector2(210f, 66f));
+            steps.SetText(StepChoice.Label);
+            AudioSource sample = picker.gameObject.AddComponent<AudioSource>();
+            sample.playOnAwake = false;
+            steps.Clicked += delegate
+            {
+                StepChoice.Next();
+                steps.SetText(StepChoice.Label);
+                picker.StopAllCoroutines();
+                if (StepChoice.Folder.Length > 0) picker.StartCoroutine(PlaySample(sample));
+            };
             return picker;
+        }
+
+        // Cuatro pasos de muestra, al ritmo del juego.
+        private static IEnumerator PlaySample(AudioSource sample)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                sample.PlayOneShot(Resources.Load<AudioClip>("Pasos/" + StepChoice.Folder + i), 0.8f);
+                yield return new WaitForSecondsRealtime(0.47f);
+            }
         }
 
         private static string MusicText()

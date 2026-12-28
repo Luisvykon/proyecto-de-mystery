@@ -109,6 +109,17 @@ namespace MysteryHunt.Tests
         }
 
         [Test]
+        public void StepsAreIncluded()
+        {
+            foreach (string kind in StepChoice.Folders)
+            {
+                if (kind.Length == 0) continue;
+                for (int i = 0; i < 4; i++) Assert.IsNotNull(Resources.Load<AudioClip>("Pasos/" + kind + i), kind + i);
+                Assert.IsNotNull(Resources.Load<AudioClip>("Pasos/" + kind + "_caida"), kind);
+            }
+        }
+
+        [Test]
         public void MusicIsIncluded()
         {
             foreach (string track in new[] { MusicPlayer.Menu, MusicPlayer.Round, MusicPlayer.Final })

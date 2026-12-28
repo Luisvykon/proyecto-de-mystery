@@ -29,6 +29,8 @@ namespace MysteryHunt.App
         private ExplorationGoals exploration;
         private ThirdPersonCamera rig;
         private RoundSession round;
+        private float airborne;
+        private bool skipStep;
 
         private void Start()
         {
@@ -280,7 +282,9 @@ namespace MysteryHunt.App
         private void OnPlayerTicked(float dt)
         {
             if (player.State.JumpedThisTick) sounds.PlayJump();
-            if (player.State.LandedThisTick) sounds.PlayLand();
+            // Un escalón también cuenta como aterrizaje; solo suena si de verdad hubo salto o caída.
+            if (player.State.LandedThisTick && airborne > 0.25f) sounds.PlayLand();
+            airborne = player.State.Grounded ? 0f : airborne + dt;
             if (round != null) return;
 
             if (exploration != null)
@@ -348,7 +352,10 @@ namespace MysteryHunt.App
 
         private void LateUpdate()
         {
-            if (player != null && player.enabled && player.View.FootstepThisFrame) sounds.PlayStep(player.State.Running);
+            if (player == null || !player.enabled || !player.View.FootstepThisFrame) return;
+            // Suena uno de cada dos: las piernas dan más de cuatro pasos por segundo y todos juntos cansan.
+            skipStep = !skipStep;
+            if (!skipStep) sounds.PlayStep(player.State.Running);
         }
     }
 }

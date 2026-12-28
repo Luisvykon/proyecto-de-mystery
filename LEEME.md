@@ -101,6 +101,10 @@ En el menú, **Elegir personaje**. En línea también se puede cambiar desde la 
 
 Tres piezas originales: menú, partida y últimos 45 segundos. Se componen y se generan con `python3 Herramientas/Musica/componer.py`, sin grabaciones ni muestras ajenas. En línea solo suena antes y después de la partida, para no estorbar a la voz; con bots queda muy baja. En la sala baja sola cuando alguien habla, y se apaga en el menú con **Música: sí/no**.
 
+## Pasos
+
+En el menú, **Pasos** cambia entre alfombra, madera y sin sonido, con una muestra. Se generan con `python3 Herramientas/Musica/pasos.py`. Suena uno de cada dos pasos y, de los demás, solo la persona más cercana.
+
 ## Cómo se juega en línea
 
 1. Todos instalan el mismo APK y eligen **Jugar en familia (en línea)**.

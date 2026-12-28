@@ -27,9 +27,8 @@ namespace MysteryHunt.Gameplay
             source = gameObject.AddComponent<AudioSource>();
             source.playOnAwake = false;
             source.spatialBlend = 0f;
-            for (int i = 0; i < steps.Length; i++) steps[i] = Footfall("paso" + i, 0.11f, 900f + i * 130f, 21 + i);
+            LoadSteps();
             jump = Synth("salto", 0.16f, 240f, 520f, 0.08f, 14f);
-            land = Footfall("caida", 0.2f, 700f, 40);
             use = Synth("usar", 0.1f, 380f, 300f, 0.25f, 30f);
             clue = Synth("pista", 0.45f, 660f, 1320f, 0f, 7f);
             hide = Synth("escondite", 0.22f, 190f, 90f, 0.45f, 16f);
@@ -41,28 +40,16 @@ namespace MysteryHunt.Gameplay
             goal = Synth("meta", 0.6f, 440f, 880f, 0f, 5f);
         }
 
-        // Suela sobre alfombra: aire filtrado que entra y sale suave, sin tono grave. Un golpe seco cansa y tapa la música.
-        private static AudioClip Footfall(string name, float seconds, float brightness, int seed)
+        private void LoadSteps()
         {
-            int count = Mathf.CeilToInt(seconds * SampleRate);
-            float[] data = new float[count];
-            System.Random random = new System.Random(seed);
-            float open = 1f - Mathf.Exp(-2f * Mathf.PI * brightness / SampleRate);
-            float close = 1f - Mathf.Exp(-2f * Mathf.PI * 260f / SampleRate);
-            float a = 0f, b = 0f, low = 0f, peak = 0.0001f;
-            for (int i = 0; i < count; i++)
-            {
-                float x = (float)i / count;
-                a += ((float)random.NextDouble() * 2f - 1f - a) * open;
-                b += (a - b) * open;
-                low += (b - low) * close;
-                data[i] = (b - low) * Mathf.Sin(Mathf.PI * Mathf.Pow(x, 0.45f)) * (1f - x);
-                peak = Mathf.Max(peak, Mathf.Abs(data[i]));
-            }
-            for (int i = 0; i < count; i++) data[i] *= 0.6f / peak;
-            AudioClip clip = AudioClip.Create(name, count, 1, SampleRate, false);
-            clip.SetData(data, 0);
-            return clip;
+            string kind = StepChoice.Folder;
+            for (int i = 0; i < steps.Length; i++) steps[i] = kind.Length > 0 ? Resources.Load<AudioClip>("Pasos/" + kind + i) : null;
+            land = kind.Length > 0 ? Resources.Load<AudioClip>("Pasos/" + kind + "_caida") : null;
+        }
+
+        private void Tread(AudioClip clip, float volume)
+        {
+            if (clip != null) source.PlayOneShot(clip, volume);
         }
 
         private AudioClip NextStep()
@@ -91,14 +78,14 @@ namespace MysteryHunt.Gameplay
             return clip;
         }
 
-        public void PlayStep(bool running) { source.PlayOneShot(NextStep(), running ? 0.2f : 0.11f); }
+        public void PlayStep(bool running) { Tread(NextStep(), running ? 0.35f : 0.24f); }
         public void PlayJump() { source.PlayOneShot(jump, 0.35f); }
-        public void PlayLand() { source.PlayOneShot(land, 0.3f); }
+        public void PlayLand() { Tread(land, 0.4f); }
         public void PlayUse() { source.PlayOneShot(use, 0.5f); }
         public void PlayClue() { source.PlayOneShot(clue, 0.5f); }
         public void PlayHide() { source.PlayOneShot(hide, 0.5f); }
         /// <summary>Pasos ajenos: se oyen según la distancia y ayudan a saber si alguien viene.</summary>
-        public void PlayDistantStep(bool running, float nearness) { source.PlayOneShot(NextStep(), (running ? 0.4f : 0.22f) * nearness * nearness); }
+        public void PlayDistantStep(bool running, float nearness) { Tread(NextStep(), (running ? 0.8f : 0.5f) * nearness * nearness); }
         public void PlayStrike(float nearness) { source.PlayOneShot(strike, 0.7f * nearness); }
         public void PlayNet(float nearness) { source.PlayOneShot(net, 0.6f * nearness); }
         public void PlayAlarm() { source.PlayOneShot(alarm, 0.4f); }

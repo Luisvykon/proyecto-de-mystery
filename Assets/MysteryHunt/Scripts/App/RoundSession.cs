@@ -32,6 +32,7 @@ namespace MysteryHunt.App
         private bool spectating;
         private int watched;
         private float spectateDelay;
+        private bool skipStep;
 
         private Round Round { get { return director.Round; } }
         private RoundPlayer Local { get { return Round.Players[director.Local]; } }
@@ -209,14 +210,21 @@ namespace MysteryHunt.App
         {
             if (Round.Phase == RoundPhase.Ended) return;
             Vector3 ear = rig.Target.transform.position;
+            // Solo se oye a la persona más cercana, y uno de cada dos pasos: basta para saber que alguien viene.
+            int nearest = -1;
+            float best = HearingRange;
             for (int i = 0; i < director.Avatars.Count; i++)
             {
-                if (i == director.Local) continue;
-                PlayerAvatar avatar = director.Avatars[i];
-                if (!Round.Players[i].Alive || Round.Players[i].Hidden || !avatar.View.FootstepThisFrame) continue;
-                float nearness = 1f - Vector3.Distance(ear, avatar.transform.position) / HearingRange;
-                if (nearness > 0f) sounds.PlayDistantStep(avatar.State.Running, nearness);
+                if (i == director.Local || !Round.Players[i].Alive || Round.Players[i].Hidden) continue;
+                LocomotionState state = director.Avatars[i].State;
+                float distance = Vector3.Distance(ear, director.Avatars[i].transform.position);
+                if (distance >= best || state.VelX * state.VelX + state.VelZ * state.VelZ < 0.1f) continue;
+                best = distance;
+                nearest = i;
             }
+            if (nearest < 0 || !director.Avatars[nearest].View.FootstepThisFrame) return;
+            skipStep = !skipStep;
+            if (!skipStep) sounds.PlayDistantStep(director.Avatars[nearest].State.Running, 1f - best / HearingRange);
         }
     }
 }
