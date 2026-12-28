@@ -20,7 +20,6 @@ export class Sala {
     const url = new URL(peticion.url);
     if (url.pathname === '/libre') return new Response(this.gente.length ? 'no' : 'si');
     const [cliente, servidor] = Object.values(new WebSocketPair());
-    servidor.binaryType = 'arraybuffer'; // la voz llega como bytes, no como Blob
     servidor.accept();
     this.conectar(servidor, url.searchParams.get('codigo'), url.searchParams.has('nueva'));
     return new Response(null, { status: 101, webSocket: cliente });
@@ -48,7 +47,12 @@ export class Sala {
     const ahora = Date.now();
     if (ahora - c.ventana > 1000) { c.ventana = ahora; c.cuenta = 0; }
     if (++c.cuenta > 90) return;
-    if (typeof datos !== 'string') { if (c.quien) this.voz(c.quien, datos); return; }
+    if (typeof datos !== 'string') {
+      // Según la versión del motor, los bytes llegan como ArrayBuffer o como Blob.
+      if (c.quien && datos.arrayBuffer) datos.arrayBuffer().then(b => this.voz(c.quien, b));
+      else if (c.quien) this.voz(c.quien, datos);
+      return;
+    }
     if (datos.length > 600) return;
     const m = JSON.parse(datos);
     if (!c.quien) { if (m.t === 'hola') this.entrar(c, m, codigo, nueva); return; }

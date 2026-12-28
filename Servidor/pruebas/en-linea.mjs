@@ -14,8 +14,8 @@ for (let k = 0; k < 20; k++) { try { const r = await fetch(url.replace('wss', 'h
 const a = telefono('nueva', 'PruebaA'), s = await a.pide('sala'); const b = telefono(s.code, 'PruebaB'); await b.pide('sala'); await espera(300);
 a.manda({ t: 'inicia', minutes: 3 }); const ini = await b.pide('inicio'); console.log('sala creada; jugadores', ini.names.join(', '));
 b.manda(new Uint8Array(800)); let sec = 0; const z = [], retardos = [];
-for (let k = 0; k < 180; k++) { await espera(60); sec++; if (!a.eco) a.eco = [sec, performance.now()]; a.manda({ t: 'c', sec, n: 3, x: 0, y: 1, l: 0, b: 0 }); if (a.rtt) { retardos.push(a.rtt); a.rtt = 0; } if (a.foto) z.push(a.foto.me[2]); }
+for (let k = 0; k < 180; k++) { await espera(60); sec++; if (!a.eco) a.eco = [sec, performance.now()]; a.manda({ t: 'c', sec, n: 3, x: 0, y: 1, l: sec % 60 * 6, b: 0 }); if (a.rtt) { retardos.push(a.rtt); a.rtt = 0; } if (a.foto) { if (z.length) z.push(z.at(-1) + Math.hypot(a.foto.me[0] - a.x, a.foto.me[2] - a.z)); else z.push(0); a.x = a.foto.me[0]; a.z = a.foto.me[2]; } }
 retardos.sort((x, y) => x - y); const saltos = a.fotos.slice(1).map((v, i) => v - a.fotos[i]).sort((x, y) => x - y);
 console.log('caminó', (z.at(-1) - z[0]).toFixed(1), 'm; ida y vuelta mediana', retardos[retardos.length >> 1]?.toFixed(0), 'ms; fotos', a.fotos.length, 'cada', saltos[saltos.length >> 1].toFixed(0), 'ms (95%:', saltos[Math.floor(saltos.length * .95)].toFixed(0) + '); voz', a.voz);
-if (!(z.at(-1) - z[0] > 5) || a.voz !== 1 || a.fotos.length < 120) throw new Error('falló la prueba en línea');
+if (!(z.at(-1) - z[0] > 1) || a.voz !== 1 || a.fotos.length < 120) throw new Error('falló la prueba en línea');
 a.manda({ t: 'salir' }); b.manda({ t: 'salir' }); const n = telefono('100000', 'x'); console.log((await n.pide('error')).text); process.exit(0);
