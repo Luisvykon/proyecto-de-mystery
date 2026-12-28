@@ -15,8 +15,12 @@ namespace MysteryHunt.App
         // Vacío: se elige en pantalla. Con un nombre, la partida abre directo en ese mapa.
         [SerializeField] private string mapId = "";
         [SerializeField] private string[] availableMaps = { "patio", "mansion" };
+        [SerializeField] private string roundMapId = "mansion";
         [SerializeField] private string characterId = "cazador";
         [SerializeField] private string outfitId = "detective";
+
+        // Sobrevive a recargar la escena: así funciona Jugar otra vez.
+        private static RoundSetup pendingRound;
 
         private readonly TrainingGoals goals = new TrainingGoals();
         private PlayerAvatar player;
@@ -25,22 +29,30 @@ namespace MysteryHunt.App
         private MapView map;
         private ExplorationGoals exploration;
         private ThirdPersonCamera rig;
+        private RoundSession round;
 
         private void Start()
         {
-            if (string.IsNullOrEmpty(mapId)) ShowPicker();
-            else Begin(GameContent.LoadMap(mapId));
+            if (pendingRound != null)
+            {
+                RoundSetup setup = pendingRound;
+                pendingRound = null;
+                Begin(GameContent.LoadMap(setup.MapId), setup);
+            }
+            else if (string.IsNullOrEmpty(mapId)) ShowPicker();
+            else Begin(GameContent.LoadMap(mapId), null);
         }
 
         private void ShowPicker()
         {
             MapDefinition[] maps = new MapDefinition[availableMaps.Length];
-            string[] names = new string[availableMaps.Length];
+            string[] names = new string[availableMaps.Length + 1];
             for (int i = 0; i < maps.Length; i++)
             {
                 maps[i] = GameContent.LoadMap(availableMaps[i]);
-                names[i] = maps[i].nombre;
+                names[i] = maps[i].metas == "exploracion" ? "Explorar: " + maps[i].nombre : maps[i].nombre;
             }
+            names[maps.Length] = "Partida con bots";
 
             GameObject backdrop = new GameObject("CamaraMenu");
             Camera lens = backdrop.AddComponent<Camera>();
@@ -55,9 +67,49 @@ namespace MysteryHunt.App
                 if (started) return;
                 started = true;
                 picker.Close();
-                Destroy(backdrop);
-                Begin(maps[index]);
+                if (index < maps.Length)
+                {
+                    Destroy(backdrop);
+                    Begin(maps[index], null);
+                }
+                else ShowMatchSetup(backdrop);
             });
+        }
+
+        private void ShowMatchSetup(GameObject backdrop)
+        {
+            MatchSetupScreen screen = null;
+            bool started = false;
+            screen = MatchSetupScreen.Create(delegate (int role, float minutes)
+            {
+                if (started) return;
+                started = true;
+                screen.Close();
+                Destroy(backdrop);
+                RoundSetup setup = new RoundSetup { MapId = roundMapId, LocalRole = role, Minutes = minutes };
+                Begin(GameContent.LoadMap(setup.MapId), setup);
+            }, ReturnToPicker);
+        }
+
+        private void StartRound(RoundSetup setup, CharacterDefinition character, int localSpawn)
+        {
+            RoundConfig config = new RoundConfig();
+            config.PlaySeconds = RoundConfig.ClampMinutes(setup.Minutes) * 60f;
+            RoundDirector director = RoundDirector.Create(map, player, localSpawn, character, config, setup.LocalRole, setup.Players);
+            RoundPanel panel = RoundPanel.Create(hud);
+            panel.MapsRequested += ReturnToPicker;
+            panel.ReplayRequested += delegate
+            {
+                pendingRound = setup;
+                ReturnToPicker();
+            };
+            round = RoundSession.Create(director, panel, hud, rig, sounds, map);
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetPending()
+        {
+            pendingRound = null;
         }
 
         // Recargar la escena limpia todo el mapa anterior y vuelve a mostrar el selector.
@@ -66,12 +118,13 @@ namespace MysteryHunt.App
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
-        private void Begin(MapDefinition mapDefinition)
+        private void Begin(MapDefinition mapDefinition, RoundSetup setup)
         {
             CharacterDefinition character = GameContent.LoadCharacter(characterId);
             map = MapView.Create(mapDefinition);
 
-            SpawnDefinition spawn = mapDefinition.spawns[Random.Range(0, mapDefinition.spawns.Length)];
+            int spawnIndex = Random.Range(0, mapDefinition.spawns.Length);
+            SpawnDefinition spawn = mapDefinition.spawns[spawnIndex];
             hud = GameHud.Create();
             CharacterView body = CharacterView.Create("Cuerpo_Jugador", character, outfitId);
             player = PlayerAvatar.Create("Jugador", body, map, spawn, hud);
@@ -90,8 +143,9 @@ namespace MysteryHunt.App
             goals.CluesTotal = map.ClueCount;
             hud.Bind(player, rig, quality);
             hud.MapsRequested += ReturnToPicker;
-            if (mapDefinition.metas == "exploracion") StartExploration();
-            hud.SetGoal(exploration != null ? exploration.Text() : goals.Text(), false);
+            if (setup != null) StartRound(setup, character, spawnIndex);
+            else if (mapDefinition.metas == "exploracion") StartExploration();
+            if (round == null) hud.SetGoal(exploration != null ? exploration.Text() : goals.Text(), false);
             player.Ticked += OnPlayerTicked;
             player.Used += OnPlayerUsed;
             player.HidingChanged += OnHidingChanged;
@@ -125,6 +179,7 @@ namespace MysteryHunt.App
         {
             if (player.State.JumpedThisTick) sounds.PlayJump();
             if (player.State.LandedThisTick) sounds.PlayLand();
+            if (round != null) return;
 
             if (exploration != null)
             {
@@ -191,7 +246,7 @@ namespace MysteryHunt.App
 
         private void LateUpdate()
         {
-            if (player != null && player.View.FootstepThisFrame) sounds.PlayStep(player.State.Running);
+            if (player != null && player.enabled && player.View.FootstepThisFrame) sounds.PlayStep(player.State.Running);
         }
     }
 }

@@ -16,6 +16,11 @@ namespace MysteryHunt.Gameplay
             return JsonUtility.FromJson<CharacterDefinition>(ReadText("Personajes/" + id));
         }
 
+        public static RouteDefinition LoadRoutes(string mapId)
+        {
+            return JsonUtility.FromJson<RouteDefinition>(ReadText("Rutas/" + mapId));
+        }
+
         private static string ReadText(string path)
         {
             TextAsset asset = Resources.Load<TextAsset>(path);

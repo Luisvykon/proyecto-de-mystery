@@ -13,9 +13,12 @@ namespace MysteryHunt.Gameplay
         private PlayerAvatar target;
 
         public CameraOrbit Orbit { get; private set; }
+        public PlayerAvatar Target { get { return target; } }
 
         public void Follow(PlayerAvatar avatar, float yaw)
         {
+            // Al cambiar de personaje, el anterior vuelve a dibujarse.
+            if (target != null) target.View.SetVisible(true);
             target = avatar;
             Orbit = new CameraOrbit();
             Orbit.Yaw = yaw;

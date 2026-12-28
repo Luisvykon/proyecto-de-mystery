@@ -15,6 +15,7 @@ namespace MysteryHunt.UI
         private TouchButton useButton;
         private TouchButton jumpButton;
         private TouchButton celebrateButton;
+        private TouchButton actButton;
         private Text goalTitle;
         private Text zoneText;
         private CanvasGroup shade;
@@ -38,11 +39,19 @@ namespace MysteryHunt.UI
         private bool jumpQueued;
         private bool useQueued;
         private bool celebrateQueued;
+        private bool actQueued;
+        private bool canCelebrate = true;
+        private bool actVisible;
+        private bool actReady;
+        private bool spectating;
         private float goalPulse;
         private int shownFps = -1;
 
         /// <summary>El jugador pidió volver a la pantalla de mapas.</summary>
         public event Action MapsRequested;
+
+        /// <summary>Área sin muescas ni bordes redondeados, para que otras pantallas agreguen lo suyo.</summary>
+        public RectTransform SafeArea { get; private set; }
 
         public static GameHud Create()
         {
@@ -51,6 +60,7 @@ namespace MysteryHunt.UI
             hud.look = LookPad.Create(canvas);
             hud.shade = hud.BuildShade(canvas);
             RectTransform safe = UiScreen.CreateSafeArea(canvas);
+            hud.SafeArea = safe;
             hud.stick = VirtualStick.Create(safe);
             hud.BuildButtons(safe);
             hud.BuildGoal(safe);
@@ -84,6 +94,10 @@ namespace MysteryHunt.UI
             TouchButton celebrate = TouchButton.Create("Celebrar", parent, new Vector2(-24f, 238f), 124f, 21, dark, UiKit.Cream);
             celebrateButton = celebrate;
             celebrate.Pressed += delegate { celebrateQueued = true; };
+
+            actButton = TouchButton.Create("Accion", parent, new Vector2(-20f, 234f), 138f, 23, UiKit.Brick, UiKit.Cream);
+            actButton.Pressed += delegate { if (actReady) actQueued = true; };
+            actButton.SetVisible(false);
         }
 
         private void BuildGoal(Transform parent)
@@ -197,6 +211,37 @@ namespace MysteryHunt.UI
             maps.Clicked += delegate { if (MapsRequested != null) MapsRequested(); };
         }
 
+        /// <summary>Botón de la acción del rol. Ocupa el lugar de Celebrar; con texto vacío regresa Celebrar.</summary>
+        public void SetAction(string text, bool ready)
+        {
+            actVisible = !string.IsNullOrEmpty(text);
+            canCelebrate = !actVisible;
+            actReady = ready;
+            if (actVisible) actButton.SetText(text);
+            actButton.SetDimmed(!ready);
+        }
+
+        /// <summary>Quita los controles del personaje y deja solo girar la cámara.</summary>
+        public void SetSpectating()
+        {
+            spectating = true;
+            stick.gameObject.SetActive(false);
+            staminaGroup.gameObject.SetActive(false);
+            progressPanel.SetActive(false);
+            shade.alpha = 0f;
+            jumpButton.SetVisible(false);
+            runButton.SetVisible(false);
+            celebrateButton.SetVisible(false);
+            useButton.SetVisible(false);
+            actButton.SetVisible(false);
+        }
+
+        /// <summary>Baja el nombre de la zona para dejar lugar al cronómetro.</summary>
+        public void MakeRoomForTimer()
+        {
+            zoneText.rectTransform.anchoredPosition = new Vector2(70f, -84f);
+        }
+
         public void SetTitle(string text)
         {
             goalTitle.text = text;
@@ -243,11 +288,13 @@ namespace MysteryHunt.UI
             command.Jump = jumpQueued;
             command.Interact = useQueued;
             command.Celebrate = celebrateQueued;
+            command.Act = actQueued;
 
             // Un toque vale por un solo tick, aunque el teléfono dibuje más lento que la física.
             jumpQueued = false;
             useQueued = false;
             celebrateQueued = false;
+            actQueued = false;
             return command;
         }
 
@@ -256,17 +303,21 @@ namespace MysteryHunt.UI
             if (KeyboardInput.Jump) jumpQueued = true;
             if (KeyboardInput.Interact) useQueued = true;
             if (KeyboardInput.Celebrate) celebrateQueued = true;
+            if (KeyboardInput.Act && actReady) actQueued = true;
             if (player == null) return;
 
             Vector2 turn = look.Consume();
             view.Orbit.Look(turn.x, turn.y);
 
-            Interactable reachable = player.Reachable;
-            useButton.SetVisible(reachable != null);
-            if (reachable != null) useButton.SetText(reachable.Prompt);
-
-            UpdateStamina();
-            UpdateMystery();
+            if (!spectating)
+            {
+                Interactable reachable = player.Reachable;
+                useButton.SetVisible(reachable != null && !player.Frozen);
+                if (reachable != null) useButton.SetText(player.ReachablePrompt);
+                UpdateStamina();
+                UpdateMystery();
+            }
+            UpdateNote();
 
             goalPulse = Mathf.MoveTowards(goalPulse, 0f, Time.deltaTime * 4f);
             goalPanel.localScale = Vector3.one * (1f + goalPulse * 0.06f);
@@ -285,12 +336,16 @@ namespace MysteryHunt.UI
             shade.alpha = Mathf.MoveTowards(shade.alpha, hidden ? 1f : 0f, Time.deltaTime * 4f);
             jumpButton.SetVisible(!hidden);
             runButton.SetVisible(!hidden);
-            celebrateButton.SetVisible(!hidden);
+            celebrateButton.SetVisible(!hidden && canCelebrate);
+            actButton.SetVisible(!hidden && actVisible);
 
             bool busy = player.Investigation.Active && player.Investigation.Needed > 0f;
             if (progressPanel.activeSelf != busy) progressPanel.SetActive(busy);
             if (busy) progressFill.anchorMax = new Vector2(player.Investigation.Fraction, 1f);
+        }
 
+        private void UpdateNote()
+        {
             if (!notePanel.activeSelf) return;
             noteLeft -= Time.deltaTime;
             if (noteLeft <= 0f) notePanel.SetActive(false);

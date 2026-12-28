@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MysteryHunt.Core;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace MysteryHunt.Gameplay
 {
@@ -21,7 +22,10 @@ namespace MysteryHunt.Gameplay
         private bool visible = true;
         private bool wanted = true;
         private bool concealed;
+        private bool castsShadows = true;
 
+        /// <summary>Antebrazo derecho: de ahí cuelgan las herramientas.</summary>
+        public Transform Hand { get { return bones[BodyJoint.ForearmR]; } }
         public bool FootstepThisFrame { get { return poser.Footstep; } }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -84,6 +88,7 @@ namespace MysteryHunt.Gameplay
                 Material material = MaterialLibrary.Get(FindColor(outfit, first.slot), "liso", 0f);
                 Renderer renderer = MeshAssembler.CreateRenderer(first.slot, bones[first.joint], mesh, material);
                 renderer.enabled = visible;
+                renderer.shadowCastingMode = castsShadows ? ShadowCastingMode.On : ShadowCastingMode.Off;
                 renderers.Add(renderer);
             }
         }
@@ -136,6 +141,12 @@ namespace MysteryHunt.Gameplay
             for (int i = 0; i < bones.Length; i++)
                 bones[i].localRotation = Quaternion.Euler(a[i * 3], a[i * 3 + 1], a[i * 3 + 2]);
             bones[BodyJoint.Hips].localPosition = hipsRest + Vector3.up * poser.HipsOffset;
+        }
+
+        public void SetShadows(bool value)
+        {
+            castsShadows = value;
+            foreach (Renderer item in renderers) item.shadowCastingMode = value ? ShadowCastingMode.On : ShadowCastingMode.Off;
         }
 
         /// <summary>La cámara oculta el cuerpo cuando está demasiado cerca.</summary>

@@ -1503,6 +1503,157 @@
      "color": "15131A"
     }
    ]
+  },
+  {
+   "id": "mecanica",
+   "nombre": "Mecánica",
+   "accessories": [
+    "boina",
+    "lentes"
+   ],
+   "colors": [
+    {
+     "slot": "piel",
+     "color": "D9A07A"
+    },
+    {
+     "slot": "ropa",
+     "color": "3E6FB0"
+    },
+    {
+     "slot": "acento",
+     "color": "F2B33D"
+    },
+    {
+     "slot": "pantalon",
+     "color": "2B3A55"
+    },
+    {
+     "slot": "zapatos",
+     "color": "3A2A22"
+    },
+    {
+     "slot": "pelo",
+     "color": "6B3A22"
+    },
+    {
+     "slot": "ojos",
+     "color": "1B1A22"
+    }
+   ]
+  },
+  {
+   "id": "marinero",
+   "nombre": "Marinero",
+   "accessories": [
+    "bufanda"
+   ],
+   "colors": [
+    {
+     "slot": "piel",
+     "color": "7A4B33"
+    },
+    {
+     "slot": "ropa",
+     "color": "E8E1CF"
+    },
+    {
+     "slot": "acento",
+     "color": "C0473B"
+    },
+    {
+     "slot": "pantalon",
+     "color": "2C4A73"
+    },
+    {
+     "slot": "zapatos",
+     "color": "2B2530"
+    },
+    {
+     "slot": "pelo",
+     "color": "191312"
+    },
+    {
+     "slot": "ojos",
+     "color": "1B1A22"
+    }
+   ]
+  },
+  {
+   "id": "pintora",
+   "nombre": "Pintora",
+   "accessories": [
+    "boina",
+    "mochila"
+   ],
+   "colors": [
+    {
+     "slot": "piel",
+     "color": "EDBE9C"
+    },
+    {
+     "slot": "ropa",
+     "color": "E8A0B4"
+    },
+    {
+     "slot": "acento",
+     "color": "5FD3C6"
+    },
+    {
+     "slot": "pantalon",
+     "color": "6B5A8C"
+    },
+    {
+     "slot": "zapatos",
+     "color": "4A3528"
+    },
+    {
+     "slot": "pelo",
+     "color": "D9A441"
+    },
+    {
+     "slot": "ojos",
+     "color": "1B1A22"
+    }
+   ]
+  },
+  {
+   "id": "jardinero",
+   "nombre": "Jardinero",
+   "accessories": [
+    "sombrero",
+    "mochila"
+   ],
+   "colors": [
+    {
+     "slot": "piel",
+     "color": "B97A55"
+    },
+    {
+     "slot": "ropa",
+     "color": "B8772F"
+    },
+    {
+     "slot": "acento",
+     "color": "4F8A5B"
+    },
+    {
+     "slot": "pantalon",
+     "color": "4B5A3A"
+    },
+    {
+     "slot": "zapatos",
+     "color": "2F2620"
+    },
+    {
+     "slot": "pelo",
+     "color": "8C8580"
+    },
+    {
+     "slot": "ojos",
+     "color": "1B1A22"
+    }
+   ]
   }
  ]
 }

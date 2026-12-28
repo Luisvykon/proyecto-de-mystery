@@ -1,0 +1,207 @@
+using MysteryHunt.Core;
+using MysteryHunt.Gameplay;
+using MysteryHunt.UI;
+using UnityEngine;
+
+namespace MysteryHunt.App
+{
+    /// <summary>Lo que se eligió para una partida con bots.</summary>
+    public sealed class RoundSetup
+    {
+        public string MapId;
+        public int LocalRole;
+        public float Minutes;
+        public int Players = 8;
+    }
+
+    /// <summary>Une una ronda con la pantalla del jugador local: avisos, sonidos, espectador y resultado.</summary>
+    public sealed class RoundSession : MonoBehaviour
+    {
+        private const float HearingRange = 11f;
+
+        private RoundDirector director;
+        private RoundPanel panel;
+        private GameHud hud;
+        private ThirdPersonCamera rig;
+        private GameSounds sounds;
+        private MapView map;
+        private bool spectating;
+        private int watched;
+        private float spectateDelay;
+
+        private Round Round { get { return director.Round; } }
+        private RoundPlayer Local { get { return Round.Players[RoundDirector.LocalPlayer]; } }
+
+        public static RoundSession Create(RoundDirector director, RoundPanel panel, GameHud hud, ThirdPersonCamera rig, GameSounds sounds, MapView map)
+        {
+            RoundSession session = director.gameObject.AddComponent<RoundSession>();
+            session.director = director;
+            session.panel = panel;
+            session.hud = hud;
+            session.rig = rig;
+            session.sounds = sounds;
+            session.map = map;
+            director.Happened += session.OnHappened;
+            director.Discovered += session.OnDiscovered;
+            panel.SpectateRequested += session.Spectate;
+            NameTags.Create(hud, director, rig);
+            panel.ShowRole(session.Local.Role);
+            return session;
+        }
+
+        private void Update()
+        {
+            panel.SetTime(Round.TimeLeft, Round.AliveCount());
+            if (Round.Phase == RoundPhase.Ended) return;
+
+            Vector3 at = rig.Target.transform.position;
+            ZoneDefinition zone = map.FindZone(at);
+            hud.SetZone(zone != null ? zone.nombre : "");
+            hud.SetTitle(spectating ? "Espectador" : Role.Name(Local.Role));
+            hud.SetGoal(GoalText(), false);
+
+            if (Local.Alive)
+            {
+                RefreshAction();
+                return;
+            }
+            if (!spectating)
+            {
+                spectateDelay -= Time.deltaTime;
+                if (spectateDelay <= 0f) BeginSpectating();
+            }
+            else if (!Round.Players[watched].Alive) Spectate(1);
+        }
+
+        private string GoalText()
+        {
+            string clues = Round.CaseSolved ? "Expediente completo" : "Rastros: " + Round.CluesFound + " de " + Round.CluesNeeded;
+            if (!Local.Alive || spectating) return clues;
+            if (Local.Role == Role.Killer) return "Elimina a todos. " + clues;
+            if (Local.Role == Role.Sheriff) return "Atrapa al asesino. " + clues;
+            return Round.NetOnFloor && !Local.LostNet ? "Hay una red en el piso. Tómala" : clues;
+        }
+
+        private void RefreshAction()
+        {
+            bool killer = Local.Role == Role.Killer;
+            if (Round.Phase != RoundPhase.Playing || (!killer && !Local.HasNet))
+            {
+                hud.SetAction("", false);
+                panel.SetCrosshair(false);
+                return;
+            }
+            bool ready = killer ? Round.CanAttack(RoundDirector.LocalPlayer) : Round.CanThrowNet(RoundDirector.LocalPlayer);
+            float wait = Local.Cooldown;
+            if (killer) wait = Mathf.Max(wait, Round.Config.GraceSeconds - Round.Elapsed);
+            string text = killer ? "Atacar" : "Lanzar red";
+            hud.SetAction(ready || Local.Hidden ? text : Mathf.CeilToInt(wait) + " s", ready);
+            panel.SetCrosshair(!killer && !Local.Hidden);
+        }
+
+        // ---------- sucesos ----------
+
+        private float Nearness(RoundEvent e)
+        {
+            float distance = Vector3.Distance(rig.Target.transform.position, new Vector3(e.X, e.Y, e.Z));
+            return Mathf.Clamp01(1.15f - distance / 18f);
+        }
+
+        private void OnHappened(RoundEvent e)
+        {
+            string place = director.ZoneName(e.X, e.Y, e.Z);
+            switch (e.Type)
+            {
+                case RoundEventType.Started:
+                    panel.HideRole();
+                    sounds.PlayAlarm();
+                    break;
+                case RoundEventType.Eliminated:
+                    sounds.PlayStrike(Mathf.Max(0.12f, Nearness(e)));
+                    if (e.Target == RoundDirector.LocalPlayer)
+                    {
+                        spectateDelay = 1.2f;
+                        hud.SetSpectating();
+                        panel.SetCrosshair(false);
+                        hud.ShowNote("Te eliminaron", "Fue " + Round.Players[e.Actor].Name + ". Tu equipo todavía puede ganar: síguelo como espectador.");
+                    }
+                    else if (e.Actor != RoundDirector.LocalPlayer) hud.ShowNote("Alguien cayó", "Quedan " + Round.AliveCount() + " en pie. Busca la marca de gis.");
+                    break;
+                case RoundEventType.Missed:
+                    if (Round.Players[e.Actor].HasNet) sounds.PlayNet(Nearness(e));
+                    else sounds.PlayStrike(Nearness(e) * 0.5f);
+                    break;
+                case RoundEventType.Captured: sounds.PlayNet(1f); break;
+                case RoundEventType.WrongTarget:
+                    sounds.PlayNet(Nearness(e));
+                    if (e.Actor == RoundDirector.LocalPlayer) hud.ShowNote("Era inocente", "Atrapaste a " + Round.Players[e.Target].Name + ". Perdiste la placa y no puedes volver a tomar la red.");
+                    else if (e.Target == RoundDirector.LocalPlayer) hud.ShowNote("Te confundieron", "La red te soltará en un momento.");
+                    break;
+                case RoundEventType.NetDropped:
+                    hud.ShowNote("La red quedó en el piso", "Está en: " + place + ". Quien la tome será el nuevo sheriff.");
+                    break;
+                case RoundEventType.NetPicked:
+                    if (e.Actor == RoundDirector.LocalPlayer) hud.ShowNote("Ahora eres el sheriff", "Tienes la red. Apunta con la mira y toca Lanzar red.");
+                    else hud.ShowNote("Hay un nuevo sheriff", "Alguien recogió la red.");
+                    break;
+                case RoundEventType.CaseSolved: sounds.PlayGoal(); break;
+                case RoundEventType.Hint:
+                    sounds.PlayAlarm();
+                    hud.ShowNote("Expediente completo", Local.Role == Role.Killer && Local.Alive
+                        ? "Todos saben que estás en: " + place + ". Muévete."
+                        : "Los rastros señalan que el asesino está en: " + place + ".");
+                    break;
+                case RoundEventType.Ended:
+                    bool killerSide = Local.Role == Role.Killer;
+                    bool won = killerSide == (Round.Winner == Role.Killer);
+                    hud.SetSpectating();
+                    sounds.PlayResult(won);
+                    panel.ShowResult(Round, RoundDirector.LocalPlayer, won);
+                    break;
+            }
+        }
+
+        private void OnDiscovered(int player)
+        {
+            if (player != RoundDirector.LocalPlayer) return;
+            sounds.PlayAlarm();
+            hud.ShowNote("Te descubrieron", "El asesino te sacó del escondite. ¡Corre!");
+        }
+
+        // ---------- espectador ----------
+
+        private void BeginSpectating()
+        {
+            spectating = true;
+            watched = RoundDirector.LocalPlayer;
+            Spectate(1);
+        }
+
+        private void Spectate(int direction)
+        {
+            int count = Round.Players.Count;
+            for (int i = 1; i <= count; i++)
+            {
+                int next = ((watched + direction * i) % count + count) % count;
+                if (!Round.Players[next].Alive) continue;
+                watched = next;
+                rig.Follow(director.Avatars[next], director.Avatars[next].State.FacingYaw);
+                panel.ShowSpectator(Round.Players[next].Name);
+                return;
+            }
+        }
+
+        private void LateUpdate()
+        {
+            if (Round.Phase == RoundPhase.Ended) return;
+            Vector3 ear = rig.Target.transform.position;
+            for (int i = 1; i < director.Avatars.Count; i++)
+            {
+                PlayerAvatar avatar = director.Avatars[i];
+                if (!Round.Players[i].Alive || Round.Players[i].Hidden || !avatar.View.FootstepThisFrame) continue;
+                float nearness = 1f - Vector3.Distance(ear, avatar.transform.position) / HearingRange;
+                if (nearness > 0f) sounds.PlayDistantStep(avatar.State.Running, nearness);
+            }
+        }
+    }
+}

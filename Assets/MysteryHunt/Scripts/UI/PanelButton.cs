@@ -26,6 +26,13 @@ namespace MysteryHunt.UI
             return button;
         }
 
+        /// <summary>Marca la opción elegida de un grupo.</summary>
+        public void SetColor(Color color)
+        {
+            normal = color;
+            face.color = color;
+        }
+
         public RectTransform Rect { get { return face.rectTransform; } }
 
         public void OnPointerClick(PointerEventData data)

@@ -43,20 +43,21 @@ P = list(vis.values()); fallas = 0
 def zona(x, y, z):
     for q in m.get('zones', []):
         if all(abs(v - c) <= t / 2 for v, c, t in zip((x, y + .15, z), q['pos'], q['size'])): return q['id']
-cz = defaultdict(int)
-for p in P: cz[zona(*p)] += 1
-print('área caminable por zona (m2):', {k: round(v * S * S, 1) for k, v in cz.items()})
-for q in m.get('zones', []):
-    if not cz[q['id']]: print('NO SE LLEGA A', q['id']); fallas += 1
-for i in m['interactables']:
-    c = list(i['pos'])
-    if i['type'] == 'door':
-        g = math.radians(i.get('yaw', 0)); c[0] += math.cos(g) * i['size'][0] / 2; c[2] -= math.sin(g) * i['size'][0] / 2
-    n = [p for p in P if math.hypot(p[0] - c[0], p[2] - c[2]) <= 1.7 and abs(c[1] - p[1] - .9) <= 1.8 and (not i.get('zone') or zona(*p) == i['zone'])]
-    if len(n) < 4: print('NO SE ALCANZA', i['id'], len(n)); fallas += 1
-    if i['type'] == 'door':
-        lados = {zona(*p) for p in n}
-        if m.get('zones') and len(lados) < 2: print('PUERTA DE UN SOLO LADO', i['id'], lados); fallas += 1
-top = max(p[1] for p in P); fuera = [p for p in P if zona(*p) is None]
-print('puntos', len(P), 'altura máxima', round(top, 2), 'fuera de zonas', len(fuera), fuera[:3])
-print('FALLAS:', fallas); sys.exit(1 if fallas else 0)
+if __name__ == '__main__':
+    cz = defaultdict(int)
+    for p in P: cz[zona(*p)] += 1
+    print('área caminable por zona (m2):', {k: round(v * S * S, 1) for k, v in cz.items()})
+    for q in m.get('zones', []):
+        if not cz[q['id']]: print('NO SE LLEGA A', q['id']); fallas += 1
+    for i in m['interactables']:
+        c = list(i['pos'])
+        if i['type'] == 'door':
+            g = math.radians(i.get('yaw', 0)); c[0] += math.cos(g) * i['size'][0] / 2; c[2] -= math.sin(g) * i['size'][0] / 2
+        n = [p for p in P if math.hypot(p[0] - c[0], p[2] - c[2]) <= 1.7 and abs(c[1] - p[1] - .9) <= 1.8 and (not i.get('zone') or zona(*p) == i['zone'])]
+        if len(n) < 4: print('NO SE ALCANZA', i['id'], len(n)); fallas += 1
+        if i['type'] == 'door':
+            lados = {zona(*p) for p in n}
+            if m.get('zones') and len(lados) < 2: print('PUERTA DE UN SOLO LADO', i['id'], lados); fallas += 1
+    top = max(p[1] for p in P); fuera = [p for p in P if zona(*p) is None]
+    print('puntos', len(P), 'altura máxima', round(top, 2), 'fuera de zonas', len(fuera), fuera[:3])
+    print('FALLAS:', fallas); sys.exit(1 if fallas else 0)

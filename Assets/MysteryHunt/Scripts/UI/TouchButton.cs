@@ -14,6 +14,7 @@ namespace MysteryHunt.UI
         private Color normalText;
         private bool pressed;
         private bool active;
+        private bool dimmed;
 
         public event Action Pressed;
 
@@ -46,6 +47,14 @@ namespace MysteryHunt.UI
             Refresh();
         }
 
+        /// <summary>Atenuado mientras la acción no está lista.</summary>
+        public void SetDimmed(bool value)
+        {
+            if (dimmed == value) return;
+            dimmed = value;
+            Refresh();
+        }
+
         public void SetVisible(bool value)
         {
             if (gameObject.activeSelf != value) gameObject.SetActive(value);
@@ -73,8 +82,8 @@ namespace MysteryHunt.UI
         private void Refresh()
         {
             bool lit = pressed || active;
-            face.color = lit ? UiKit.Mustard : normalFace;
-            label.color = lit ? UiKit.Ink : normalText;
+            face.color = dimmed ? UiKit.WithAlpha(UiKit.Ink, 0.6f) : (lit ? UiKit.Mustard : normalFace);
+            label.color = lit && !dimmed ? UiKit.Ink : normalText;
         }
     }
 }

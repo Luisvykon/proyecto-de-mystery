@@ -28,6 +28,9 @@ namespace MysteryHunt.Gameplay
         private HideInteractable hideSpot;
         private InspectInteractable inspecting;
         private Vector3 hideEntry;
+        private float stunLeft;
+        private GameObject tool;
+        private float toolLeft;
 
         public LocomotionConfig Config { get; private set; }
         public LocomotionState State { get; private set; }
@@ -35,6 +38,25 @@ namespace MysteryHunt.Gameplay
         public Interactable Reachable { get; private set; }
         public HidingState Hiding { get; private set; }
         public InvestigationState Investigation { get; private set; }
+
+        public HideInteractable HideSpot { get { return hideSpot; } }
+        public float LookYaw { get; private set; }
+
+        /// <summary>No se mueve ni usa nada; solo mira. Presentación de roles y final de ronda.</summary>
+        public bool Frozen { get; set; }
+        /// <summary>Revisa los escondites en vez de usarlos, y solo finge investigar.</summary>
+        public bool Killer { get; set; }
+        public float ClueTimeScale { get; set; }
+
+        /// <summary>Lo que dice el botón de usar con el objeto a la mano.</summary>
+        public string ReachablePrompt
+        {
+            get { return Killer && Reachable is HideInteractable ? "Revisar" : Reachable.Prompt; }
+        }
+
+        /// <summary>Pidió la acción de su rol, con el giro de su cámara.</summary>
+        public event Action<float> Acted;
+        public event Action<HideInteractable> Searched;
 
         /// <summary>Se dispara al terminar cada tick, con su duración.</summary>
         public event Action<float> Ticked;
@@ -66,6 +88,8 @@ namespace MysteryHunt.Gameplay
             avatar.State = LocomotionSimulator.Create(avatar.Config, spawn.yaw);
             avatar.Hiding = new HidingState();
             avatar.Investigation = new InvestigationState();
+            avatar.ClueTimeScale = 1f;
+            avatar.LookYaw = spawn.yaw;
             avatar.previousPosition = go.transform.position;
             view.transform.SetPositionAndRotation(go.transform.position, Quaternion.Euler(0f, spawn.yaw, 0f));
             return avatar;
@@ -77,6 +101,9 @@ namespace MysteryHunt.Gameplay
             tick++;
             PlayerCommand command = commands.Next(tick);
             previousPosition = transform.position;
+            LookYaw = command.LookYaw;
+            stunLeft = Mathf.Max(0f, stunLeft - dt);
+            if (Frozen || stunLeft > 0f) command = HidingRules.Restrict(command);
 
             if (Hiding.Hidden) StepHidden(command, dt);
             else StepActive(command, dt);
@@ -90,13 +117,19 @@ namespace MysteryHunt.Gameplay
             Move(dt);
             if (State.LandedThisTick) view.NotifyLanded();
 
-            Reachable = map.FindReachable(transform.position, State.FacingYaw);
+            Reachable = map.FindReachable(transform.position, State.FacingYaw, Killer);
             if (command.Interact && Reachable != null)
             {
                 Interactable target = Reachable;
-                if (target.Use(transform.position)) OnUsed(target);
+                HideInteractable spot = Killer ? target as HideInteractable : null;
+                if (spot != null)
+                {
+                    if (Searched != null) Searched(spot);
+                }
+                else if (target.Use(transform.position)) OnUsed(target);
             }
             StepInvestigation(dt);
+            if (command.Act && Acted != null) Acted(command.LookYaw);
         }
 
         private void OnUsed(Interactable target)
@@ -114,7 +147,7 @@ namespace MysteryHunt.Gameplay
                 // El resultado se avisa al terminar de investigar, no al empezar.
                 if (Investigation.Active && inspecting == inspect) return;
                 inspecting = inspect;
-                Investigation.Begin(inspect.SecondsNeeded);
+                Investigation.Begin(inspect.SecondsNeeded * ClueTimeScale);
                 return;
             }
 
@@ -127,7 +160,7 @@ namespace MysteryHunt.Gameplay
             bool still = State.Grounded && State.VelX * State.VelX + State.VelZ * State.VelZ < 0.04f;
             if (!Investigation.Tick(still, Reachable == inspecting, dt)) return;
             if (Used != null) Used(inspecting);
-            inspecting.MarkDone();
+            if (!Killer) inspecting.MarkDone();
         }
 
         private void EnterHiding(HideInteractable spot)
@@ -149,14 +182,44 @@ namespace MysteryHunt.Gameplay
         {
             Reachable = hideSpot;
             LocomotionSimulator.Step(State, Config, HidingRules.Restrict(command), true, false, dt);
-            if (!HidingRules.Tick(Hiding, command.Interact, dt)) return;
+            if (HidingRules.Tick(Hiding, command.Interact, dt)) LeaveHiding();
+        }
 
+        /// <summary>Sale del escondite, por voluntad propia o porque lo descubrieron.</summary>
+        public void LeaveHiding()
+        {
+            if (hideSpot == null) return;
+            Hiding.Hidden = false;
             HideInteractable spot = hideSpot;
             hideSpot = null;
             Teleport(hideEntry, true);
             view.SetConcealed(false);
             spot.Release();
             if (HidingChanged != null) HidingChanged(spot, false);
+        }
+
+        public void Stun(float seconds)
+        {
+            stunLeft = seconds;
+        }
+
+        /// <summary>Sale de la ronda: deja de verse, de chocar y de actuar.</summary>
+        public void Remove()
+        {
+            LeaveHiding();
+            Investigation.Cancel();
+            Reachable = null;
+            body.enabled = false;
+            view.SetConcealed(true);
+            if (tool != null) Destroy(tool);
+            enabled = false;
+        }
+
+        /// <summary>Muestra la herramienta en la mano unos segundos: al usarla se delata.</summary>
+        public void ShowTool(bool key, float seconds)
+        {
+            if (tool == null) tool = key ? RoundProps.WindingKey(view.Hand) : RoundProps.NetLauncher(view.Hand, 0f);
+            toolLeft = seconds;
         }
 
         private void Teleport(Vector3 position, bool collides)
@@ -196,6 +259,10 @@ namespace MysteryHunt.Gameplay
                 Vector3.Lerp(previousPosition, transform.position, alpha),
                 Quaternion.Slerp(view.transform.rotation, Quaternion.Euler(0f, State.FacingYaw, 0f), Mathx.Damp(30f, Time.deltaTime)));
             view.Animate(State, Config, Time.deltaTime);
+
+            if (tool == null) return;
+            toolLeft -= Time.deltaTime;
+            if (toolLeft <= 0f) Destroy(tool);
         }
     }
 }

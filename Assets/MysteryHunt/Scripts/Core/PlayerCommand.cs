@@ -17,5 +17,7 @@ namespace MysteryHunt.Core
         public bool Jump;
         public bool Interact;
         public bool Celebrate;
+        /// <summary>Acción del rol: atacar o lanzar la red.</summary>
+        public bool Act;
     }
 }

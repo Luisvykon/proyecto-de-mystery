@@ -203,8 +203,8 @@ namespace MysteryHunt.Gameplay
             return index < 0 ? null : Definition.zones[index];
         }
 
-        /// <summary>El mejor objeto a la mano según posición y dirección, o null.</summary>
-        public Interactable FindReachable(Vector3 feet, float facingYaw)
+        /// <summary>El mejor objeto a la mano según posición y dirección, o null. Con searching también cuentan los escondites ocupados.</summary>
+        public Interactable FindReachable(Vector3 feet, float facingYaw, bool searching = false)
         {
             Interactable best = null;
             float bestScore = float.MaxValue;
@@ -212,7 +212,8 @@ namespace MysteryHunt.Gameplay
             string zoneId = zone != null ? zone.id : null;
             foreach (Interactable item in interactables)
             {
-                if (!item.Available || !ZoneRules.Allows(item.Definition.zone, zoneId)) continue;
+                bool usable = item.Available || (searching && item is HideInteractable);
+                if (!usable || !ZoneRules.Allows(item.Definition.zone, zoneId)) continue;
                 Vector3 to = item.Center - feet;
                 float score = InteractionRules.Score(to.x, to.y - 0.9f, to.z, facingYaw);
                 if (score < 0f || score >= bestScore) continue;

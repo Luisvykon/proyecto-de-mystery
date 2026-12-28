@@ -15,6 +15,11 @@ namespace MysteryHunt.Gameplay
         private AudioClip clue;
         private AudioClip goal;
         private AudioClip hide;
+        private AudioClip strike;
+        private AudioClip net;
+        private AudioClip alarm;
+        private AudioClip win;
+        private AudioClip lose;
 
         private void Awake()
         {
@@ -27,6 +32,11 @@ namespace MysteryHunt.Gameplay
             use = Synth("usar", 0.1f, 380f, 300f, 0.25f, 30f);
             clue = Synth("pista", 0.45f, 660f, 1320f, 0f, 7f);
             hide = Synth("escondite", 0.22f, 190f, 90f, 0.45f, 16f);
+            strike = Synth("golpe", 0.32f, 420f, 70f, 0.4f, 11f);
+            net = Synth("red", 0.28f, 900f, 260f, 0.35f, 12f);
+            alarm = Synth("aviso", 0.7f, 520f, 390f, 0f, 4f);
+            win = Synth("victoria", 1.2f, 392f, 1046f, 0f, 2.4f);
+            lose = Synth("derrota", 1.2f, 330f, 98f, 0.05f, 2.4f);
             goal = Synth("meta", 0.6f, 440f, 880f, 0f, 5f);
         }
 
@@ -56,6 +66,12 @@ namespace MysteryHunt.Gameplay
         public void PlayUse() { source.PlayOneShot(use, 0.5f); }
         public void PlayClue() { source.PlayOneShot(clue, 0.5f); }
         public void PlayHide() { source.PlayOneShot(hide, 0.5f); }
+        /// <summary>Pasos ajenos: se oyen según la distancia y ayudan a saber si alguien viene.</summary>
+        public void PlayDistantStep(bool running, float nearness) { source.PlayOneShot(step, (running ? 0.45f : 0.25f) * nearness); }
+        public void PlayStrike(float nearness) { source.PlayOneShot(strike, 0.7f * nearness); }
+        public void PlayNet(float nearness) { source.PlayOneShot(net, 0.6f * nearness); }
+        public void PlayAlarm() { source.PlayOneShot(alarm, 0.4f); }
+        public void PlayResult(bool won) { source.PlayOneShot(won ? win : lose, 0.55f); }
         public void PlayGoal() { source.PlayOneShot(goal, 0.4f); }
     }
 }
