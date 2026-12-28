@@ -47,6 +47,8 @@ jobs:
         with:
           customImage: ${{ env.IMAGEN_UNITY }}
           testMode: editmode
+          # Sin token: el reporte queda en resultados-pruebas y no requiere permisos de escritura.
+          githubToken: ''
           artifactsPath: artifacts
 
       - name: APK
