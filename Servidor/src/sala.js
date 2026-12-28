@@ -20,6 +20,7 @@ export class Sala {
     const url = new URL(peticion.url);
     if (url.pathname === '/libre') return new Response(this.gente.length ? 'no' : 'si');
     const [cliente, servidor] = Object.values(new WebSocketPair());
+    servidor.binaryType = 'arraybuffer'; // la voz llega como bytes, no como Blob
     servidor.accept();
     this.conectar(servidor, url.searchParams.get('codigo'), url.searchParams.has('nueva'));
     return new Response(null, { status: 101, webSocket: cliente });

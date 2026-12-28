@@ -4,10 +4,13 @@ function telefono(sala, name) {
   const w = new WebSocket(url + '?sala=' + sala), t = { w, sale: [], voz: 0, fotos: [] }; w.binaryType = 'arraybuffer';
   w.onopen = () => t.manda({ t: 'hola', v: 1, name, token: name + Math.random() });
   w.onmessage = m => { if (typeof m.data !== 'string') { t.voz++; return; } const o = JSON.parse(m.data); if (o.t === 's') { t.foto = o; t.fotos.push(performance.now()); if (t.eco && o.ack >= t.eco[0]) { t.rtt = performance.now() - t.eco[1]; t.eco = null; } } else t.sale.push(o); };
+  w.onerror = e => console.log(name, 'error', e.message || e.error?.message || ''); w.onclose = e => console.log(name, 'cerró', e.code, e.reason);
   t.manda = o => w.send(o instanceof Uint8Array ? o : JSON.stringify(o));
   t.pide = async (tipo, ms = 15000) => { for (let k = 0; k < ms; k += 50) { const m = t.sale.findLast(o => o.t === tipo); if (m) return m; await espera(50); } throw new Error('no llegó ' + tipo + ' a ' + name + ': ' + JSON.stringify(t.sale)); };
   return t;
 }
+// Un servidor recién creado tarda en aparecer en internet.
+for (let k = 0; k < 20; k++) { try { const r = await fetch(url.replace('wss', 'https').replace('/ws', '/')); const q = await r.text(); if (r.ok) { console.log(q.trim()); break; } console.log('responde', r.status); } catch (e) { console.log('aún no responde:', e.cause?.code || e.message); } await espera(5000); }
 const a = telefono('nueva', 'PruebaA'), s = await a.pide('sala'); const b = telefono(s.code, 'PruebaB'); await b.pide('sala'); await espera(300);
 a.manda({ t: 'inicia', minutes: 3 }); const ini = await b.pide('inicio'); console.log('sala creada; jugadores', ini.names.join(', '));
 b.manda(new Uint8Array(800)); let sec = 0; const z = [], retardos = [];
