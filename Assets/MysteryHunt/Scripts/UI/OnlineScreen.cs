@@ -17,6 +17,7 @@ namespace MysteryHunt.UI
         private Action back;
         private Action started;
         private OnlineLink link;
+        private VoicePanel voice;
         private InputField nameField;
         private Text codeText;
         private PanelButton enter;
@@ -46,15 +47,14 @@ namespace MysteryHunt.UI
             Detach();
             link = current;
             link.RoomChanged += OnRoomChanged;
-            VoicePanel.Create(link, new Vector2(16f, 330f)).transform.SetParent(transform, false);
+            voice = VoicePanel.Create(link, new Vector2(16f, 330f));
         }
 
         private void Detach()
         {
             if (link != null) link.RoomChanged -= OnRoomChanged;
             link = null;
-            VoicePanel old = GetComponentInChildren<VoicePanel>(true);
-            if (old != null) Destroy(old.gameObject);
+            if (voice != null) Destroy(voice.gameObject);
         }
 
         private void OnDestroy()

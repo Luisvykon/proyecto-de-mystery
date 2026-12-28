@@ -29,7 +29,7 @@ En línea, el teléfono enviará comandos y no posiciones. El servidor ejecuta l
 |---|---|---|
 | 2. Mansión (hecha) | `Resources/Mapas/mansion.json`, zonas, y objetos `hide` (escondite) e `inspect` (rastro) en `MapView` | `MapView`, colisiones, luces |
 | 3. Roles (hecha) | `Round` (reglas), `BotBrain` y `NavGraph` en `Core`; `RoundDirector` y `BotDriver` en `Gameplay`; `RoundSession` en `App` | `PlayerAvatar`, `InteractionRules` |
-| 4. En línea | Red que implementa `ICommandSource` en el servidor; predicción y corrección en el cliente | `PlayerCommand`, `LocomotionSimulator` |
+| 4. En línea (hecha) | `Servidor/`; `OnlineLink`, `OnlineMatch` y `VoiceChat` en `Gameplay`; `OnlineScreen` y `VoicePanel` en `UI` | `PlayerCommand`, `LocomotionSimulator` |
 | 5. Menús | Pantallas con `UiKit`; personalización con `CharacterView.SetOutfit` | atuendos y accesorios del JSON |
 | 6. Rendimiento | Medición en equipos reales, niveles de detalle | `QualityTuner` |
 | 7. APK final | Llave de firma propia y versión sin modo de desarrollo | `BuildAndroid` |
@@ -51,9 +51,17 @@ En línea, el teléfono enviará comandos y no posiciones. El servidor ejecuta l
 - El ritmo y la dificultad se ajustan en `RoundConfig`. En las simulaciones entre bots, cada bando gana cerca de la mitad de las partidas, que duran unos 2 minutos.
 - Los personajes no chocan entre sí, para que nadie bloquee una puerta.
 
-## Decisión pendiente para la Fase 4
+## Fase 4: en línea
 
-"Evitar trampas" y "gratis" chocan entre sí. Si el teléfono de un jugador hace de anfitrión, ese jugador puede ver los roles y alterar resultados. Un servidor autoritativo de verdad necesita un servidor dedicado encendido, que normalmente tiene costo. No se contratará nada sin autorización.
+- **Servidor** (`Servidor/`): un Worker de Cloudflare llamado `mystery-hunt`, con un Durable Object por sala. Decide movimiento, choques, objetos, roles y resultado. Si se llega al tope diario del plan gratuito, deja de responder hasta el día siguiente; no cobra.
+- **Una sola versión de las reglas:** `Servidor/generar.py` traduce `Scripts/Core` a JavaScript y extrae del mapa las paredes, objetos y rutas. Una prueba en cada lado comprueba que ambos calculan lo mismo.
+- **Publicación:** automática desde GitHub (`servidor.yml`) con el secreto `CLOUDFLARE_API_TOKEN`. Al terminar, dos teléfonos simulados juegan contra el servidor publicado.
+- **El teléfono** (`OnlineLink`, `OnlineMatch`): manda comandos, unos 17 mensajes por segundo; adelanta su propio movimiento y se corrige con el servidor. A los demás los dibuja 0.13 s atrás, entre dos posiciones reales.
+- **Contra trampas:** el servidor limita la velocidad, no manda los roles ajenos hasta el final, no dice dónde está quien se escondió y solo revela al autor de un ataque a quien lo vio.
+- **Voz** (`VoiceChat`, `VoiceCodec`): 16 kHz a 4 bits, unos 8 KB por segundo y solo mientras se presiona Hablar. El servidor la releva sin guardarla.
+- **Reconexión:** el teléfono reintenta 80 segundos. A los 4 segundos un bot ocupa su lugar y se lo devuelve al volver.
+- **Pendiente si algún día se abre a desconocidos:** emparejamiento público y chat con filtro. Con salas privadas para la familia no hacen falta.
+- Al cambiar mensajes de forma incompatible, subir `NetMessage.Version` y `VERSION` en `Servidor/src/sala.js`.
 
 ## Rendimiento
 

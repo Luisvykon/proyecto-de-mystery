@@ -104,8 +104,8 @@ namespace MysteryHunt.Tests
             Assert.AreEqual(ServerRoles, roles.ToString());
         }
 
-        private const float ServerX = 12.1419f;
-        private const float ServerZ = -1.2753f;
+        private const float ServerX = 12.1988f;
+        private const float ServerZ = -1.3544f;
         private const float ServerStamina = 0.9980f;
         private const string ServerRoles = "2c3d2e3h3d2g2b3h3d2f2f3h3d2h2c3g2b3d2a3h3d2f2c3h2a3d2g3h3d2e3e2f2a3d2c3h3d2f2c3h2b3d2d3h3c2g2e3g";
 

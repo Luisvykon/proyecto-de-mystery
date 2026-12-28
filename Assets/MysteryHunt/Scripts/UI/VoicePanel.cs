@@ -20,7 +20,7 @@ namespace MysteryHunt.UI
             VoicePanel panel = canvas.gameObject.AddComponent<VoicePanel>();
             panel.link = link;
 
-            panel.talk = TouchButton.Create("Hablar", safe, Vector2.zero, 100f, 20, UiKit.WithAlpha(UiKit.Ink, 0.85f), UiKit.Cream);
+            panel.talk = TouchButton.Create("Hablar", safe, Vector2.zero, 100f, 20, UiKit.Brick, UiKit.Cream);
             UiKit.Place((RectTransform)panel.talk.transform, Vector2.zero, position, Vector2.one * 100f);
             panel.talk.Pressed += panel.OnPressed;
             panel.talk.Released += delegate { if (panel.link != null) panel.link.Voice.End(); };

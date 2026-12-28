@@ -3,6 +3,12 @@ import { Rng, Round, RoundConfig, RoundPhase, RoundEventType, Role, NavGraph, Bo
 import MAPA from './generado/mapa.js';
 
 export const DT = 0.02;
+// El teléfono calcula con números de 32 bits. Redondear igual evita que un tick de diferencia al cansarse separe las posiciones.
+const DT32 = Math.fround(DT), NUMEROS = ['VelX', 'VelY', 'VelZ', 'FacingYaw', 'Stamina', 'StaminaDelay', 'CoyoteLeft', 'JumpBufferLeft', 'CelebrateLeft', 'InteractLeft'];
+export function caminar(estado, config, cmd, piso, techo) {
+  LocomotionSimulator.Step(estado, config, cmd, piso, techo, DT32);
+  for (const k of NUMEROS) estado[k] = Math.fround(estado[k]);
+}
 const RADIO = 0.36, ALTO = 1.8, ESCALON = 0.35, ATURDIDO = 2.5, CREDITO_MAX = 18;
 const NOMBRES = ['Ramona', 'Nacho', 'Inés', 'Beto', 'Olga', 'Chuy', 'Tere', 'Paco', 'Lola', 'Memo', 'Nora'];
 
@@ -150,12 +156,12 @@ export class Partida {
     let cmd = orden;
     if (this.ronda.Phase !== RoundPhase.Playing || b.aturdido > 0) cmd = HidingRules.Restrict(orden);
     if (b.esc.Hidden) {
-      LocomotionSimulator.Step(b.s, this.loc, HidingRules.Restrict(cmd), true, false, DT);
+      caminar(b.s, this.loc, HidingRules.Restrict(cmd), true, false);
       if (HidingRules.Tick(b.esc, cmd.Interact, DT)) this.salir(b);
       this.sincronizar();
       return;
     }
-    LocomotionSimulator.Step(b.s, this.loc, cmd, b.piso, b.techo, DT);
+    caminar(b.s, this.loc, cmd, b.piso, b.techo);
     this.mover(b);
     b.mano = this.alcanza(b, p);
     if (cmd.Interact && b.mano) this.usar(b, p, b.mano);

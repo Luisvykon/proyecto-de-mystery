@@ -2,11 +2,12 @@
 
 Juego 3D de misterio para Android. Unity 6.3 LTS (6000.3.30f1), C#, URP.
 
-**Estado: Fases 1 y 2 probadas por Luis en su teléfono el 28 de diciembre de 2026. Fase 3 escrita, falta probarla en el teléfono.**
+**Estado: Fases 1 y 2 probadas por Luis en su teléfono el 28 de diciembre de 2026. Fase 3 probada en su teléfono el mismo día: funciona con cada rol, a 47-58 FPS. Fase 4 escrita, falta probarla con dos teléfonos.**
 
 - Fase 1: personaje, cámara en tercera persona, controles táctiles y patio de entrenamiento.
 - Fase 2: mansión abandonada de dos pisos, con 12 habitaciones y dos pasillos, jardín, 14 escondites y 11 rastros en 7 zonas de investigación.
 - Fase 3: partidas con 7 bots, roles secretos (asesino, sheriff e inocentes), cronómetro de 3 a 5 minutos, victoria y derrota, y modo espectador.
+- Fase 4: partidas en línea para la familia, con sala privada por código, voz con el botón Hablar, reconexión y servidor propio en el plan gratuito de Cloudflare.
 
 Al abrir el juego se elige el mapa. El botón **Mapas** regresa a esa pantalla.
 
@@ -21,7 +22,8 @@ Al abrir el juego se elige el mapa. El botón **Mapas** regresa a esa pantalla.
 | Capa de Unity (`Gameplay`, `UI`, `App`, `Editor`) | Compila contra las librerías de Unity 6000.3.30f1 (**Actions > Revisar código**). Compilada completa por Unity y empaquetada en el APK. |
 | Reglas de la ronda: roles, ataque, red, cronómetro y final | Pruebas automáticas en C# |
 | Bots: recorren la casa, investigan, se esconden, huyen y terminan la partida | Más de 200 partidas simuladas con las paredes, puertas y escaleras del mapa, traduciendo el mismo código C# a JavaScript |
-| APK en un teléfono real | Fases 1 y 2: funcionan, según la prueba de Luis. Fase 3: **sin probar todavía** |
+| APK en un teléfono real | Fases 1 y 2: funcionan, según la prueba de Luis. Fase 3: funciona con cada rol. Fase 4: **sin probar todavía** |
+| Servidor en línea | Probado en internet en cada publicación: crea sala, mueve jugadores, releva voz (**Actions > Publicar servidor**) |
 
 ## Opción A: APK desde GitHub, sin dejar Unity abierto en tu computadora
 
@@ -90,5 +92,22 @@ Android 8.0 o posterior. Abre el APK y permite instalar desde esa fuente. Los AP
 - [ ] La dificultad: si es muy fácil o muy difícil con cada rol
 - [ ] FPS con los 8 personajes durante una partida completa
 - [ ] El patio y la exploración de la mansión siguen igual
+
+## Cómo se juega en línea
+
+1. Todos instalan el mismo APK y eligen **Jugar en familia (en línea)**.
+2. Uno toca **Crear sala** y comparte el código de 6 números. Los demás tocan **Entrar con código**.
+3. El anfitrión elige la duración y toca **Comenzar**. Los bots completan hasta 8 personajes.
+4. Para hablar, mantén presionado **Hablar**. Los eliminados solo se oyen entre ellos.
+
+## Qué revisar para cerrar la Fase 4 (con dos teléfonos o más)
+
+- [ ] Crear sala y entrar con el código, uno con WiFi y otro con datos
+- [ ] Verse caminar, abrir puertas y subir la escalera sin brincos
+- [ ] Hablar en la sala y en la partida; aceptar el permiso del micrófono
+- [ ] Que un eliminado no se oiga con los que siguen en pie
+- [ ] Cambiar a modo avión unos segundos y volver: recupera su lugar
+- [ ] Terminar la ronda y empezar otra desde la sala
+- [ ] FPS durante la partida en línea
 
 Más detalle en `Documentacion/ARQUITECTURA.md`.
