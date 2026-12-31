@@ -75,20 +75,12 @@ namespace MysteryHunt.Gameplay
             bones[BodyJoint.Hips].localPosition = hipsRest * height;
             Dictionary<string, List<PieceDefinition>> groups = new Dictionary<string, List<PieceDefinition>>();
             GroupPieces(outfit.colors, definition.pieces, groups);
-            string[] worn = (gear ?? "").Split(',');
-            HashSet<string> taken = new HashSet<string>();
             string wornKey = "";
-            foreach (AccessoryDefinition accessory in definition.accessories)
+            foreach (AccessoryDefinition accessory in Wardrobe.Visible(definition, outfit, gear))
             {
-                if (accessory.precio <= 0 || System.Array.IndexOf(worn, accessory.id) < 0 || !taken.Add(accessory.lugar)) continue;
-                GroupPieces(accessory.colors, accessory.pieces, groups);
-                wornKey += "|" + accessory.id;
-            }
-            foreach (AccessoryDefinition accessory in definition.accessories)
-            {
-                // Una corona ocupa el lugar del sombrero que trae el personaje.
-                if (System.Array.IndexOf(outfit.accessories, accessory.id) < 0) continue;
-                if (string.IsNullOrEmpty(accessory.lugar) || !taken.Contains(accessory.lugar)) GroupPieces(accessory.precio > 0 ? accessory.colors : outfit.colors, accessory.pieces, groups);
+                // Los de la tienda traen sus propios colores; los demás usan los del personaje.
+                GroupPieces(accessory.precio > 0 ? accessory.colors : outfit.colors, accessory.pieces, groups);
+                if (accessory.precio > 0) wornKey += "|" + accessory.id;
             }
 
             foreach (KeyValuePair<string, List<PieceDefinition>> group in groups)

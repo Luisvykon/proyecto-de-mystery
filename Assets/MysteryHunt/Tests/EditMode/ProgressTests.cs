@@ -144,25 +144,21 @@ namespace MysteryHunt.Tests
         public void GearIsWornAndReplacesTheHat()
         {
             CharacterDefinition character = GameContent.LoadCharacter("cazador");
-            CharacterView view = CharacterView.Create("Prueba", character, "detective", "corona_papel,capa");
-            try
-            {
-                Assert.IsTrue(Has(view, "corona_papel|capa"));
-                CharacterView plain = CharacterView.Create("Prueba2", character, "detective", "inventado,");
-                Assert.IsFalse(Has(plain, "inventado"));
-                Object.DestroyImmediate(plain.gameObject);
-            }
-            finally
-            {
-                Object.DestroyImmediate(view.gameObject);
-            }
+            Assert.AreEqual("sombrero", Worn(character, "detective", ""));
+            Assert.AreEqual("corona_papel,capa", Worn(character, "detective", "corona_papel,capa"));
+            Assert.AreEqual("capa,sombrero", Worn(character, "detective", ",capa"));
+            Assert.AreEqual("sombrero", Worn(character, "detective", "inventado,"));
+            Assert.AreEqual("orejas_zorro,mochila", Worn(character, "mensajera", "orejas_zorro,"));
+            // Ni dos sombreros a la vez ni un perfil sin nada guardado.
+            Assert.AreEqual("corona_papel", Worn(character, "nocturna", "corona_papel,orejas_zorro"));
+            Assert.AreEqual("audifonos", Worn(character, "nocturna", null));
         }
 
-        private static bool Has(CharacterView view, string text)
+        private static string Worn(CharacterDefinition character, string outfit, string gear)
         {
-            foreach (MeshFilter filter in view.GetComponentsInChildren<MeshFilter>())
-                if (filter.sharedMesh.name.Contains(text)) return true;
-            return false;
+            List<string> ids = new List<string>();
+            foreach (AccessoryDefinition item in Wardrobe.Visible(character, System.Array.Find(character.outfits, o => o.id == outfit), gear)) ids.Add(item.id);
+            return string.Join(",", ids.ToArray());
         }
     }
 }
