@@ -6,7 +6,7 @@ namespace UnityEngine.InputSystem
     {
         public static Keyboard current { get; }
         public KeyControl wKey { get; } public KeyControl aKey { get; } public KeyControl sKey { get; } public KeyControl dKey { get; }
-        public KeyControl eKey { get; } public KeyControl cKey { get; } public KeyControl fKey { get; } public KeyControl leftShiftKey { get; } public KeyControl spaceKey { get; }
+        public KeyControl eKey { get; } public KeyControl cKey { get; } public KeyControl fKey, qKey { get; } public KeyControl leftShiftKey { get; } public KeyControl spaceKey { get; }
     }
 }
 namespace UnityEngine.InputSystem.UI
