@@ -19,5 +19,7 @@ namespace MysteryHunt.Core
         public bool Celebrate;
         /// <summary>Acción del rol: atacar o lanzar la red.</summary>
         public bool Act;
+        /// <summary>Tomarse la poción guardada.</summary>
+        public bool Drink;
     }
 }

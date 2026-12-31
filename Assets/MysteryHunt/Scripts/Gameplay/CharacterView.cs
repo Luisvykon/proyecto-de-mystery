@@ -24,6 +24,9 @@ namespace MysteryHunt.Gameplay
         private bool wanted = true;
         private bool concealed;
         private bool castsShadows = true;
+        private bool vanished;
+        private bool ghost;
+        private Material[] ownMaterials;
 
         /// <summary>Antebrazo derecho: de ahí cuelgan las herramientas.</summary>
         public Transform Hand { get { return bones[BodyJoint.ForearmR]; } }
@@ -61,6 +64,7 @@ namespace MysteryHunt.Gameplay
 
         public void SetOutfit(string outfitId)
         {
+            SetGhost(false);
             foreach (Renderer old in renderers) Destroy(old.gameObject);
             renderers.Clear();
 
@@ -170,9 +174,36 @@ namespace MysteryHunt.Gameplay
             RefreshVisible();
         }
 
+        /// <summary>Invisible para quien mira esta pantalla.</summary>
+        public void SetVanished(bool value)
+        {
+            if (vanished == value) return;
+            vanished = value;
+            RefreshVisible();
+        }
+
+        /// <summary>Así se ve a sí mismo quien está invisible: de un solo color, como fantasma.</summary>
+        public void SetGhost(bool value)
+        {
+            if (ghost == value) return;
+            ghost = value;
+            if (value)
+            {
+                ownMaterials = new Material[renderers.Count];
+                Material pale = MaterialLibrary.Get("B9A8F0", "liso", 0.7f);
+                for (int i = 0; i < ownMaterials.Length; i++)
+                {
+                    ownMaterials[i] = renderers[i].sharedMaterial;
+                    renderers[i].sharedMaterial = pale;
+                }
+                return;
+            }
+            for (int i = 0; i < ownMaterials.Length; i++) renderers[i].sharedMaterial = ownMaterials[i];
+        }
+
         private void RefreshVisible()
         {
-            bool value = wanted && !concealed;
+            bool value = wanted && !concealed && !vanished;
             if (visible == value) return;
             visible = value;
             foreach (Renderer item in renderers) item.enabled = value;

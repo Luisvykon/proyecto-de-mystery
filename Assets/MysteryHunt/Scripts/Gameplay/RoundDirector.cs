@@ -23,6 +23,7 @@ namespace MysteryHunt.Gameplay
         private DoorInteractable[] doors;
         private Interactable[] targets;
         private RoundStage stage;
+        private int shownPotions = -1;
 
         public Round Round { get; private set; }
         public int Local { get { return LocalPlayer; } }
@@ -89,6 +90,7 @@ namespace MysteryHunt.Gameplay
             stage = new RoundStage(avatars);
             for (int i = 0; i < avatars.Count; i++) Wire(i);
             Sync();
+            Round.PlacePotions(nav, new Rng((uint)(rng.Next() * 1000000f) + 7u));
         }
 
         private void Wire(int index)
@@ -107,6 +109,7 @@ namespace MysteryHunt.Gameplay
                 Sync();
                 if (Round.Act(index, lookYaw, CanSee)) avatar.State.InteractLeft = 0.5f;
             };
+            avatar.Drank += delegate { Round.Drink(index); };
             avatar.Searched += delegate (HideInteractable spot) { Search(index, spot); };
         }
 
@@ -135,6 +138,7 @@ namespace MysteryHunt.Gameplay
                 p.Z = at.z;
                 p.Facing = avatars[i].State.FacingYaw;
                 p.Hidden = avatars[i].Hiding.Hidden;
+                avatars[i].State.Boost = Round.BoostOf(i);
             }
         }
 
@@ -143,6 +147,11 @@ namespace MysteryHunt.Gameplay
             if (Round == null) return;
             Sync();
             Round.Tick(Time.fixedDeltaTime);
+            if (shownPotions != Round.PotionVersion)
+            {
+                shownPotions = Round.PotionVersion;
+                stage.ShowPotions(Round.Potions);
+            }
 
             // Un suceso puede provocar otro; la lista se recorre por índice y se vacía al final.
             for (int i = 0; i < Round.Events.Count; i++) Apply(Round.Events[i]);

@@ -13,6 +13,8 @@ namespace MysteryHunt.Core
         public const int FlagRunning = 8;
         public const int FlagCelebrate = 16;
         public const int FlagInteract = 32;
+        /// <summary>Tomó la poción de invisible: su posición llega en ceros.</summary>
+        public const int FlagInvisible = 64;
 
         /// <summary>sala, inicio, mundo, s (foto del juego), e (suceso), leido, ocupado, descubierto, fin o error.</summary>
         public string t;
@@ -40,6 +42,8 @@ namespace MysteryHunt.Core
         public int[] doors;
         public int[] lamps;
         public int[] done;
+        /// <summary>Pociones en el piso, de cuatro en cuatro: tipo (0 si no hay), x, y, z.</summary>
+        public float[] pots;
 
         // foto
         public int tick;
@@ -52,7 +56,7 @@ namespace MysteryHunt.Core
         public bool hasNet;
         public bool lost;
         public int hide;
-        /// <summary>Lo propio: x, y, z, avance y total de la investigación, esperas de acción y de revisar, y aturdimiento.</summary>
+        /// <summary>Lo propio: x, y, z, avance y total de la investigación, esperas de acción y de revisar, aturdimiento, poción guardada, poción en efecto y lo que le queda.</summary>
         public float[] me;
 
         // suceso
@@ -64,6 +68,7 @@ namespace MysteryHunt.Core
         public float z;
         public float yaw;
         public bool usedNet;
+        public int kind;
 
         // leido
         public int item;

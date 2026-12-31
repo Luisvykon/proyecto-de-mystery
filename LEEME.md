@@ -97,6 +97,10 @@ Android 8.0 o posterior. Abre el APK y permite instalar desde esa fuente. Los AP
 
 Fácil, Normal y Difícil. Empieza en Fácil. En partidas con bots se elige al prepararla; en línea la elige el anfitrión en la sala. Cambia qué tan rápido persigue y ataca el asesino bot, su descanso, los rastros necesarios y el ancho de la red. Los valores están en `RoundConfig.ForLevel`.
 
+## Pociones
+
+Hay 6 frascos repartidos por la mansión; al recogerlos aparece otro en otro lugar a los 20 segundos. Se guarda una y se toma con el botón **Tomar**. Duran 30 segundos: velocidad (naranja), invisible (morado), escudo (azul) y vista (verde). Sirven a todos los roles. Las reglas están en `Core/Potion.cs` y `Round.cs`.
+
 ## Elegir personaje
 
 En el menú, **Elegir personaje**. En línea también se puede cambiar desde la sala con el botón **Personaje**. Hay 8 originales y 4 de la familia (en amarillo); se definen en `Resources/Personajes/cazador.json`. Los de la familia se retocan en `Herramientas/Personajes/familia.py`. Los bots usan solo los originales que quedan libres.

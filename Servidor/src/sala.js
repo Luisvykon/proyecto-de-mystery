@@ -155,16 +155,16 @@ export class Sala {
   posiciones(todo) {
     const s = [];
     for (const b of this.partida.cuerpos) {
-      const j = this.partida.ronda.Players[b.i], e = b.esc.Hidden, ver = todo || !e;
-      s.push(ver ? r2(b.x) : 0, ver ? r2(b.y) : 0, ver ? r2(b.z) : 0, Math.round(b.s.FacingYaw), r2(b.s.VelX), r2(b.s.VelZ),
-        (j.Alive ? 1 : 0) | (e ? 2 : 0) | (b.piso ? 4 : 0) | (b.s.Running ? 8 : 0) | (b.s.CelebrateLeft > 0 ? 16 : 0) | (b.s.InteractLeft > 0 ? 32 : 0));
+      const j = this.partida.ronda.Players[b.i], e = b.esc.Hidden, ver = todo || (!e && !j.Invisible);
+      s.push(ver ? r2(b.x) : 0, ver ? r2(b.y) : 0, ver ? r2(b.z) : 0, ver ? Math.round(b.s.FacingYaw) : 0, ver ? r2(b.s.VelX) : 0, ver ? r2(b.s.VelZ) : 0,
+        (j.Alive ? 1 : 0) | (e ? 2 : 0) | (b.piso ? 4 : 0) | (b.s.Running ? 8 : 0) | (b.s.CelebrateLeft > 0 ? 16 : 0) | (b.s.InteractLeft > 0 ? 32 : 0) | (j.Invisible ? 64 : 0));
     }
     return s;
   }
 
   mundo() {
     const de = f => this.partida.cosas.filter(f).map(o => o.n);
-    return JSON.stringify({ t: 'mundo', doors: de(o => o.abierta), lamps: de(o => o.on), done: de(o => o.hecho) });
+    return JSON.stringify({ t: 'mundo', doors: de(o => o.abierta), lamps: de(o => o.on), done: de(o => o.hecho), pots: this.partida.ronda.Potions.flatMap(q => [q.Kind, r2(q.X), r2(q.Y), r2(q.Z)]) });
   }
 
   latir() {
@@ -189,7 +189,7 @@ export class Sala {
       const b = p.cuerpos[q.lugar], j = r.Players[q.lugar];
       const total = b.inv ? p.duracion(b.inv) : 0;
       this.enviar(q, JSON.stringify({ ...comun, p: j.Alive ? vivos : caidos, ack: b.sec, role: j.Role, hasNet: j.HasNet, lost: j.LostNet, hide: b.lugar ? b.lugar.n : -1,
-        me: [b.x, b.y, b.z, b.inv ? b.invT : 0, total, j.Cooldown, j.SearchCooldown, b.aturdido].map(r2) }));
+        me: [b.x, b.y, b.z, b.inv ? b.invT : 0, total, j.Cooldown, j.SearchCooldown, b.aturdido, j.Potion, j.Effect, j.EffectLeft].map(r2) }));
     }
   }
 
@@ -201,7 +201,7 @@ export class Sala {
 
     const e = a.e, r = this.partida.ronda;
     if (e.Type === RoundEventType.Ended) return;
-    const m = { t: 'e', type: e.Type, target: e.Target, x: r2(e.X), y: r2(e.Y), z: r2(e.Z), yaw: r2(e.Yaw), usedNet: e.Net };
+    const m = { t: 'e', type: e.Type, target: e.Target, x: r2(e.X), y: r2(e.Y), z: r2(e.Z), yaw: r2(e.Yaw), usedNet: e.Net, kind: e.Kind };
     if (e.Type === RoundEventType.Hint) {
       // Se avisa el cuarto, no el lugar exacto ni quién es.
       const z = MAPA.zonas[this.partida.zona(e.Actor)];
@@ -212,6 +212,9 @@ export class Sala {
       if (g.lugar < 0) continue;
       const vio = !a.testigos || a.testigos[g.lugar], caido = !r.Players[g.lugar].Alive;
       const sabe = publico || e.Actor === g.lugar || (e.Type !== RoundEventType.Hint && e.Type !== RoundEventType.NetPicked && vio);
+      // Las pociones ajenas no se anuncian: solo su dueño, y quien lo vio tomarla o vio romperse un escudo.
+      if ((e.Type === RoundEventType.PotionPicked || e.Type === RoundEventType.PotionEnded) && e.Actor !== g.lugar) continue;
+      if ((e.Type === RoundEventType.PotionDrunk || e.Type === RoundEventType.ShieldBroke) && !sabe && e.Target !== g.lugar) continue;
       // Un intento fallido que nadie vio no se anuncia. Quien ya cayó mira la partida completa.
       if (e.Type === RoundEventType.Missed && !sabe && !caido) continue;
       this.enviar(g, JSON.stringify({ ...m, actor: sabe ? e.Actor : -1 }));

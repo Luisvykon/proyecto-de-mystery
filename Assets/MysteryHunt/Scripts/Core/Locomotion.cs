@@ -38,6 +38,8 @@ namespace MysteryHunt.Core
         public float JumpBufferLeft;
         public float CelebrateLeft;
         public float InteractLeft;
+        /// <summary>Multiplica la velocidad. Con más de 1 tampoco se cansa.</summary>
+        public float Boost = 1f;
         public bool Exhausted;
         public bool Running;
         public bool Grounded;
@@ -81,7 +83,7 @@ namespace MysteryHunt.Core
             float yawRad = cmd.LookYaw * Mathx.DegToRad;
             float sin = Mathx.Sin(yawRad);
             float cos = Mathx.Cos(yawRad);
-            float speed = s.Running ? cfg.RunSpeed : cfg.WalkSpeed;
+            float speed = (s.Running ? cfg.RunSpeed : cfg.WalkSpeed) * s.Boost;
             float targetX = moving ? (mx * cos + my * sin) * speed : 0f;
             float targetZ = moving ? (my * cos - mx * sin) * speed : 0f;
 
@@ -114,6 +116,13 @@ namespace MysteryHunt.Core
 
         private static void StepStamina(LocomotionState s, LocomotionConfig cfg, bool wantsRun, float dt)
         {
+            if (s.Boost > 1f)
+            {
+                s.Running = wantsRun;
+                s.Stamina = cfg.StaminaSeconds;
+                s.Exhausted = false;
+                return;
+            }
             s.Running = wantsRun && !s.Exhausted && s.Stamina > 0f;
             if (s.Running)
             {

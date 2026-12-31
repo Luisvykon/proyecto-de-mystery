@@ -26,6 +26,7 @@ namespace MysteryHunt.UI
         public static bool Interact { get { return Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame; } }
         public static bool Celebrate { get { return Keyboard.current != null && Keyboard.current.cKey.wasPressedThisFrame; } }
         public static bool Act { get { return Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame; } }
+        public static bool Drink { get { return Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame; } }
 #else
         public static Vector2 Move
         {
@@ -42,6 +43,7 @@ namespace MysteryHunt.UI
         public static bool Interact { get { return Input.GetKeyDown(KeyCode.E); } }
         public static bool Celebrate { get { return Input.GetKeyDown(KeyCode.C); } }
         public static bool Act { get { return Input.GetKeyDown(KeyCode.F); } }
+        public static bool Drink { get { return Input.GetKeyDown(KeyCode.Q); } }
 #endif
     }
 }

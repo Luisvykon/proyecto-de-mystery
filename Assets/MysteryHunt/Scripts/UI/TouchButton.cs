@@ -42,6 +42,13 @@ namespace MysteryHunt.UI
             if (label.text != text) label.text = text;
         }
 
+        public void SetFace(Color color)
+        {
+            if (normalFace == color) return;
+            normalFace = color;
+            Refresh();
+        }
+
         public void SetActiveState(bool value)
         {
             active = value;

@@ -16,6 +16,12 @@ namespace MysteryHunt.UI
         private TouchButton jumpButton;
         private TouchButton celebrateButton;
         private TouchButton actButton;
+        private TouchButton potionButton;
+        private int potion;
+        private GameObject effectPanel;
+        private RectTransform effectFill;
+        private Image effectColor;
+        private Text effectText;
         private Text goalTitle;
         private Text zoneText;
         private CanvasGroup shade;
@@ -40,6 +46,7 @@ namespace MysteryHunt.UI
         private bool useQueued;
         private bool celebrateQueued;
         private bool actQueued;
+        private bool drinkQueued;
         private bool canCelebrate = true;
         private bool actVisible;
         private bool actReady;
@@ -65,6 +72,7 @@ namespace MysteryHunt.UI
             hud.BuildButtons(safe);
             hud.BuildGoal(safe);
             hud.BuildStamina(safe);
+            hud.BuildEffect(safe);
             hud.BuildFps(safe);
             hud.BuildZone(safe);
             hud.BuildInvestigation(safe);
@@ -98,6 +106,54 @@ namespace MysteryHunt.UI
             actButton = TouchButton.Create("Accion", parent, new Vector2(-20f, 234f), 138f, 23, UiKit.Brick, UiKit.Cream);
             actButton.Pressed += delegate { if (actReady) actQueued = true; };
             actButton.SetVisible(false);
+
+            potionButton = TouchButton.Create("Tomar", parent, new Vector2(-316f, 184f), 122f, 20, UiKit.Mustard, UiKit.Ink);
+            potionButton.Pressed += delegate { drinkQueued = true; };
+            potionButton.SetVisible(false);
+        }
+
+        // Poción en efecto: cuál es y cuánto le queda.
+        private void BuildEffect(Transform parent)
+        {
+            Image back = UiKit.CreateImage("Efecto", parent, UiKit.Panel, UiKit.WithAlpha(UiKit.Ink, 0.85f));
+            UiKit.Place(back.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 66f), new Vector2(300f, 62f));
+            effectPanel = back.gameObject;
+            effectText = UiKit.CreateText("Texto", back.transform, 24, UiKit.Cream, TextAnchor.UpperCenter);
+            UiKit.Stretch(effectText.rectTransform);
+            effectText.rectTransform.offsetMax = new Vector2(0f, -7f);
+            Image track = UiKit.CreateImage("Barra", back.transform, null, UiKit.WithAlpha(UiKit.Cream, 0.2f));
+            UiKit.Place(track.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 10f), new Vector2(256f, 10f));
+            effectColor = UiKit.CreateImage("Nivel", track.transform, null, UiKit.Mint);
+            effectFill = effectColor.rectTransform;
+            UiKit.Stretch(effectFill);
+            effectPanel.SetActive(false);
+        }
+
+        private static Color PotionColor(int kind)
+        {
+            Color color;
+            ColorUtility.TryParseHtmlString("#" + RoundProps.PotionColor(kind), out color);
+            return color;
+        }
+
+        /// <summary>Poción guardada; con Potion.None desaparece el botón.</summary>
+        public void SetPotion(int kind)
+        {
+            potion = kind;
+            if (kind == Potion.None) return;
+            potionButton.SetText("Tomar\n" + Potion.Name(kind));
+            potionButton.SetFace(PotionColor(kind));
+        }
+
+        public void SetEffect(int kind, float left)
+        {
+            bool show = kind != Potion.None && left > 0f && !spectating;
+            if (effectPanel.activeSelf != show) effectPanel.SetActive(show);
+            if (!show) return;
+            string text = Potion.Name(kind) + " · " + Mathf.CeilToInt(left) + " s";
+            if (effectText.text != text) effectText.text = text;
+            effectColor.color = PotionColor(kind);
+            effectFill.anchorMax = new Vector2(Mathf.Clamp01(left / Potion.Seconds), 1f);
         }
 
         private void BuildGoal(Transform parent)
@@ -234,6 +290,8 @@ namespace MysteryHunt.UI
             celebrateButton.SetVisible(false);
             useButton.SetVisible(false);
             actButton.SetVisible(false);
+            potionButton.SetVisible(false);
+            effectPanel.SetActive(false);
         }
 
         /// <summary>Baja el nombre de la zona para dejar lugar al cronómetro.</summary>
@@ -289,12 +347,14 @@ namespace MysteryHunt.UI
             command.Interact = useQueued;
             command.Celebrate = celebrateQueued;
             command.Act = actQueued;
+            command.Drink = drinkQueued;
 
             // Un toque vale por un solo tick, aunque el teléfono dibuje más lento que la física.
             jumpQueued = false;
             useQueued = false;
             celebrateQueued = false;
             actQueued = false;
+            drinkQueued = false;
             return command;
         }
 
@@ -304,6 +364,7 @@ namespace MysteryHunt.UI
             if (KeyboardInput.Interact) useQueued = true;
             if (KeyboardInput.Celebrate) celebrateQueued = true;
             if (KeyboardInput.Act && actReady) actQueued = true;
+            if (KeyboardInput.Drink) drinkQueued = true;
             if (player == null) return;
 
             Vector2 turn = look.Consume();
@@ -338,6 +399,7 @@ namespace MysteryHunt.UI
             runButton.SetVisible(!hidden);
             celebrateButton.SetVisible(!hidden && canCelebrate);
             actButton.SetVisible(!hidden && actVisible);
+            potionButton.SetVisible(!hidden && potion != Potion.None && !player.Frozen);
 
             bool busy = player.Investigation.Active && player.Investigation.Needed > 0f;
             if (progressPanel.activeSelf != busy) progressPanel.SetActive(busy);

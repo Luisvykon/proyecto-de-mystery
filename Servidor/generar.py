@@ -9,7 +9,7 @@ CLASES = []
 out = ['''// Generado por Servidor/generar.py. No editar.
 export class List extends Array{get Count(){return this.length}Add(v){this.push(v)}Clear(){this.length=0}RemoveAt(i){this.splice(i,1)}Reverse(){this.reverse()}}
 export class Rng{constructor(s){this.s=(s>>>0)||1}Next(){let x=this.s;x=(x^(x<<13))>>>0;x=(x^(x>>>17))>>>0;x=(x^(x<<5))>>>0;this.s=x;return (x>>>8)/16777216}Range(a,b){return a+(b-a)*this.Next()}Index(n){return Math.trunc(this.Next()*n)}Chance(p){return this.Next()<p}}''']
-for n in ['Mathx', 'PlayerCommand', 'Locomotion', 'ZoneRules', 'InteractionRules', 'HidingRules', 'Round', 'NavGraph', 'BotBrain']:
+for n in ['Mathx', 'PlayerCommand', 'Locomotion', 'ZoneRules', 'InteractionRules', 'HidingRules', 'Potion', 'Round', 'NavGraph', 'BotBrain']:
     s = open(C + n + '.cs', encoding='utf-8').read()
     s = re.sub(r'//.*', '', s); s = re.sub(r'^\s*\[.*\]\s*$', '', s, flags=re.M); s = re.sub(r'^using.*$', '', s, flags=re.M)
     s = s.replace('namespace MysteryHunt.Core', '').strip(); assert s[0] == '{' and s[-1] == '}'; s = s[1:-1]

@@ -82,6 +82,7 @@ namespace MysteryHunt.Core
         private float hintLeft = 0f;
         private float restLeft = 0f;
         private float reachTime = 0f;
+        private float sipLeft = -1f;
         private int hintZone = -1;
 
         public BotBrain(int id, NavGraph nav, Round round, IBotWorld world, Rng rng)
@@ -115,7 +116,8 @@ namespace MysteryHunt.Core
         {
             if (e.Type == RoundEventType.Eliminated && e.Actor == this.id) this.restLeft = this.Skill.BotRestSeconds;
             if (!this.Self.Alive || this.Self.Role == Role.Killer) return;
-            if (e.Type == RoundEventType.Eliminated && this.DistanceTo(e.Actor) < BotBrain.SightRange && this.world.CanSee(this.id, e.Actor))
+            bool struck = e.Type == RoundEventType.Eliminated || (e.Type == RoundEventType.ShieldBroke && !e.Net);
+            if (struck && this.DistanceTo(e.Actor) < BotBrain.SightRange && this.world.CanSee(this.id, e.Actor))
             {
                 this.Suspect = e.Actor;
             }
@@ -167,10 +169,27 @@ namespace MysteryHunt.Core
                 this.Think();
             }
 
+            cmd.Drink = this.WantsPotion(dt);
             if (this.Self.HasNet && this.TryNet(ref cmd, dt)) return cmd;
             if (this.Mode == BotBrain.Chase) this.StepChase(ref cmd, body, dt);
             else this.StepGoal(ref cmd, body, dt);
             return cmd;
+        }
+
+        /// <summary>Guarda la poción para un apuro; si no llega, se la toma al rato.</summary>
+        private bool WantsPotion(float dt)
+        {
+            RoundPlayer me = this.Self;
+            if (me.Potion == Potion.None)
+            {
+                this.sipLeft = -1f;
+                return false;
+            }
+            if (this.sipLeft < 0f) this.sipLeft = this.rng.Range(12f, 40f);
+            this.sipLeft = Mathx.Max(0f, this.sipLeft - dt);
+            if (me.EffectLeft > 0f) return false;
+            if (me.Role == Role.Killer) return this.Skill.BotKillerPotions && (this.Mode == BotBrain.Chase || this.sipLeft <= 0f);
+            return this.Mode == BotBrain.Flee || this.sipLeft <= 0f;
         }
 
         // ---------- percepción ----------
@@ -184,7 +203,7 @@ namespace MysteryHunt.Core
                 this.visible[i] = false;
                 if (i == this.id || !p.Alive || p.Hidden) continue;
                 float dist = this.DistanceTo(i);
-                if (dist > BotBrain.SightRange) continue;
+                if (dist > BotBrain.SightRange || (p.Invisible && dist > 1.2f)) continue;
                 float angle = Mathx.Abs(Mathx.DeltaAngle(me.Facing, Mathx.Atan2(p.X - me.X, p.Z - me.Z) * Mathx.RadToDeg));
                 if (dist > 3f && angle > 100f) continue;
                 this.visible[i] = this.world.CanSee(this.id, i);

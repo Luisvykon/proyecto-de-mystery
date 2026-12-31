@@ -14,6 +14,7 @@ namespace MysteryHunt.Gameplay
         private AudioClip land;
         private AudioClip use;
         private AudioClip clue;
+        private AudioClip sip;
         private AudioClip goal;
         private AudioClip hide;
         private AudioClip strike;
@@ -31,6 +32,7 @@ namespace MysteryHunt.Gameplay
             jump = Synth("salto", 0.16f, 240f, 520f, 0.08f, 14f);
             use = Synth("usar", 0.1f, 380f, 300f, 0.25f, 30f);
             clue = Synth("pista", 0.45f, 660f, 1320f, 0f, 7f);
+            sip = Synth("pocion", 0.5f, 520f, 1040f, 0.06f, 6f);
             hide = Synth("escondite", 0.22f, 190f, 90f, 0.45f, 16f);
             strike = Synth("golpe", 0.32f, 420f, 70f, 0.4f, 11f);
             net = Synth("red", 0.28f, 900f, 260f, 0.35f, 12f);
@@ -83,6 +85,7 @@ namespace MysteryHunt.Gameplay
         public void PlayLand() { Tread(land, 0.4f); }
         public void PlayUse() { source.PlayOneShot(use, 0.5f); }
         public void PlayClue() { source.PlayOneShot(clue, 0.5f); }
+        public void PlayPotion(float volume) { source.PlayOneShot(sip, 0.45f * volume); }
         public void PlayHide() { source.PlayOneShot(hide, 0.5f); }
         /// <summary>Pasos ajenos: se oyen según la distancia y ayudan a saber si alguien viene.</summary>
         public void PlayDistantStep(bool running, float nearness) { Tread(NextStep(), (running ? 0.8f : 0.5f) * nearness * nearness); }

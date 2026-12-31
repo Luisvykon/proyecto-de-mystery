@@ -10,6 +10,8 @@ namespace MysteryHunt.UI
     public sealed class NameTags : MonoBehaviour
     {
         private const float MaxDistance = 10f;
+        /// <summary>Con la poción de vista los nombres se ven a través de las paredes.</summary>
+        private const float SightDistance = 60f;
 
         private readonly List<Text> tags = new List<Text>();
         private IRoundHost director;
@@ -47,14 +49,18 @@ namespace MysteryHunt.UI
             nextCheck = (nextCheck + 1) % tags.Count;
             seen[nextCheck] = nextCheck != watched && director.CanSee(watched, nextCheck);
 
+            RoundPlayer viewer = director.Round.Players[watched];
+            bool sight = watched == director.Local && viewer.Effect == Potion.Sight && viewer.EffectLeft > 0f;
+            float reach = sight ? SightDistance : MaxDistance;
             for (int i = 0; i < tags.Count; i++)
             {
                 RoundPlayer player = director.Round.Players[i];
                 Vector3 head = director.Avatars[i].View.transform.position + Vector3.up * 2f;
                 Vector3 screen = lens.WorldToScreenPoint(head);
-                bool show = seen[i] && i != watched && player.Alive && !player.Hidden && screen.z > 0.5f && screen.z < MaxDistance + 4f
-                    && Vector3.Distance(head, view.Target.transform.position) < MaxDistance;
+                bool show = (seen[i] || sight) && i != watched && player.Alive && !player.Hidden && !player.Invisible && screen.z > 0.5f && screen.z < reach + 4f
+                    && Vector3.Distance(head, view.Target.transform.position) < reach;
                 tags[i].enabled = show;
+                tags[i].color = sight && !seen[i] ? UiKit.Mint : UiKit.Cream;
                 if (show) tags[i].rectTransform.position = new Vector3(screen.x, screen.y, 0f);
             }
         }

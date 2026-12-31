@@ -150,6 +150,66 @@ namespace MysteryHunt.Tests
         }
 
         [Test]
+        public void EachLevelIsHarder()
+        {
+            RoundConfig easy = RoundConfig.ForLevel(RoundConfig.Easy);
+            RoundConfig normal = RoundConfig.ForLevel(RoundConfig.Normal);
+            RoundConfig hard = RoundConfig.ForLevel(RoundConfig.Hard);
+            Assert.Less(easy.CluesNeeded, normal.CluesNeeded);
+            Assert.Less(normal.CluesNeeded, hard.CluesNeeded);
+            Assert.Less(easy.BotChaseSpeed, normal.BotChaseSpeed);
+            Assert.Less(normal.BotChaseSpeed, hard.BotChaseSpeed);
+            // Un APK anterior no manda nivel: se queda como estaba.
+            Assert.AreEqual(hard.CluesNeeded, RoundConfig.ForLevel(0).CluesNeeded);
+        }
+
+        [Test]
+        public void PotionsArePickedDrunkAndEnd()
+        {
+            Round round = new Round(new RoundConfig(), Names, 11, Role.Killer, new Rng(3));
+            round.PlacePotions(new NavGraph(GameContent.LoadRoutes("mansion")), new Rng(9));
+            Assert.AreEqual(Potion.OnFloor, round.Potions.Count);
+            for (int i = 0; i < round.Players.Count; i++) round.Players[i].X = 500f + i * 20f;
+            while (round.Phase == RoundPhase.Reveal) round.Tick(0.1f);
+
+            RoundPlayer me = round.Players[0];
+            PotionSpot spot = round.Potions[0];
+            Assert.AreEqual(Potion.Speed, spot.Kind);
+            me.X = spot.X;
+            me.Y = spot.Y;
+            me.Z = spot.Z;
+            round.Tick(0.02f);
+            Assert.AreEqual(Potion.Speed, me.Potion);
+            Assert.AreEqual(Potion.None, spot.Kind);
+            Assert.AreEqual(1f, round.BoostOf(0), "Guardada todavía no hace nada");
+            me.X = 500f;
+            Assert.IsTrue(round.Drink(0));
+            Assert.IsFalse(round.Drink(0));
+            Assert.Greater(round.BoostOf(0), 1f);
+            for (float t = 0f; t < 29f; t += 0.1f) round.Tick(0.1f);
+            Assert.Greater(round.BoostOf(0), 1f);
+            for (float t = 0f; t < 2f; t += 0.1f) round.Tick(0.1f);
+            Assert.AreEqual(1f, round.BoostOf(0));
+
+            // Un escudo detiene un golpe, y atacar termina lo invisible.
+            RoundPlayer other = round.Players[1];
+            me.Potion = Potion.Invisible;
+            other.Potion = Potion.Shield;
+            Assert.IsTrue(round.Drink(0));
+            Assert.IsTrue(round.Drink(1));
+            Assert.IsTrue(me.Invisible);
+            other.X = me.X;
+            other.Y = me.Y;
+            other.Z = me.Z + 1f;
+            Assert.IsTrue(round.Act(0, 0f, delegate { return true; }));
+            Assert.IsTrue(other.Alive);
+            Assert.IsFalse(me.Invisible);
+            while (me.Cooldown > 0f) round.Tick(0.1f);
+            Assert.IsTrue(round.Act(0, 0f, delegate { return true; }));
+            Assert.IsFalse(other.Alive);
+        }
+
+        [Test]
         public void MinutesStayBetweenThreeAndFive()
         {
             Assert.AreEqual(3f, RoundConfig.ClampMinutes(1f));

@@ -137,6 +137,7 @@ namespace MysteryHunt.Gameplay
             held.Interact = false;
             held.Celebrate = false;
             held.Act = false;
+            held.Drink = false;
             return held;
         }
 
@@ -182,6 +183,11 @@ namespace MysteryHunt.Gameplay
                 int flags = (int)m.p[at + 6];
                 RoundPlayer player = Round.Players[i];
                 player.Hidden = (flags & NetMessage.FlagHidden) != 0;
+                if (i != Local)
+                {
+                    player.Effect = (flags & NetMessage.FlagInvisible) != 0 ? Potion.Invisible : Potion.None;
+                    player.EffectLeft = 1f;
+                }
                 avatars[i].Frozen = m.ph != RoundPhase.Playing;
                 if (i == Local) continue;
                 NetSample sample = new NetSample();
@@ -208,6 +214,13 @@ namespace MysteryHunt.Gameplay
             me.SearchCooldown = m.me[6];
             PlayerAvatar avatar = avatars[Local];
             avatar.Killer = m.role == Role.Killer;
+            if (m.me.Length > 10)
+            {
+                me.Potion = (int)m.me[8];
+                me.Effect = (int)m.me[9];
+                me.EffectLeft = m.me[10];
+                avatar.State.Boost = Round.BoostOf(Local);
+            }
             if (!me.Alive || !avatar.enabled) return;
 
             if (m.me[7] > 0f) avatar.Stun(m.me[7]);
@@ -249,8 +262,18 @@ namespace MysteryHunt.Gameplay
             }
         }
 
+        private void ShowPotions(float[] pots)
+        {
+            if (pots == null) return;
+            Round.Potions.Clear();
+            for (int i = 0; i + 3 < pots.Length; i += 4)
+                Round.Potions.Add(new PotionSpot { Kind = (int)pots[i], X = pots[i + 1], Y = pots[i + 2], Z = pots[i + 3] });
+            stage.ShowPotions(Round.Potions);
+        }
+
         private void World(NetMessage m)
         {
+            ShowPotions(m.pots);
             HashSet<int> on = new HashSet<int>(m.doors);
             on.UnionWith(m.lamps);
             on.UnionWith(m.done);
@@ -278,6 +301,7 @@ namespace MysteryHunt.Gameplay
             e.Z = m.z;
             e.Yaw = m.yaw;
             e.Net = m.usedNet;
+            e.Kind = m.kind;
 
             switch (e.Type)
             {

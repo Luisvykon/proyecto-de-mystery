@@ -47,6 +47,34 @@ namespace MysteryHunt.Gameplay
             }), "5FD3C6", emission);
         }
 
+        public static string PotionColor(int kind)
+        {
+            if (kind == Potion.Speed) return "F2A52E";
+            if (kind == Potion.Invisible) return "A98BF0";
+            if (kind == Potion.Shield) return "4FA3F0";
+            return "6FD67F";
+        }
+
+        /// <summary>Frasco de poción. El color dice qué hace.</summary>
+        public static GameObject PotionBottle(int kind, Vector3 floor)
+        {
+            GameObject root = new GameObject("Pocion");
+            root.transform.position = floor + Vector3.up * 0.75f;
+            Spawn("Liquido", root.transform, Build("pocion_liquido", delegate (MeshBuilder b)
+            {
+                b.AddCylinder(0f, -0.06f, 0f, 0.15f, 0.1f, 0.2f, 14);
+                b.AddCylinder(0f, 0.09f, 0f, 0.1f, 0.05f, 0.1f, 14);
+            }), PotionColor(kind), 1.3f);
+            Spawn("Corcho", root.transform, Build("pocion_corcho", delegate (MeshBuilder b)
+            {
+                b.AddCylinder(0f, 0.2f, 0f, 0.05f, 0.06f, 0.09f, 10);
+                b.AddCylinder(0f, 0.145f, 0f, 0.075f, 0.075f, 0.025f, 12);
+                b.AddCylinder(0f, -0.17f, 0f, 0.12f, 0.12f, 0.025f, 14);
+            }), "C9A06B", 0f);
+            root.AddComponent<SlowSpin>();
+            return root;
+        }
+
         /// <summary>Marca de gis donde cayó un jugador.</summary>
         public static GameObject ChalkMark(Vector3 floor)
         {

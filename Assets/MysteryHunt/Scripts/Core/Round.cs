@@ -36,6 +36,11 @@ namespace MysteryHunt.Core
         public const int CaseSolved = 7;
         public const int Hint = 8;
         public const int Ended = 9;
+        public const int PotionPicked = 10;
+        public const int PotionDrunk = 11;
+        public const int PotionEnded = 12;
+        /// <summary>El escudo de Target detuvo el golpe o la red de Actor.</summary>
+        public const int ShieldBroke = 13;
     }
 
     /// <summary>Algo que pasó en la ronda. Sonidos, avisos y bots reaccionan a esto; no deciden nada.</summary>
@@ -51,6 +56,8 @@ namespace MysteryHunt.Core
         public float Yaw;
         /// <summary>Verdadero si fue la red y no un ataque.</summary>
         public bool Net;
+        /// <summary>Poción de la que habla el suceso.</summary>
+        public int Kind;
     }
 
     [System.Serializable]
@@ -91,6 +98,8 @@ namespace MysteryHunt.Core
         /// <summary>Probabilidad de deducir quién es el asesino con una pista.</summary>
         public float BotInstinct = 0.6f;
         public float BotCourage = 0.6f;
+        /// <summary>El asesino bot también usa pociones.</summary>
+        public bool BotKillerPotions = true;
 
         public const int Easy = 1;
         public const int Normal = 2;
@@ -116,6 +125,7 @@ namespace MysteryHunt.Core
                 c.BotAimSeconds = 1.8f;
                 c.BotInstinct = 0.25f;
                 c.BotCourage = 0.35f;
+                c.BotKillerPotions = false;
             }
             if (level == RoundConfig.Normal)
             {
@@ -150,6 +160,12 @@ namespace MysteryHunt.Core
         public float Cooldown;
         public float SearchCooldown;
         public int Clues;
+        /// <summary>Poción guardada, sin tomar.</summary>
+        public int Potion;
+        /// <summary>Poción que está haciendo efecto.</summary>
+        public int Effect;
+        public float EffectLeft;
+        public bool Invisible { get { return this.Effect == 2 && this.EffectLeft > 0f; } }
 
         // Lo actualiza quien mueve a los personajes, una vez por tick.
         public float X;
@@ -183,6 +199,11 @@ namespace MysteryHunt.Core
         public float NetX = 0f;
         public float NetY = 0f;
         public float NetZ = 0f;
+        public List<PotionSpot> Potions = new List<PotionSpot>();
+        /// <summary>Cambia cada vez que aparece o se recoge una poción.</summary>
+        public int PotionVersion = 0;
+        private NavGraph potionPlaces;
+        private Rng potionRng;
         private float hintLeft = 0f;
 
         /// <summary>Reparte los roles. localRole fuerza el del jugador 0 para practicar; Role.None lo deja al azar.</summary>
@@ -266,6 +287,7 @@ namespace MysteryHunt.Core
                 p.SearchCooldown = Mathx.Max(0f, p.SearchCooldown - dt);
             }
             this.TickNet();
+            this.TickPotions(dt);
             this.TickHint(dt);
             if (this.TimeLeft <= 0f) this.Finish(Role.Innocent, "Se acabó el tiempo y el asesino no terminó su plan");
         }
@@ -287,6 +309,144 @@ namespace MysteryHunt.Core
                 this.Emit(RoundEventType.NetPicked, i, -1);
                 return;
             }
+        }
+
+        // ---------- pociones ----------
+
+        /// <summary>Reparte pociones por la casa. Los lugares son puntos por donde se puede caminar.</summary>
+        public void PlacePotions(NavGraph places, Rng rng)
+        {
+            this.potionPlaces = places;
+            this.potionRng = rng;
+            for (int i = 0; i < Potion.OnFloor; i++)
+            {
+                PotionSpot spot = new PotionSpot();
+                this.Potions.Add(spot);
+                this.PlacePotion(spot, 1 + i % Potion.Kinds);
+            }
+        }
+
+        private void PlacePotion(PotionSpot spot, int kind)
+        {
+            for (int tries = 0; tries < 40; tries++)
+            {
+                int node = this.potionRng.Index(this.potionPlaces.Count);
+                spot.X = this.potionPlaces.X(node);
+                spot.Y = this.potionPlaces.Y(node);
+                spot.Z = this.potionPlaces.Z(node);
+                if (this.PotionFits(spot)) break;
+            }
+            spot.Kind = kind;
+            this.PotionVersion++;
+        }
+
+        // Lejos de las otras y de la gente: que haya que buscarlas.
+        private bool PotionFits(PotionSpot spot)
+        {
+            for (int i = 0; i < this.Potions.Count; i++)
+            {
+                PotionSpot other = this.Potions[i];
+                if (other == spot || other.Kind == Potion.None) continue;
+                if (Mathx.Abs(other.X - spot.X) + Mathx.Abs(other.Z - spot.Z) + Mathx.Abs(other.Y - spot.Y) * 2f < 7f) return false;
+            }
+            for (int i = 0; i < this.Players.Count; i++)
+            {
+                RoundPlayer p = this.Players[i];
+                if (Mathx.Abs(p.X - spot.X) + Mathx.Abs(p.Z - spot.Z) < 4f && Mathx.Abs(p.Y - spot.Y) < 2f) return false;
+            }
+            return true;
+        }
+
+        private void TickPotions(float dt)
+        {
+            for (int i = 0; i < this.Players.Count; i++)
+            {
+                RoundPlayer p = this.Players[i];
+                if (p.EffectLeft <= 0f) continue;
+                p.EffectLeft = Mathx.Max(0f, p.EffectLeft - dt);
+                if (p.EffectLeft <= 0f) this.EndEffect(i);
+            }
+            for (int i = 0; i < this.Potions.Count; i++)
+            {
+                PotionSpot spot = this.Potions[i];
+                if (spot.Kind == Potion.None)
+                {
+                    spot.WaitLeft -= dt;
+                    if (spot.WaitLeft <= 0f) this.PlacePotion(spot, 1 + this.potionRng.Index(Potion.Kinds));
+                    continue;
+                }
+                this.PickPotion(spot);
+            }
+        }
+
+        private void PickPotion(PotionSpot spot)
+        {
+            for (int i = 0; i < this.Players.Count; i++)
+            {
+                RoundPlayer p = this.Players[i];
+                if (!p.Alive || p.Hidden || p.Potion != Potion.None) continue;
+                float dx = p.X - spot.X;
+                float dz = p.Z - spot.Z;
+                if (Mathx.Abs(p.Y - spot.Y) > 1.2f || dx * dx + dz * dz > Potion.PickRange * Potion.PickRange) continue;
+                p.Potion = spot.Kind;
+                spot.Kind = Potion.None;
+                spot.WaitLeft = Potion.RespawnSeconds;
+                this.PotionVersion++;
+                this.EmitPotion(RoundEventType.PotionPicked, i, -1, p.Potion);
+                return;
+            }
+        }
+
+        /// <summary>Se toma la poción guardada. La nueva reemplaza a la que hacía efecto.</summary>
+        public bool Drink(int id)
+        {
+            RoundPlayer p = this.Players[id];
+            if (this.Phase != RoundPhase.Playing || !p.Alive || p.Hidden || p.Potion == Potion.None) return false;
+            p.Effect = p.Potion;
+            p.EffectLeft = Potion.Seconds;
+            p.Potion = Potion.None;
+            this.EmitPotion(RoundEventType.PotionDrunk, id, -1, p.Effect);
+            return true;
+        }
+
+        public float BoostOf(int id)
+        {
+            RoundPlayer p = this.Players[id];
+            return p.Effect == Potion.Speed && p.EffectLeft > 0f ? Potion.SpeedBoost : 1f;
+        }
+
+        private void EndEffect(int id)
+        {
+            RoundPlayer p = this.Players[id];
+            int kind = p.Effect;
+            p.Effect = Potion.None;
+            p.EffectLeft = 0f;
+            this.EmitPotion(RoundEventType.PotionEnded, id, -1, kind);
+        }
+
+        // Atacar o lanzar la red delata a quien iba invisible.
+        private void EndInvisible(int id)
+        {
+            if (this.Players[id].Invisible) this.EndEffect(id);
+        }
+
+        private bool BreakShield(int by, int target, bool net)
+        {
+            RoundPlayer p = this.Players[target];
+            if (p.Effect != Potion.Shield || p.EffectLeft <= 0f) return false;
+            p.Effect = Potion.None;
+            p.EffectLeft = 0f;
+            this.EmitPotion(RoundEventType.ShieldBroke, by, target, Potion.Shield);
+            RoundEvent broke = this.Events[this.Events.Count - 1];
+            broke.Net = net;
+            return true;
+        }
+
+        private void EmitPotion(int type, int actor, int target, int kind)
+        {
+            this.Emit(type, actor, target);
+            RoundEvent e = this.Events[this.Events.Count - 1];
+            e.Kind = kind;
         }
 
         private void TickHint(float dt)
@@ -317,6 +477,8 @@ namespace MysteryHunt.Core
                 return true;
             }
             self.Cooldown = this.Config.AttackCooldown;
+            this.EndInvisible(id);
+            if (this.BreakShield(id, target, false)) return true;
             this.Eliminate(id, target);
             return true;
         }
@@ -363,6 +525,7 @@ namespace MysteryHunt.Core
         {
             RoundPlayer self = this.Players[id];
             self.Cooldown = this.Config.NetCooldown;
+            this.EndInvisible(id);
             int target = this.NetTarget(id, lookYaw, sight);
             if (target < 0)
             {
@@ -372,6 +535,8 @@ namespace MysteryHunt.Core
                 miss.Net = true;
                 return true;
             }
+            // El escudo detiene la red sin decir de qué bando es: nadie pierde la placa.
+            if (this.BreakShield(id, target, true)) return true;
             if (this.Players[target].Role == Role.Killer)
             {
                 this.Players[target].Alive = false;

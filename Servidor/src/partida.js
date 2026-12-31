@@ -79,6 +79,8 @@ export class Partida {
       ZoneOf: i => this.zona(i),
     };
     this.cerebros = nombres.map((_, i) => new BotBrain(i, this.nav, this.ronda, mundo, new Rng(azar.Index(1e6) + 7)));
+    this.ronda.PlacePotions(this.nav, new Rng(azar.Index(1e6) + 7));
+    this.pociones = this.ronda.PotionVersion;
     this.cuerpoBot = new BotBody();
     this.avisos = [];   // sucesos para la red, ya aplicados
     this.cambio = true; // alguna puerta, luz o rastro cambió
@@ -108,7 +110,7 @@ export class Partida {
     if (c.cola.length >= 12) c.cola.shift();
     const cmd = new PlayerCommand();
     cmd.MoveX = num(x); cmd.MoveY = num(y); cmd.LookYaw = num(l) % 360;
-    cmd.Run = !!(b & 1); cmd.Jump = !!(b & 2); cmd.Interact = !!(b & 4); cmd.Celebrate = !!(b & 8); cmd.Act = !!(b & 16);
+    cmd.Run = !!(b & 1); cmd.Jump = !!(b & 2); cmd.Interact = !!(b & 4); cmd.Celebrate = !!(b & 8); cmd.Act = !!(b & 16); cmd.Drink = !!(b & 32);
     c.cola.push({ sec: num(sec), n: Math.max(1, Math.min(3, num(n) | 0)), cmd });
   }
 
@@ -131,13 +133,14 @@ export class Partida {
         b.credito -= n;
         for (let k = 0; k < n; k++) {
           this.paso(b, cmd);
-          cmd.Jump = cmd.Interact = cmd.Celebrate = cmd.Act = false;
+          cmd.Jump = cmd.Interact = cmd.Celebrate = cmd.Act = cmd.Drink = false;
         }
         b.sec = sec;
       }
     }
     this.sincronizar();
     this.ronda.Tick(DT);
+    if (this.pociones !== this.ronda.PotionVersion) { this.pociones = this.ronda.PotionVersion; this.cambio = true; }
     for (let i = 0; i < this.ronda.Events.length; i++) this.aplicar(this.ronda.Events[i]);
     this.ronda.Events.Clear();
   }
@@ -154,6 +157,7 @@ export class Partida {
   paso(b, orden) {
     const p = this.ronda.Players[b.i];
     let cmd = orden;
+    b.s.Boost = this.ronda.BoostOf(b.i);
     if (this.ronda.Phase !== RoundPhase.Playing || b.aturdido > 0) cmd = HidingRules.Restrict(orden);
     if (b.esc.Hidden) {
       caminar(b.s, this.loc, HidingRules.Restrict(cmd), true, false);
@@ -168,6 +172,7 @@ export class Partida {
     this.investigar(b, p);
     this.sincronizar();
     if (cmd.Act && this.ronda.Act(b.i, cmd.LookYaw, this.ver)) b.s.InteractLeft = 0.5;
+    if (cmd.Drink) this.ronda.Drink(b.i);
   }
 
   mover(b) {

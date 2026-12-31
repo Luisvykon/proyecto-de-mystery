@@ -62,6 +62,7 @@ namespace MysteryHunt.Gameplay
         /// <summary>Pidió la acción de su rol, con el giro de su cámara.</summary>
         public event Action<float> Acted;
         public event Action<HideInteractable> Searched;
+        public event Action Drank;
 
         /// <summary>Se dispara al terminar cada tick, con su duración.</summary>
         public event Action<float> Ticked;
@@ -137,6 +138,7 @@ namespace MysteryHunt.Gameplay
             }
             StepInvestigation(dt);
             if (command.Act && Acted != null) Acted(command.LookYaw);
+            if (command.Drink && Drank != null) Drank();
         }
 
         private void OnUsed(Interactable target)
@@ -222,8 +224,9 @@ namespace MysteryHunt.Gameplay
                 Hiding.Hidden = hidden;
                 view.SetConcealed(hidden);
             }
-            // El servidor no dice dónde está quien se escondió, salvo a los espectadores.
-            if (hidden && sample.X == 0f && sample.Y == 0f && sample.Z == 0f) return;
+            // El servidor no dice dónde está quien se escondió o se hizo invisible, salvo a los espectadores.
+            bool unseen = hidden || (sample.Flags & NetMessage.FlagInvisible) != 0;
+            if (unseen && sample.X == 0f && sample.Y == 0f && sample.Z == 0f) return;
 
             bool landed = !State.Grounded && (sample.Flags & NetMessage.FlagGrounded) != 0;
             transform.position = new Vector3(sample.X, sample.Y, sample.Z);

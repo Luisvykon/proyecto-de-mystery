@@ -1,6 +1,7 @@
 using MysteryHunt.Core;
 using MysteryHunt.Gameplay;
 using MysteryHunt.UI;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace MysteryHunt.App
@@ -33,6 +34,7 @@ namespace MysteryHunt.App
         private int watched;
         private float spectateDelay;
         private bool skipStep;
+        private readonly HashSet<int> explained = new HashSet<int>();
 
         private Round Round { get { return director.Round; } }
         private RoundPlayer Local { get { return Round.Players[director.Local]; } }
@@ -57,6 +59,7 @@ namespace MysteryHunt.App
         private void Update()
         {
             panel.SetTime(Round.TimeLeft, Round.AliveCount());
+            ShowInvisible();
             if (Round.Phase == RoundPhase.Ended)
             {
                 MusicPlayer.Play(MusicPlayer.Menu);
@@ -76,6 +79,8 @@ namespace MysteryHunt.App
             if (Local.Alive)
             {
                 RefreshAction();
+                hud.SetPotion(Local.Potion);
+                hud.SetEffect(Local.Effect, Local.EffectLeft);
                 return;
             }
             if (!spectating)
@@ -84,6 +89,26 @@ namespace MysteryHunt.App
                 if (spectateDelay <= 0f) BeginSpectating();
             }
             else if (!Round.Players[watched].Alive) Spectate(1);
+        }
+
+        // Los demás no lo ven; él mismo y los espectadores lo ven como fantasma.
+        private void ShowInvisible()
+        {
+            for (int i = 0; i < director.Avatars.Count; i++)
+            {
+                bool invisible = Round.Phase == RoundPhase.Playing && Round.Players[i].Alive && Round.Players[i].Invisible;
+                bool mayLook = i == director.Local || !Local.Alive;
+                director.Avatars[i].View.SetVanished(invisible && !mayLook);
+                director.Avatars[i].View.SetGhost(invisible && mayLook);
+            }
+        }
+
+        private static string Explain(int kind)
+        {
+            if (kind == Potion.Speed) return "Corres más rápido y no te cansas por 30 segundos.";
+            if (kind == Potion.Invisible) return "Nadie te ve por 30 segundos. Si atacas o lanzas la red, se acaba.";
+            if (kind == Potion.Shield) return "Detiene un golpe o una red durante 30 segundos.";
+            return "Ves dónde están los demás a través de las paredes por 30 segundos.";
         }
 
         private string GoalText()
@@ -159,6 +184,19 @@ namespace MysteryHunt.App
                     else hud.ShowNote("Hay un nuevo sheriff", "Alguien recogió la red.");
                     break;
                 case RoundEventType.CaseSolved: sounds.PlayGoal(); break;
+                case RoundEventType.PotionPicked:
+                    if (e.Actor != director.Local) break;
+                    sounds.PlayClue();
+                    // La explicación sale una vez por tipo; después basta con el botón.
+                    if (explained.Add(e.Kind)) hud.ShowNote("Poción: " + Potion.Name(e.Kind), Explain(e.Kind) + " Guárdala y toca Tomar cuando la necesites.");
+                    break;
+                case RoundEventType.PotionDrunk: sounds.PlayPotion(e.Actor == director.Local ? 1f : Nearness(e) * 0.6f); break;
+                case RoundEventType.PotionEnded: if (e.Actor == director.Local) sounds.PlayUse(); break;
+                case RoundEventType.ShieldBroke:
+                    sounds.PlayStrike(Nearness(e));
+                    if (e.Target == director.Local) hud.ShowNote("Tu escudo te salvó", e.Net ? "Detuvo una red. Ya se gastó." : (e.Actor >= 0 ? Round.Players[e.Actor].Name + " te atacó. " : "") + "Ya se gastó. ¡Corre!");
+                    else if (e.Actor == director.Local) hud.ShowNote("Tenía escudo", "Esta vez no le pasó nada.");
+                    break;
                 case RoundEventType.Hint:
                     sounds.PlayAlarm();
                     hud.ShowNote("Expediente completo", Local.Role == Role.Killer && Local.Alive
@@ -215,7 +253,7 @@ namespace MysteryHunt.App
             float best = HearingRange;
             for (int i = 0; i < director.Avatars.Count; i++)
             {
-                if (i == director.Local || !Round.Players[i].Alive || Round.Players[i].Hidden) continue;
+                if (i == director.Local || !Round.Players[i].Alive || Round.Players[i].Hidden || Round.Players[i].Invisible) continue;
                 LocomotionState state = director.Avatars[i].State;
                 float distance = Vector3.Distance(ear, director.Avatars[i].transform.position);
                 if (distance >= best || state.VelX * state.VelX + state.VelZ * state.VelZ < 0.1f) continue;

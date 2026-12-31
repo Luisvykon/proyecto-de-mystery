@@ -12,6 +12,9 @@ namespace MysteryHunt.Gameplay
 
         private readonly IList<PlayerAvatar> avatars;
         private GameObject netOnFloor;
+        private readonly List<GameObject> bottles = new List<GameObject>();
+        private readonly List<int> bottleKinds = new List<int>();
+        private readonly List<Vector3> bottlePlaces = new List<Vector3>();
 
         public RoundStage(IList<PlayerAvatar> players)
         {
@@ -51,6 +54,8 @@ namespace MysteryHunt.Gameplay
                     else avatars[e.Actor].ShowTool(true, ToolSeconds);
                     break;
                 case RoundEventType.NetDropped: DropNet(at); break;
+                case RoundEventType.PotionDrunk: RoundProps.Puff(at + Vector3.up, RoundProps.PotionColor(e.Kind)); break;
+                case RoundEventType.ShieldBroke: RoundProps.Puff(at + Vector3.up, RoundProps.PotionColor(Potion.Shield)); break;
                 case RoundEventType.NetPicked: if (netOnFloor != null) Object.Destroy(netOnFloor); break;
                 case RoundEventType.Ended:
                     foreach (PlayerAvatar avatar in avatars) avatar.Frozen = true;
@@ -67,6 +72,26 @@ namespace MysteryHunt.Gameplay
             RaycastHit hit;
             if (Physics.Linecast(from, to, out hit, WorldMask, QueryTriggerInteraction.Ignore)) to = hit.point;
             RoundProps.Flight(from, to);
+        }
+
+        /// <summary>Pone en el piso las pociones que hay y quita las recogidas.</summary>
+        public void ShowPotions(List<PotionSpot> spots)
+        {
+            for (int i = 0; i < spots.Count; i++)
+            {
+                if (bottles.Count <= i)
+                {
+                    bottles.Add(null);
+                    bottleKinds.Add(Potion.None);
+                    bottlePlaces.Add(Vector3.zero);
+                }
+                Vector3 place = new Vector3(spots[i].X, spots[i].Y, spots[i].Z);
+                if (bottleKinds[i] == spots[i].Kind && bottlePlaces[i] == place) continue;
+                if (bottles[i] != null) Object.Destroy(bottles[i]);
+                bottles[i] = spots[i].Kind == Potion.None ? null : RoundProps.PotionBottle(spots[i].Kind, place);
+                bottleKinds[i] = spots[i].Kind;
+                bottlePlaces[i] = place;
+            }
         }
 
         public void DropNet(Vector3 floor)

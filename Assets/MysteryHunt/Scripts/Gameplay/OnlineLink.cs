@@ -201,7 +201,7 @@ namespace MysteryHunt.Gameplay
         public void SendCommand(int sequence, int ticks, PlayerCommand c)
         {
             if (client == null || !greeted) return;
-            int buttons = (c.Run ? 1 : 0) | (c.Jump ? 2 : 0) | (c.Interact ? 4 : 0) | (c.Celebrate ? 8 : 0) | (c.Act ? 16 : 0);
+            int buttons = (c.Run ? 1 : 0) | (c.Jump ? 2 : 0) | (c.Interact ? 4 : 0) | (c.Celebrate ? 8 : 0) | (c.Act ? 16 : 0) | (c.Drink ? 32 : 0);
             client.Send(string.Format(CultureInfo.InvariantCulture, "{{\"t\":\"c\",\"sec\":{0},\"n\":{1},\"x\":{2:0.###},\"y\":{3:0.###},\"l\":{4:0.#},\"b\":{5}}}",
                 sequence, ticks, c.MoveX, c.MoveY, c.LookYaw, buttons));
         }

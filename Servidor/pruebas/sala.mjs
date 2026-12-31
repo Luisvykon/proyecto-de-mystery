@@ -21,6 +21,13 @@ let sec = 0; const camina = veces => () => { for (let k = 0; k < veces; k++) a.m
 const z0 = p.cuerpos[0].z; corre(6.5, camina(1)); assert.ok(Math.abs(p.cuerpos[0].z - z0) < 0.01);
 corre(1); const z1 = p.cuerpos[0].z; corre(1, camina(5)); assert.ok(p.cuerpos[0].z - z1 < 3.6 * 1.45, 'no se puede acelerar: ' + (p.cuerpos[0].z - z1)); assert.ok(a.ult('s').ack > 0);
 
+// Pociones: están en el mundo, se toman con su botón y quien va invisible no delata su lugar.
+assert.equal(a.ult('mundo').pots.length, 24); assert.ok(a.ult('mundo').pots[0] > 0);
+corre(1); p.ronda.Players[0].Potion = 2; a.manda({ t: 'c', sec: ++sec, n: 3, x: 0, y: 0, l: 0, b: 32 }); corre(0.3);
+{ const s = a.ult('s'), o = b.ult('s'); assert.equal(s.me[9], 2); assert.ok(s.me[10] > 29 && s.me[10] <= 30); assert.equal(o.p[6] & 64, 64); assert.deepEqual(o.p.slice(0, 6), [0, 0, 0, 0, 0, 0]); assert.ok(a.sale.some(m => m.t === 'e' && m.type === 11 && m.kind === 2)); }
+p.ronda.Players[0].EffectLeft = 0.05; corre(0.2); assert.equal(b.ult('s').p[6] & 64, 0); assert.ok(b.ult('s').p[2] !== 0); assert.ok(!b.sale.some(m => m.t === 'e' && m.type === 12), 'el final de una poción es privado');
+p.ronda.Players[0].Potion = 1; a.manda({ t: 'c', sec: ++sec, n: 3, x: 0, y: 0, l: 0, b: 32 }); corre(0.3); assert.equal(p.cuerpos[0].s.Boost, 1.25); p.ronda.Players[0].EffectLeft = 0.01; corre(0.2); assert.equal(p.cuerpos[0].s.Boost, 1);
+
 // Nadie recibe el rol ajeno.
 for (const w of [a, b, c]) for (const m of w.sale) assert.ok(!m.roles, 'roles antes de tiempo');
 // Escondido: los que siguen en pie no reciben su lugar.
