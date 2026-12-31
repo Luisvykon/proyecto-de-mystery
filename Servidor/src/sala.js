@@ -4,8 +4,11 @@ import { Partida, DT, Role, RoundPhase, RoundEventType, MAPA } from './partida.j
 const VERSION = 1, MAX_PERSONAS = 8, PERSONAJES = 8;
 const TICKS_POR_FOTO = 3, PASO_MS = 60;
 const CALLADO_MS = 20000, ESPERA_LOBBY_MS = 30000, RELEVO_BOT_MS = 4000, ABANDONO_MS = 90000, OCIO_MS = 25 * 60000;
-// Los últimos 4 son de la familia: solo los usan personas, nunca los bots.
-const ATUENDOS = 12, DE_BOTS = 8, atuendo = v => Number.isInteger(v) && v >= 0 && v < ATUENDOS ? v : 0;
+// Del 8 al 11 son de la familia: solo los usan personas, nunca los bots.
+// Después van los de la tienda.
+const ATUENDOS = 18, DE_BOTS = 8, atuendo = v => Number.isInteger(v) && v >= 0 && v < ATUENDOS ? v : 0;
+// Lo que se lleva puesto, como "corona,capa": solo se comprueba la forma y se pasa a los demás, que ignoran lo que no conocen.
+const puesto = v => typeof v === 'string' && /^[a-z_]{0,24},[a-z_]{0,24}$/.test(v) ? v : '';
 const r2 = v => Math.round(v * 100) / 100;
 
 export class Sala {
@@ -63,7 +66,7 @@ export class Sala {
     if (m.t === 'c') { if (this.partida && q.lugar >= 0) this.partida.comando(q.lugar, m); return; }
     this.actividad = ahora;
     if (m.t === 'inicia' && this.gente.indexOf(q) === this.anfitrion() && !this.partida) this.iniciar(m.minutes, m.level);
-    else if (m.t === 'ropa') q.ropa = atuendo(m.outfit);
+    else if (m.t === 'ropa') { q.ropa = atuendo(m.outfit); q.extra = puesto(m.gear); }
     else if (m.t === 'salir') { q.seFue = true; c.ws.close(1000, 'salió'); }
   }
 
@@ -83,7 +86,7 @@ export class Sala {
     const base = String(m.name || '').replace(/[^\p{L}\p{N} _.-]/gu, '').trim().slice(0, 12) || 'Jugador';
     let nombre = base;
     for (let n = 2; this.gente.some(q => q.nombre === nombre); n++) nombre = base.slice(0, 10) + ' ' + n;
-    c.quien = { token, nombre, ws: c.ws, visto: Date.now(), lugar: -1, fuera: 0, ropa: atuendo(m.outfit) };
+    c.quien = { token, nombre, ws: c.ws, visto: Date.now(), lugar: -1, fuera: 0, ropa: atuendo(m.outfit), extra: puesto(m.gear) };
     this.gente.push(c.quien);
     this.actividad = Date.now();
     if (!this.guardia) this.guardia = setInterval(() => this.vigilar(), 2000);
@@ -139,6 +142,7 @@ export class Sala {
     this.partida = new Partida({ semilla: crypto.getRandomValues(new Uint32Array(1))[0], humanos: van.map(q => q.nombre), total: Math.max(PERSONAJES, van.length), minutos: Number(minutos) || 4, nivel: Number(nivel) || 3 });
     // Cada persona sale como eligió; los bots usan los personajes que quedaron libres.
     this.ropa = van.map(q => q.ropa);
+    this.extra = this.partida.nombres.map((_, i) => van[i] ? van[i].extra : '');
     const libres = [...Array(DE_BOTS).keys()].filter(i => !this.ropa.includes(i));
     for (let i = 0; this.ropa.length < this.partida.nombres.length; i++) this.ropa.push(libres.length ? libres[i % libres.length] : i % DE_BOTS);
     for (const q of van) this.mandarInicio(q);
@@ -148,7 +152,7 @@ export class Sala {
 
   mandarInicio(q) {
     const p = this.partida, r = p.ronda, yo = r.Players[q.lugar];
-    this.enviar(q, JSON.stringify({ t: 'inicio', you: q.lugar, names: p.nombres, outfits: this.ropa, role: yo.Role, cn: r.CluesNeeded, p: this.posiciones(true), alives: r.Players.map(j => j.Alive), net: r.NetOnFloor ? [r.NetX, r.NetY, r.NetZ].map(r2) : [], sec: p.cuerpos[q.lugar].sec }));
+    this.enviar(q, JSON.stringify({ t: 'inicio', you: q.lugar, names: p.nombres, outfits: this.ropa, gear: this.extra, role: yo.Role, cn: r.CluesNeeded, p: this.posiciones(true), alives: r.Players.map(j => j.Alive), net: r.NetOnFloor ? [r.NetX, r.NetY, r.NetZ].map(r2) : [], sec: p.cuerpos[q.lugar].sec }));
     this.enviar(q, this.mundo());
   }
 

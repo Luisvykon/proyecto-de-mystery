@@ -61,6 +61,11 @@ namespace MysteryHunt.Gameplay
             return character.outfits[index % character.outfits.Length].id;
         }
 
+        public static string GearOf(NetMessage start, int player)
+        {
+            return start.gear != null && player < start.gear.Length ? start.gear[player] : "";
+        }
+
         public static SpawnDefinition SpawnOf(NetMessage start, int player)
         {
             int at = player * NetMessage.Stride;
@@ -90,7 +95,7 @@ namespace MysteryHunt.Gameplay
                 PlayerAvatar avatar = local;
                 if (i != Local)
                 {
-                    CharacterView body = CharacterView.Create("Cuerpo_" + i, character, OutfitOf(start, i, character));
+                    CharacterView body = CharacterView.Create("Cuerpo_" + i, character, OutfitOf(start, i, character), GearOf(start, i));
                     body.SetShadows(false);
                     avatar = PlayerAvatar.Create("Jugador_" + i, body, map, SpawnOf(start, i), null);
                     avatar.BecomePuppet();
@@ -159,7 +164,9 @@ namespace MysteryHunt.Gameplay
                 case "mundo": World(m); break;
                 case "e": Event(m); break;
                 case "inicio": if (Round.Phase != RoundPhase.Ended) Resync(m); break;
-                case "leido": if (ClueRead != null) ClueRead(items[m.item], m.fresh); break;
+                case "leido":
+                    if (m.fresh && Round.Players[Local].Role != Role.Killer) Round.Players[Local].Clues++;
+                    if (ClueRead != null) ClueRead(items[m.item], m.fresh); break;
                 case "ocupado": if (SpotTaken != null) SpotTaken(); break;
                 case "descubierto": if (Discovered != null) Discovered(Local); break;
                 case "fin": Finish(m); break;

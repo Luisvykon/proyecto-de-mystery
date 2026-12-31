@@ -52,43 +52,51 @@ namespace MysteryHunt.App
         private void ShowPicker()
         {
             MapDefinition[] maps = new MapDefinition[availableMaps.Length];
-            string[] names = new string[availableMaps.Length + 3];
+            string[] names = new string[availableMaps.Length];
             for (int i = 0; i < maps.Length; i++)
             {
                 maps[i] = GameContent.LoadMap(availableMaps[i]);
                 names[i] = maps[i].metas == "exploracion" ? "Explorar: " + maps[i].nombre : maps[i].nombre;
             }
-            names[maps.Length] = "Partida con bots";
-            names[maps.Length + 1] = "Jugar en familia (en línea)";
-            names[maps.Length + 2] = "Elegir personaje";
 
+            CharacterDefinition character = GameContent.LoadCharacter(characterId);
+            // Se conserva mientras no empiece una partida: ahí está quien escucha la música.
             GameObject backdrop = CreateBackdrop();
             MusicPlayer.Play(MusicPlayer.Menu);
 
-            MapPicker picker = null;
-            bool started = false;
-            picker = MapPicker.Create(names, delegate (int index)
+            MainMenu menu = MainMenu.Create(character, names);
+            menu.MapChosen += delegate (int index)
             {
-                if (started) return;
-                started = true;
-                picker.Close();
-                if (index < maps.Length)
-                {
-                    Destroy(backdrop);
-                    Begin(maps[index], null);
-                }
-                else if (index == maps.Length) ShowMatchSetup(backdrop);
-                else
-                {
-                    // Al elegir personaje se conserva: ahí está quien escucha la música.
-                    if (index == maps.Length + 1)
-                    {
-                        Destroy(backdrop);
-                        ShowOnline();
-                    }
-                    else OutfitScreen.Create(GameContent.LoadCharacter(characterId), delegate { ReturnToPicker(); });
-                }
-            });
+                menu.Close();
+                Destroy(backdrop);
+                Begin(maps[index], null);
+            };
+            menu.BotsChosen += delegate
+            {
+                menu.Close();
+                ShowMatchSetup(backdrop);
+            };
+            menu.OnlineChosen += delegate
+            {
+                menu.Close();
+                Destroy(backdrop);
+                ShowOnline();
+            };
+            menu.OutfitChosen += delegate
+            {
+                menu.Close();
+                OutfitScreen.Create(character, false, delegate { ReturnToPicker(); });
+            };
+            menu.ShopChosen += delegate
+            {
+                menu.Close();
+                OutfitScreen.Create(character, true, delegate { ReturnToPicker(); });
+            };
+            menu.ProfileChosen += delegate (int tab)
+            {
+                menu.Close();
+                ProfileScreen.Create(tab, ReturnToPicker);
+            };
         }
 
         private static GameObject CreateBackdrop()
@@ -119,7 +127,7 @@ namespace MysteryHunt.App
             MapDefinition definition = GameContent.LoadMap(roundMapId);
             OnlineMatch match = null;
             string outfitId = OnlineMatch.OutfitOf(start, start.you, character);
-            BuildScene(definition, character, OnlineMatch.SpawnOf(start, start.you), outfitId, delegate (GameHud screen)
+            BuildScene(definition, character, OnlineMatch.SpawnOf(start, start.you), outfitId, OnlineMatch.GearOf(start, start.you), delegate (GameHud screen)
             {
                 match = OnlineMatch.Create(link, screen);
                 return match;
@@ -215,7 +223,7 @@ namespace MysteryHunt.App
         {
             CharacterDefinition character = GameContent.LoadCharacter(characterId);
             int spawnIndex = Random.Range(0, mapDefinition.spawns.Length);
-            BuildScene(mapDefinition, character, mapDefinition.spawns[spawnIndex], character.outfits[OutfitChoice.Index(character)].id, delegate (GameHud screen) { return screen; });
+            BuildScene(mapDefinition, character, mapDefinition.spawns[spawnIndex], character.outfits[OutfitChoice.Index(character)].id, ProfileStore.Gear, delegate (GameHud screen) { return screen; });
 
             goals.CluesTotal = map.ClueCount;
             hud.MapsRequested += ReturnToPicker;
@@ -227,11 +235,11 @@ namespace MysteryHunt.App
         }
 
         /// <summary>Mapa, personaje, cámara y pantalla. commands dice quién maneja al personaje a partir del HUD.</summary>
-        private void BuildScene(MapDefinition mapDefinition, CharacterDefinition character, SpawnDefinition spawn, string outfitId, System.Func<GameHud, ICommandSource> commands)
+        private void BuildScene(MapDefinition mapDefinition, CharacterDefinition character, SpawnDefinition spawn, string outfitId, string gear, System.Func<GameHud, ICommandSource> commands)
         {
             map = MapView.Create(mapDefinition);
             hud = GameHud.Create();
-            CharacterView body = CharacterView.Create("Cuerpo_Jugador", character, outfitId);
+            CharacterView body = CharacterView.Create("Cuerpo_Jugador", character, outfitId, gear);
             player = PlayerAvatar.Create("Jugador", body, map, spawn, commands(hud));
 
             int mannequins = mapDefinition.mannequins != null ? mapDefinition.mannequins.Length : 0;

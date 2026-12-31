@@ -46,6 +46,8 @@ namespace MysteryHunt.Core
         public bool familia;
         /// <summary>Estatura visible (0 = normal). No cambia alcance, velocidad ni choques.</summary>
         public float escala;
+        /// <summary>Monedas del juego que cuesta; 0 es gratis. Los de la tienda van después de los de la familia.</summary>
+        public int precio;
     }
 
     [System.Serializable]
@@ -53,6 +55,12 @@ namespace MysteryHunt.Core
     {
         public string id;
         public PieceDefinition[] pieces;
+        /// <summary>cabeza o espalda: solo se lleva uno por lugar. Vacío si es parte fija del personaje.</summary>
+        public string lugar;
+        /// <summary>Solo los de la tienda: nombre, precio en monedas del juego y colores propios.</summary>
+        public string nombre;
+        public int precio;
+        public SlotColor[] colors;
     }
 
     [System.Serializable]

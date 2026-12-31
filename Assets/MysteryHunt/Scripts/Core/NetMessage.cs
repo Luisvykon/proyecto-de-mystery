@@ -35,6 +35,8 @@ namespace MysteryHunt.Core
         public bool[] alives;
         /// <summary>Personaje de cada jugador, en el orden de los atuendos del JSON.</summary>
         public int[] outfits;
+        /// <summary>Lo que cada jugador lleva puesto además, como "corona,capa". Un servidor anterior no lo manda.</summary>
+        public string[] gear;
         public float[] net;
         public int sec;
 

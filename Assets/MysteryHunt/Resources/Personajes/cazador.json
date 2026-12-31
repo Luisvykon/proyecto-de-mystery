@@ -989,7 +989,8 @@
      ],
      "radius": 0
     }
-   ]
+   ],
+   "lugar": "cabeza"
   },
   {
    "id": "boina",
@@ -1036,7 +1037,8 @@
      ],
      "radius": 0.018
     }
-   ]
+   ],
+   "lugar": "cabeza"
   },
   {
    "id": "bufanda",
@@ -1240,7 +1242,8 @@
      ],
      "radius": 0.025
     }
-   ]
+   ],
+   "lugar": "espalda"
   },
   {
    "id": "audifonos",
@@ -1350,7 +1353,8 @@
      ],
      "radius": 0.02
     }
-   ]
+   ],
+   "lugar": "cabeza"
   },
   {
    "id": "brillo",
@@ -2524,7 +2528,8 @@
      ],
      "radius": 0.012
     }
-   ]
+   ],
+   "lugar": "cabeza"
   },
   {
    "id": "barba",
@@ -2638,6 +2643,2153 @@
       0
      ],
      "radius": 0.048
+    }
+   ]
+  },
+  {
+   "id": "corona_papel",
+   "nombre": "Corona de papel",
+   "lugar": "cabeza",
+   "precio": 120,
+   "pieces": [
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "oro",
+     "pos": [
+      0,
+      0.52,
+      0.19
+     ],
+     "size": [
+      0.55,
+      0.13,
+      0.035
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.012
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "oro",
+     "pos": [
+      0,
+      0.52,
+      -0.27
+     ],
+     "size": [
+      0.55,
+      0.13,
+      0.035
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.012
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "oro",
+     "pos": [
+      -0.262,
+      0.52,
+      -0.04
+     ],
+     "size": [
+      0.035,
+      0.13,
+      0.46
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.012
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "oro",
+     "pos": [
+      0.262,
+      0.52,
+      -0.04
+     ],
+     "size": [
+      0.035,
+      0.13,
+      0.46
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.012
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "oro",
+     "pos": [
+      -0.19,
+      0.6,
+      0.19
+     ],
+     "size": [
+      0.115,
+      0.115,
+      0.033
+     ],
+     "rot": [
+      0,
+      0,
+      45
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "oro",
+     "pos": [
+      -0.19,
+      0.6,
+      -0.27
+     ],
+     "size": [
+      0.115,
+      0.115,
+      0.033
+     ],
+     "rot": [
+      0,
+      0,
+      45
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "gema",
+     "pos": [
+      -0.19,
+      0.53,
+      0.208
+     ],
+     "size": [
+      0.05,
+      0.05,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      45
+     ],
+     "radius": 0.006
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "oro",
+     "pos": [
+      0,
+      0.625,
+      0.19
+     ],
+     "size": [
+      0.115,
+      0.115,
+      0.033
+     ],
+     "rot": [
+      0,
+      0,
+      45
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "oro",
+     "pos": [
+      0,
+      0.625,
+      -0.27
+     ],
+     "size": [
+      0.115,
+      0.115,
+      0.033
+     ],
+     "rot": [
+      0,
+      0,
+      45
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "gema",
+     "pos": [
+      0,
+      0.53,
+      0.208
+     ],
+     "size": [
+      0.05,
+      0.05,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      45
+     ],
+     "radius": 0.006
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "oro",
+     "pos": [
+      0.19,
+      0.6,
+      0.19
+     ],
+     "size": [
+      0.115,
+      0.115,
+      0.033
+     ],
+     "rot": [
+      0,
+      0,
+      45
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "oro",
+     "pos": [
+      0.19,
+      0.6,
+      -0.27
+     ],
+     "size": [
+      0.115,
+      0.115,
+      0.033
+     ],
+     "rot": [
+      0,
+      0,
+      45
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "gema",
+     "pos": [
+      0.19,
+      0.53,
+      0.208
+     ],
+     "size": [
+      0.05,
+      0.05,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      45
+     ],
+     "radius": 0.006
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "oro",
+     "pos": [
+      -0.262,
+      0.6,
+      -0.04
+     ],
+     "size": [
+      0.033,
+      0.115,
+      0.115
+     ],
+     "rot": [
+      45,
+      0,
+      0
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "oro",
+     "pos": [
+      0.262,
+      0.6,
+      -0.04
+     ],
+     "size": [
+      0.033,
+      0.115,
+      0.115
+     ],
+     "rot": [
+      45,
+      0,
+      0
+     ],
+     "radius": 0.01
+    }
+   ],
+   "colors": [
+    {
+     "slot": "oro",
+     "color": "F2C14E"
+    },
+    {
+     "slot": "gema",
+     "color": "D9583F"
+    }
+   ]
+  },
+  {
+   "id": "orejas_zorro",
+   "nombre": "Orejas de zorro",
+   "lugar": "cabeza",
+   "precio": 160,
+   "pieces": [
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "pelaje",
+     "pos": [
+      0,
+      0.52,
+      -0.02
+     ],
+     "size": [
+      0.53,
+      0.05,
+      0.09
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.02
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "pelaje",
+     "pos": [
+      -0.17,
+      0.585,
+      -0.02
+     ],
+     "size": [
+      0.19,
+      0.19,
+      0.08
+     ],
+     "rot": [
+      0,
+      0,
+      35
+     ],
+     "radius": 0.03
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "crema",
+     "pos": [
+      -0.17,
+      0.585,
+      0.018
+     ],
+     "size": [
+      0.115,
+      0.115,
+      0.03
+     ],
+     "rot": [
+      0,
+      0,
+      35
+     ],
+     "radius": 0.018
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "punta",
+     "pos": [
+      -0.182,
+      0.68,
+      -0.02
+     ],
+     "size": [
+      0.06,
+      0.06,
+      0.075
+     ],
+     "rot": [
+      0,
+      0,
+      35
+     ],
+     "radius": 0.015
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "pelaje",
+     "pos": [
+      0.17,
+      0.585,
+      -0.02
+     ],
+     "size": [
+      0.19,
+      0.19,
+      0.08
+     ],
+     "rot": [
+      0,
+      0,
+      55
+     ],
+     "radius": 0.03
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "crema",
+     "pos": [
+      0.17,
+      0.585,
+      0.018
+     ],
+     "size": [
+      0.115,
+      0.115,
+      0.03
+     ],
+     "rot": [
+      0,
+      0,
+      55
+     ],
+     "radius": 0.018
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "punta",
+     "pos": [
+      0.182,
+      0.68,
+      -0.02
+     ],
+     "size": [
+      0.06,
+      0.06,
+      0.075
+     ],
+     "rot": [
+      0,
+      0,
+      55
+     ],
+     "radius": 0.015
+    }
+   ],
+   "colors": [
+    {
+     "slot": "pelaje",
+     "color": "DB7434"
+    },
+    {
+     "slot": "crema",
+     "color": "F7E6CF"
+    },
+    {
+     "slot": "punta",
+     "color": "3B2A25"
+    }
+   ]
+  },
+  {
+   "id": "gorro_dormir",
+   "nombre": "Gorro de dormir",
+   "lugar": "cabeza",
+   "precio": 180,
+   "pieces": [
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "crema",
+     "pos": [
+      0,
+      0.43,
+      -0.04
+     ],
+     "size": [
+      0.58,
+      0.12,
+      0.53
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.05
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "tela",
+     "pos": [
+      0,
+      0.53,
+      -0.04
+     ],
+     "size": [
+      0.52,
+      0.2,
+      0.47
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.09
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "tela",
+     "pos": [
+      0.07,
+      0.65,
+      -0.05
+     ],
+     "size": [
+      0.36,
+      0.17,
+      0.34
+     ],
+     "rot": [
+      0,
+      0,
+      -20
+     ],
+     "radius": 0.08
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "tela",
+     "pos": [
+      0.2,
+      0.68,
+      -0.06
+     ],
+     "size": [
+      0.26,
+      0.13,
+      0.2
+     ],
+     "rot": [
+      0,
+      0,
+      -48
+     ],
+     "radius": 0.06
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "tela",
+     "pos": [
+      0.31,
+      0.57,
+      -0.06
+     ],
+     "size": [
+      0.11,
+      0.2,
+      0.13
+     ],
+     "rot": [
+      0,
+      0,
+      12
+     ],
+     "radius": 0.05
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "crema",
+     "pos": [
+      0.335,
+      0.45,
+      -0.06
+     ],
+     "size": [
+      0.13,
+      0.13,
+      0.13
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.064
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "crema",
+     "pos": [
+      -0.09,
+      0.545,
+      0.2
+     ],
+     "size": [
+      0.05,
+      0.05,
+      0.022
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.006
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "crema",
+     "pos": [
+      -0.09,
+      0.545,
+      0.2
+     ],
+     "size": [
+      0.05,
+      0.05,
+      0.024
+     ],
+     "rot": [
+      0,
+      0,
+      45
+     ],
+     "radius": 0.006
+    }
+   ],
+   "colors": [
+    {
+     "slot": "tela",
+     "color": "4C6FB5"
+    },
+    {
+     "slot": "crema",
+     "color": "F6EFE0"
+    }
+   ]
+  },
+  {
+   "id": "casco_minero",
+   "nombre": "Casco de minero",
+   "lugar": "cabeza",
+   "precio": 220,
+   "pieces": [
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "casco",
+     "pos": [
+      0,
+      0.47,
+      -0.03
+     ],
+     "size": [
+      0.6,
+      0.34,
+      0.58
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.165
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "casco",
+     "pos": [
+      0,
+      0.395,
+      0.0
+     ],
+     "size": [
+      0.66,
+      0.05,
+      0.7
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.024
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "casco",
+     "pos": [
+      0,
+      0.635,
+      -0.03
+     ],
+     "size": [
+      0.09,
+      0.05,
+      0.42
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.02
+    },
+    {
+     "joint": 2,
+     "shape": "cyl",
+     "slot": "metal",
+     "pos": [
+      0,
+      0.5,
+      0.275
+     ],
+     "size": [
+      0.085,
+      0.08,
+      0.095
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 2,
+     "shape": "cyl",
+     "slot": "luz",
+     "pos": [
+      0,
+      0.5,
+      0.322
+     ],
+     "size": [
+      0.07,
+      0.02,
+      0.07
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "radius": 0.01
+    }
+   ],
+   "colors": [
+    {
+     "slot": "casco",
+     "color": "EFA92E"
+    },
+    {
+     "slot": "metal",
+     "color": "5B6270"
+    },
+    {
+     "slot": "luz",
+     "color": "FFF6C8"
+    }
+   ]
+  },
+  {
+   "id": "sombrero_ilusion",
+   "nombre": "Gorro de estrellas",
+   "lugar": "cabeza",
+   "precio": 300,
+   "pieces": [
+    {
+     "joint": 2,
+     "shape": "cyl",
+     "slot": "tela",
+     "pos": [
+      0,
+      0.475,
+      -0.03
+     ],
+     "size": [
+      0.4,
+      0.035,
+      0.385
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 2,
+     "shape": "cyl",
+     "slot": "tela",
+     "pos": [
+      0,
+      0.6,
+      -0.03
+     ],
+     "size": [
+      0.265,
+      0.23,
+      0.18
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 2,
+     "shape": "cyl",
+     "slot": "cinta",
+     "pos": [
+      0,
+      0.525,
+      -0.03
+     ],
+     "size": [
+      0.272,
+      0.06,
+      0.252
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 2,
+     "shape": "cyl",
+     "slot": "tela",
+     "pos": [
+      0.015,
+      0.79,
+      -0.05
+     ],
+     "size": [
+      0.18,
+      0.2,
+      0.095
+     ],
+     "rot": [
+      -8,
+      0,
+      -6
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 2,
+     "shape": "cyl",
+     "slot": "tela",
+     "pos": [
+      0.055,
+      0.94,
+      -0.08
+     ],
+     "size": [
+      0.095,
+      0.16,
+      0.02
+     ],
+     "rot": [
+      -16,
+      0,
+      -20
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "cinta",
+     "pos": [
+      0.0,
+      0.655,
+      0.175
+     ],
+     "size": [
+      0.062,
+      0.062,
+      0.022
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.006
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "cinta",
+     "pos": [
+      0.0,
+      0.655,
+      0.175
+     ],
+     "size": [
+      0.062,
+      0.062,
+      0.024
+     ],
+     "rot": [
+      0,
+      0,
+      45
+     ],
+     "radius": 0.006
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "cinta",
+     "pos": [
+      -0.075,
+      0.76,
+      0.095
+     ],
+     "size": [
+      0.036,
+      0.036,
+      0.022
+     ],
+     "rot": [
+      0,
+      0,
+      15
+     ],
+     "radius": 0.006
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "cinta",
+     "pos": [
+      -0.075,
+      0.76,
+      0.095
+     ],
+     "size": [
+      0.036,
+      0.036,
+      0.024
+     ],
+     "rot": [
+      0,
+      0,
+      60
+     ],
+     "radius": 0.006
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "cinta",
+     "pos": [
+      0.08,
+      0.77,
+      0.09
+     ],
+     "size": [
+      0.03,
+      0.03,
+      0.022
+     ],
+     "rot": [
+      0,
+      0,
+      30
+     ],
+     "radius": 0.006
+    },
+    {
+     "joint": 2,
+     "shape": "box",
+     "slot": "cinta",
+     "pos": [
+      0.08,
+      0.77,
+      0.09
+     ],
+     "size": [
+      0.03,
+      0.03,
+      0.024
+     ],
+     "rot": [
+      0,
+      0,
+      75
+     ],
+     "radius": 0.006
+    }
+   ],
+   "colors": [
+    {
+     "slot": "tela",
+     "color": "4B3A86"
+    },
+    {
+     "slot": "cinta",
+     "color": "F2C14E"
+    }
+   ]
+  },
+  {
+   "id": "farol_viajero",
+   "nombre": "Farol de viajero",
+   "lugar": "espalda",
+   "precio": 220,
+   "pieces": [
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "cuero",
+     "pos": [
+      0,
+      0.22,
+      -0.23
+     ],
+     "size": [
+      0.32,
+      0.32,
+      0.15
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.04
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "cuero",
+     "pos": [
+      0,
+      0.37,
+      -0.235
+     ],
+     "size": [
+      0.34,
+      0.08,
+      0.17
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.03
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "metal",
+     "pos": [
+      0,
+      0.28,
+      -0.31
+     ],
+     "size": [
+      0.06,
+      0.07,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.006
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "madera",
+     "pos": [
+      0.21,
+      0.52,
+      -0.25
+     ],
+     "size": [
+      0.035,
+      0.9,
+      0.035
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "madera",
+     "pos": [
+      0.27,
+      0.95,
+      -0.25
+     ],
+     "size": [
+      0.16,
+      0.035,
+      0.035
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "metal",
+     "pos": [
+      0.33,
+      0.9,
+      -0.25
+     ],
+     "size": [
+      0.02,
+      0.09,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.004
+    },
+    {
+     "joint": 1,
+     "shape": "cyl",
+     "slot": "metal",
+     "pos": [
+      0.33,
+      0.845,
+      -0.25
+     ],
+     "size": [
+      0.085,
+      0.05,
+      0.03
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 1,
+     "shape": "cyl",
+     "slot": "luz",
+     "pos": [
+      0.33,
+      0.755,
+      -0.25
+     ],
+     "size": [
+      0.065,
+      0.13,
+      0.075
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 1,
+     "shape": "cyl",
+     "slot": "metal",
+     "pos": [
+      0.33,
+      0.68,
+      -0.25
+     ],
+     "size": [
+      0.08,
+      0.025,
+      0.08
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.01
+    }
+   ],
+   "colors": [
+    {
+     "slot": "cuero",
+     "color": "7A4E32"
+    },
+    {
+     "slot": "madera",
+     "color": "9A6B43"
+    },
+    {
+     "slot": "metal",
+     "color": "3A3F4C"
+    },
+    {
+     "slot": "luz",
+     "color": "FFE08A"
+    }
+   ]
+  },
+  {
+   "id": "capa",
+   "nombre": "Capa de gala",
+   "lugar": "espalda",
+   "precio": 260,
+   "pieces": [
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "tela",
+     "pos": [
+      0,
+      0.27,
+      -0.19
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.05
+     ],
+     "rot": [
+      4,
+      0,
+      0
+     ],
+     "radius": 0.02
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "tela",
+     "pos": [
+      0,
+      -0.06,
+      -0.225
+     ],
+     "size": [
+      0.56,
+      0.34,
+      0.05
+     ],
+     "rot": [
+      7,
+      0,
+      0
+     ],
+     "radius": 0.02
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "borde",
+     "pos": [
+      0,
+      -0.225,
+      -0.245
+     ],
+     "size": [
+      0.57,
+      0.05,
+      0.056
+     ],
+     "rot": [
+      7,
+      0,
+      0
+     ],
+     "radius": 0.02
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "borde",
+     "pos": [
+      0,
+      0.535,
+      -0.05
+     ],
+     "size": [
+      0.46,
+      0.09,
+      0.3
+     ],
+     "rot": [
+      6,
+      0,
+      0
+     ],
+     "radius": 0.035
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "broche",
+     "pos": [
+      0,
+      0.49,
+      0.165
+     ],
+     "size": [
+      0.07,
+      0.07,
+      0.035
+     ],
+     "rot": [
+      0,
+      0,
+      45
+     ],
+     "radius": 0.012
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "tela",
+     "pos": [
+      -0.2,
+      0.5,
+      -0.04
+     ],
+     "size": [
+      0.17,
+      0.07,
+      0.33
+     ],
+     "rot": [
+      0,
+      0,
+      12
+     ],
+     "radius": 0.03
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "borde",
+     "pos": [
+      -0.09,
+      0.495,
+      0.16
+     ],
+     "size": [
+      0.14,
+      0.035,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      -8
+     ],
+     "radius": 0.008
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "tela",
+     "pos": [
+      0.2,
+      0.5,
+      -0.04
+     ],
+     "size": [
+      0.17,
+      0.07,
+      0.33
+     ],
+     "rot": [
+      0,
+      0,
+      -12
+     ],
+     "radius": 0.03
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "borde",
+     "pos": [
+      0.09,
+      0.495,
+      0.16
+     ],
+     "size": [
+      0.14,
+      0.035,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      8
+     ],
+     "radius": 0.008
+    }
+   ],
+   "colors": [
+    {
+     "slot": "tela",
+     "color": "7D2F45"
+    },
+    {
+     "slot": "borde",
+     "color": "F2C14E"
+    },
+    {
+     "slot": "broche",
+     "color": "5FD3C6"
+    }
+   ]
+  },
+  {
+   "id": "reloj_cuerda",
+   "nombre": "Reloj de cuerda",
+   "lugar": "espalda",
+   "precio": 300,
+   "pieces": [
+    {
+     "joint": 1,
+     "shape": "cyl",
+     "slot": "bronce",
+     "pos": [
+      0,
+      0.3,
+      -0.2
+     ],
+     "size": [
+      0.225,
+      0.09,
+      0.225
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 1,
+     "shape": "cyl",
+     "slot": "caratula",
+     "pos": [
+      0,
+      0.3,
+      -0.25
+     ],
+     "size": [
+      0.19,
+      0.015,
+      0.19
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "manecilla",
+     "pos": [
+      0,
+      0.35,
+      -0.262
+     ],
+     "size": [
+      0.022,
+      0.12,
+      0.012
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.004
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "manecilla",
+     "pos": [
+      -0.045,
+      0.3,
+      -0.262
+     ],
+     "size": [
+      0.1,
+      0.022,
+      0.012
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.004
+    },
+    {
+     "joint": 1,
+     "shape": "cyl",
+     "slot": "bronce",
+     "pos": [
+      0,
+      0.3,
+      -0.27
+     ],
+     "size": [
+      0.022,
+      0.02,
+      0.022
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "bronce",
+     "pos": [
+      0,
+      0.545,
+      -0.2
+     ],
+     "size": [
+      0.045,
+      0.06,
+      0.045
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "manecilla",
+     "pos": [
+      0.0,
+      0.45499999999999996,
+      -0.26
+     ],
+     "size": [
+      0.02,
+      0.035,
+      0.01
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.003
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "manecilla",
+     "pos": [
+      0.0,
+      0.145,
+      -0.26
+     ],
+     "size": [
+      0.02,
+      0.035,
+      0.01
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.003
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "manecilla",
+     "pos": [
+      0.155,
+      0.3,
+      -0.26
+     ],
+     "size": [
+      0.035,
+      0.02,
+      0.01
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.003
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "manecilla",
+     "pos": [
+      -0.155,
+      0.3,
+      -0.26
+     ],
+     "size": [
+      0.035,
+      0.02,
+      0.01
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.003
+    },
+    {
+     "joint": 1,
+     "shape": "cyl",
+     "slot": "bronce",
+     "pos": [
+      -0.11,
+      0.555,
+      -0.2
+     ],
+     "size": [
+      0.065,
+      0.06,
+      0.045
+     ],
+     "rot": [
+      0,
+      0,
+      35
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "bronce",
+     "pos": [
+      -0.1,
+      0.08,
+      -0.2
+     ],
+     "size": [
+      0.04,
+      0.07,
+      0.05
+     ],
+     "rot": [
+      0,
+      0,
+      -25
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 1,
+     "shape": "cyl",
+     "slot": "bronce",
+     "pos": [
+      0.11,
+      0.555,
+      -0.2
+     ],
+     "size": [
+      0.065,
+      0.06,
+      0.045
+     ],
+     "rot": [
+      0,
+      0,
+      -35
+     ],
+     "radius": 0.01
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "bronce",
+     "pos": [
+      0.1,
+      0.08,
+      -0.2
+     ],
+     "size": [
+      0.04,
+      0.07,
+      0.05
+     ],
+     "rot": [
+      0,
+      0,
+      25
+     ],
+     "radius": 0.01
+    }
+   ],
+   "colors": [
+    {
+     "slot": "bronce",
+     "color": "C08A3E"
+    },
+    {
+     "slot": "caratula",
+     "color": "F6EFE0"
+    },
+    {
+     "slot": "manecilla",
+     "color": "2A2A32"
+    }
+   ]
+  },
+  {
+   "id": "alas_polilla",
+   "nombre": "Alas de polilla",
+   "lugar": "espalda",
+   "precio": 380,
+   "pieces": [
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "cuerpo",
+     "pos": [
+      0,
+      0.3,
+      -0.18
+     ],
+     "size": [
+      0.1,
+      0.36,
+      0.06
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.02
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "ala",
+     "pos": [
+      -0.29,
+      0.43,
+      -0.22
+     ],
+     "size": [
+      0.46,
+      0.3,
+      0.03
+     ],
+     "rot": [
+      0,
+      -14,
+      -28
+     ],
+     "radius": 0.014
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "ala",
+     "pos": [
+      -0.24,
+      0.13,
+      -0.215
+     ],
+     "size": [
+      0.34,
+      0.24,
+      0.03
+     ],
+     "rot": [
+      0,
+      -12,
+      26
+     ],
+     "radius": 0.014
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "filo",
+     "pos": [
+      -0.46,
+      0.55,
+      -0.26
+     ],
+     "size": [
+      0.1,
+      0.27,
+      0.034
+     ],
+     "rot": [
+      0,
+      -14,
+      -22
+     ],
+     "radius": 0.014
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "filo",
+     "pos": [
+      -0.37,
+      0.06,
+      -0.245
+     ],
+     "size": [
+      0.08,
+      0.2,
+      0.034
+     ],
+     "rot": [
+      0,
+      -12,
+      30
+     ],
+     "radius": 0.014
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "mancha",
+     "pos": [
+      -0.3,
+      0.44,
+      -0.225
+     ],
+     "size": [
+      0.12,
+      0.12,
+      0.042
+     ],
+     "rot": [
+      0,
+      -14,
+      -28
+     ],
+     "radius": 0.018
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "cuerpo",
+     "pos": [
+      -0.3,
+      0.44,
+      -0.225
+     ],
+     "size": [
+      0.055,
+      0.055,
+      0.05
+     ],
+     "rot": [
+      0,
+      -14,
+      -28
+     ],
+     "radius": 0.018
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "mancha",
+     "pos": [
+      -0.24,
+      0.13,
+      -0.22
+     ],
+     "size": [
+      0.08,
+      0.08,
+      0.042
+     ],
+     "rot": [
+      0,
+      -12,
+      26
+     ],
+     "radius": 0.016
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "ala",
+     "pos": [
+      0.29,
+      0.43,
+      -0.22
+     ],
+     "size": [
+      0.46,
+      0.3,
+      0.03
+     ],
+     "rot": [
+      0,
+      14,
+      28
+     ],
+     "radius": 0.014
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "ala",
+     "pos": [
+      0.24,
+      0.13,
+      -0.215
+     ],
+     "size": [
+      0.34,
+      0.24,
+      0.03
+     ],
+     "rot": [
+      0,
+      12,
+      -26
+     ],
+     "radius": 0.014
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "filo",
+     "pos": [
+      0.46,
+      0.55,
+      -0.26
+     ],
+     "size": [
+      0.1,
+      0.27,
+      0.034
+     ],
+     "rot": [
+      0,
+      14,
+      22
+     ],
+     "radius": 0.014
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "filo",
+     "pos": [
+      0.37,
+      0.06,
+      -0.245
+     ],
+     "size": [
+      0.08,
+      0.2,
+      0.034
+     ],
+     "rot": [
+      0,
+      12,
+      -30
+     ],
+     "radius": 0.014
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "mancha",
+     "pos": [
+      0.3,
+      0.44,
+      -0.225
+     ],
+     "size": [
+      0.12,
+      0.12,
+      0.042
+     ],
+     "rot": [
+      0,
+      14,
+      28
+     ],
+     "radius": 0.018
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "cuerpo",
+     "pos": [
+      0.3,
+      0.44,
+      -0.225
+     ],
+     "size": [
+      0.055,
+      0.055,
+      0.05
+     ],
+     "rot": [
+      0,
+      14,
+      28
+     ],
+     "radius": 0.018
+    },
+    {
+     "joint": 1,
+     "shape": "box",
+     "slot": "mancha",
+     "pos": [
+      0.24,
+      0.13,
+      -0.22
+     ],
+     "size": [
+      0.08,
+      0.08,
+      0.042
+     ],
+     "rot": [
+      0,
+      12,
+      -26
+     ],
+     "radius": 0.016
+    }
+   ],
+   "colors": [
+    {
+     "slot": "ala",
+     "color": "B7A5D8"
+    },
+    {
+     "slot": "filo",
+     "color": "6A5596"
+    },
+    {
+     "slot": "mancha",
+     "color": "F2C14E"
+    },
+    {
+     "slot": "cuerpo",
+     "color": "3D3158"
     }
    ]
   }
@@ -3479,6 +5631,473 @@
     {
      "slot": "blanco",
      "color": "FFFFFF"
+    }
+   ]
+  },
+  {
+   "id": "farolero",
+   "nombre": "Farolero",
+   "precio": 200,
+   "accessories": [
+    "bufanda",
+    "copete"
+   ],
+   "colors": [
+    {
+     "slot": "piel",
+     "color": "C98F6A"
+    },
+    {
+     "slot": "ropa",
+     "color": "3B4A5E"
+    },
+    {
+     "slot": "acento",
+     "color": "F2A65A"
+    },
+    {
+     "slot": "pantalon",
+     "color": "23293A"
+    },
+    {
+     "slot": "zapatos",
+     "color": "4A3226"
+    },
+    {
+     "slot": "pelo",
+     "color": "7B4B2A"
+    },
+    {
+     "slot": "ojos",
+     "color": "1B1A22"
+    },
+    {
+     "slot": "hebilla",
+     "color": "F2C14E"
+    },
+    {
+     "slot": "boton",
+     "color": "F2A65A"
+    },
+    {
+     "slot": "manga",
+     "color": "3B4A5E"
+    },
+    {
+     "slot": "puno",
+     "color": "F2A65A"
+    },
+    {
+     "slot": "solapa",
+     "color": "F2A65A"
+    },
+    {
+     "slot": "cinto",
+     "color": "F2A65A"
+    },
+    {
+     "slot": "boca",
+     "color": "1B1A22"
+    },
+    {
+     "slot": "blanco",
+     "color": "FFFFFF"
+    },
+    {
+     "slot": "labios",
+     "color": "B5605A"
+    }
+   ]
+  },
+  {
+   "id": "apicultora",
+   "nombre": "Apicultora",
+   "precio": 250,
+   "accessories": [
+    "sombrero",
+    "lacio",
+    "pestanas"
+   ],
+   "colors": [
+    {
+     "slot": "piel",
+     "color": "E8B48E"
+    },
+    {
+     "slot": "ropa",
+     "color": "F4E7B8"
+    },
+    {
+     "slot": "acento",
+     "color": "E0A020"
+    },
+    {
+     "slot": "pantalon",
+     "color": "6B5236"
+    },
+    {
+     "slot": "zapatos",
+     "color": "3E2C20"
+    },
+    {
+     "slot": "pelo",
+     "color": "5A2F1C"
+    },
+    {
+     "slot": "ojos",
+     "color": "1B1A22"
+    },
+    {
+     "slot": "cinto",
+     "color": "3E2C20"
+    },
+    {
+     "slot": "hebilla",
+     "color": "F2C14E"
+    },
+    {
+     "slot": "solapa",
+     "color": ""
+    },
+    {
+     "slot": "boton",
+     "color": "3E2C20"
+    },
+    {
+     "slot": "manga",
+     "color": "F4E7B8"
+    },
+    {
+     "slot": "puno",
+     "color": "E0A020"
+    },
+    {
+     "slot": "boca",
+     "color": "1B1A22"
+    },
+    {
+     "slot": "blanco",
+     "color": "FFFFFF"
+    },
+    {
+     "slot": "labios",
+     "color": "B5605A"
+    }
+   ]
+  },
+  {
+   "id": "relojero",
+   "nombre": "Relojero",
+   "precio": 250,
+   "accessories": [
+    "lentes",
+    "barba"
+   ],
+   "colors": [
+    {
+     "slot": "piel",
+     "color": "F0C8A8"
+    },
+    {
+     "slot": "ropa",
+     "color": "7A2E3A"
+    },
+    {
+     "slot": "acento",
+     "color": "D9A441"
+    },
+    {
+     "slot": "pantalon",
+     "color": "3A2E33"
+    },
+    {
+     "slot": "zapatos",
+     "color": "241C1E"
+    },
+    {
+     "slot": "pelo",
+     "color": "D8D2C8"
+    },
+    {
+     "slot": "barba",
+     "color": "D8D2C8"
+    },
+    {
+     "slot": "ojos",
+     "color": "26222A"
+    },
+    {
+     "slot": "manga",
+     "color": "F4EBDD"
+    },
+    {
+     "slot": "puno",
+     "color": "D9A441"
+    },
+    {
+     "slot": "solapa",
+     "color": "5E2029"
+    },
+    {
+     "slot": "cinto",
+     "color": "D9A441"
+    },
+    {
+     "slot": "boton",
+     "color": "26222A"
+    },
+    {
+     "slot": "hebilla",
+     "color": "26222A"
+    },
+    {
+     "slot": "boca",
+     "color": "26222A"
+    },
+    {
+     "slot": "blanco",
+     "color": "FFFFFF"
+    },
+    {
+     "slot": "labios",
+     "color": "B5605A"
+    }
+   ]
+  },
+  {
+   "id": "astronoma",
+   "nombre": "Astrónoma",
+   "precio": 300,
+   "accessories": [
+    "melena",
+    "brillo",
+    "pestanas",
+    "cuello_tejido"
+   ],
+   "colors": [
+    {
+     "slot": "piel",
+     "color": "7C4D34"
+    },
+    {
+     "slot": "ropa",
+     "color": "28356E"
+    },
+    {
+     "slot": "acento",
+     "color": "F2C14E"
+    },
+    {
+     "slot": "pantalon",
+     "color": "1B2247"
+    },
+    {
+     "slot": "zapatos",
+     "color": "E8E6F0"
+    },
+    {
+     "slot": "pelo",
+     "color": "171018"
+    },
+    {
+     "slot": "ojos",
+     "color": "120F16"
+    },
+    {
+     "slot": "solapa",
+     "color": ""
+    },
+    {
+     "slot": "boton",
+     "color": "F2C14E"
+    },
+    {
+     "slot": "cinto",
+     "color": "5A6BC0"
+    },
+    {
+     "slot": "hebilla",
+     "color": "F2C14E"
+    },
+    {
+     "slot": "manga",
+     "color": "28356E"
+    },
+    {
+     "slot": "puno",
+     "color": "F2C14E"
+    },
+    {
+     "slot": "boca",
+     "color": "120F16"
+    },
+    {
+     "slot": "blanco",
+     "color": "FFFFFF"
+    },
+    {
+     "slot": "labios",
+     "color": "B5605A"
+    }
+   ]
+  },
+  {
+   "id": "guardabosques",
+   "nombre": "Guardabosque",
+   "precio": 350,
+   "accessories": [
+    "gorra",
+    "mochila",
+    "brillo"
+   ],
+   "colors": [
+    {
+     "slot": "piel",
+     "color": "A86C48"
+    },
+    {
+     "slot": "ropa",
+     "color": "5E7F3C"
+    },
+    {
+     "slot": "acento",
+     "color": "C96A2B"
+    },
+    {
+     "slot": "pantalon",
+     "color": "5A4A32"
+    },
+    {
+     "slot": "zapatos",
+     "color": "33261C"
+    },
+    {
+     "slot": "pelo",
+     "color": "1D1512"
+    },
+    {
+     "slot": "ojos",
+     "color": "1B1A22"
+    },
+    {
+     "slot": "gorra",
+     "color": "3F5A2A"
+    },
+    {
+     "slot": "visera",
+     "color": "2F4420"
+    },
+    {
+     "slot": "solapa",
+     "color": ""
+    },
+    {
+     "slot": "cinto",
+     "color": "33261C"
+    },
+    {
+     "slot": "hebilla",
+     "color": "D9A441"
+    },
+    {
+     "slot": "boton",
+     "color": "33261C"
+    },
+    {
+     "slot": "manga",
+     "color": "5E7F3C"
+    },
+    {
+     "slot": "puno",
+     "color": "C96A2B"
+    },
+    {
+     "slot": "boca",
+     "color": "1B1A22"
+    },
+    {
+     "slot": "blanco",
+     "color": "FFFFFF"
+    },
+    {
+     "slot": "labios",
+     "color": "B5605A"
+    }
+   ]
+  },
+  {
+   "id": "buzo",
+   "nombre": "Buzo",
+   "precio": 400,
+   "accessories": [
+    "audifonos",
+    "lentes",
+    "copete"
+   ],
+   "colors": [
+    {
+     "slot": "piel",
+     "color": "D8A27E"
+    },
+    {
+     "slot": "ropa",
+     "color": "E07A2E"
+    },
+    {
+     "slot": "acento",
+     "color": "1E8C93"
+    },
+    {
+     "slot": "pantalon",
+     "color": "1E5F74"
+    },
+    {
+     "slot": "zapatos",
+     "color": "15303F"
+    },
+    {
+     "slot": "pelo",
+     "color": "2A6F86"
+    },
+    {
+     "slot": "ojos",
+     "color": "14202A"
+    },
+    {
+     "slot": "solapa",
+     "color": ""
+    },
+    {
+     "slot": "boton",
+     "color": ""
+    },
+    {
+     "slot": "cinto",
+     "color": "15303F"
+    },
+    {
+     "slot": "hebilla",
+     "color": "F2C14E"
+    },
+    {
+     "slot": "manga",
+     "color": "1E5F74"
+    },
+    {
+     "slot": "puno",
+     "color": "1E8C93"
+    },
+    {
+     "slot": "boca",
+     "color": "14202A"
+    },
+    {
+     "slot": "blanco",
+     "color": "FFFFFF"
+    },
+    {
+     "slot": "labios",
+     "color": "B5605A"
     }
    ]
   }

@@ -143,7 +143,7 @@ namespace MysteryHunt.UI
             spectatorName.text = playerName;
         }
 
-        public void ShowResult(Round round, int localIndex, bool won, string replayText)
+        public void ShowResult(Round round, int localIndex, bool won, string replayText, RewardReport reward)
         {
             SetCrosshair(false);
             spectator.SetActive(false);
@@ -170,6 +170,14 @@ namespace MysteryHunt.UI
                 string state = p.Role == Role.Killer ? (p.Alive ? "Libre" : "Atrapado") : (p.Alive ? "En pie" : "Eliminado");
                 AddCell(row.transform, state, UiKit.WithAlpha(UiKit.Cream, 0.75f), TextAnchor.MiddleRight);
             }
+
+            string earned = "+" + reward.Coins + " monedas   ·   +" + reward.Xp + " de experiencia";
+            if (reward.NewLevel > 0) earned += "   ·   ¡Subiste al nivel " + reward.NewLevel + "!";
+            AddLine(safe, earned, 27, UiKit.Mustard, -502f, 36f);
+            // Caben dos avisos; si hay más, se ven en Perfil y logros.
+            string notes = string.Join("   ", reward.Notes.GetRange(0, Mathf.Min(2, reward.Notes.Count)).ToArray());
+            if (reward.Notes.Count > 2) notes += "   y " + (reward.Notes.Count - 2) + " más";
+            AddLine(safe, notes, 20, UiKit.Mint, -540f, 30f);
 
             AddButton(safe, replayText, UiKit.Mint, UiKit.Ink, -170f, delegate { if (ReplayRequested != null) ReplayRequested(); });
             AddButton(safe, "Salir", UiKit.WithAlpha(UiKit.Cream, 0.16f), UiKit.Cream, 170f, delegate { if (MapsRequested != null) MapsRequested(); });

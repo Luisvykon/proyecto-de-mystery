@@ -10,7 +10,6 @@ namespace MysteryHunt.UI
     public sealed class OnlineScreen : MonoBehaviour
     {
         private const int CodeLength = 6;
-        private const string NameKey = "mh_nombre";
 
         private RectTransform safe;
         private RectTransform page;
@@ -125,7 +124,7 @@ namespace MysteryHunt.UI
             nameField.textComponent = typedName;
             nameField.placeholder = empty;
             nameField.characterLimit = 12;
-            nameField.text = PlayerPrefs.GetString(NameKey, "");
+            nameField.text = ProfileStore.PlayerName;
 
             Button("Crear sala", 0f, -336f, 460f, 92f, 32, true, delegate { Connect("nueva"); });
             Button("Entrar con código", 0f, -444f, 460f, 92f, 32, true, delegate { if (SaveName()) ShowCode(); });
@@ -151,8 +150,7 @@ namespace MysteryHunt.UI
                 ShowHome();
                 return false;
             }
-            PlayerPrefs.SetString(NameKey, value);
-            PlayerPrefs.Save();
+            ProfileStore.PlayerName = value;
             return true;
         }
 
@@ -187,7 +185,7 @@ namespace MysteryHunt.UI
         private void Connect(string room)
         {
             if (room == "nueva" && !SaveName()) return;
-            Attach(OnlineLink.Open(room, PlayerPrefs.GetString(NameKey, "Jugador"), OutfitChoice.Index(character)));
+            Attach(OnlineLink.Open(room, ProfileStore.PlayerName, OutfitChoice.Index(character), ProfileStore.Gear));
             ShowConnecting();
         }
 
@@ -248,7 +246,7 @@ namespace MysteryHunt.UI
             else Line("Esperando a que " + room.names[Mathf.Max(0, room.host)] + " comience", 28, UiKit.Mint, -438f, 40f);
 
             Line("Los bots completan los lugares que falten, hasta 8", 21, UiKit.WithAlpha(UiKit.Cream, 0.7f), -596f, 28f);
-            Button("Personaje", -122f, -632f, 230f, 62f, 25, false, ChooseOutfit);
+            Button("Guardarropa", -122f, -632f, 230f, 62f, 25, false, ChooseOutfit);
             Button("Salir", 122f, -632f, 230f, 62f, 25, false, LeaveRoom);
         }
 
@@ -256,10 +254,10 @@ namespace MysteryHunt.UI
         private void ChooseOutfit()
         {
             safe.gameObject.SetActive(false);
-            OutfitScreen.Create(character, delegate (int index)
+            OutfitScreen.Create(character, false, delegate (int index)
             {
                 safe.gameObject.SetActive(true);
-                if (link != null) link.SetOutfit(index);
+                if (link != null) link.SetOutfit(index, ProfileStore.Gear);
             });
         }
     }

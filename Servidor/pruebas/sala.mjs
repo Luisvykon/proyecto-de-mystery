@@ -11,10 +11,10 @@ const a = entra('Luis', 'ta', true), b = entra('Luis', 'tb'), c = entra('<b>Ana<
 assert.deepEqual(a.ult('sala').names, ['Luis', 'Luis 2', 'bAnab']); assert.equal(c.ult('sala').you, 2); assert.equal(a.ult('sala').host, 0);
 b.manda({ t: 'inicia', minutes: 3 }); assert.equal(sala.partida, null, 'solo inicia el anfitrión');
 a.manda(new Uint8Array([9, 8]).buffer); assert.deepEqual([...b.voz[0]], [0, 9, 8]); assert.equal(a.voz.length, 0);
-a.manda({ t: 'ropa', outfit: 5 }); b.manda({ t: 'ropa', outfit: 99 }); c.manda({ t: 'ropa', outfit: 11 });
+a.manda({ t: 'ropa', outfit: 5, gear: 'corona_papel,capa' }); b.manda({ t: 'ropa', outfit: 99, gear: '"<b>' }); c.manda({ t: 'ropa', outfit: 17 });
 a.manda({ t: 'inicia', minutes: 3, level: 1 }); clearInterval(sala.reloj);
 const p = sala.partida, corre = (s, cada) => { for (let t = 0; t < s; t += 0.06) { reloj += 60; cada && cada(); sala.latir(); if (!sala.partida) return; } };
-assert.equal(p.nombres.length, 8); assert.equal(a.ult('inicio').names.length, 8); assert.equal(a.ult('inicio').cn, 6, 'nivel Fácil'); { const o = a.ult('inicio').outfits; assert.deepEqual(o.slice(0, 3), [5, 0, 11]); assert.equal(o.length, 8); assert.ok(!o.slice(3).includes(5) && !o.slice(3).includes(0) && o.slice(3).every(i => i < 8), 'los bots no repiten ni usan los de la familia'); } assert.ok(!('roles' in a.ult('inicio')));
+assert.equal(p.nombres.length, 8); assert.equal(a.ult('inicio').names.length, 8); assert.equal(a.ult('inicio').cn, 6, 'nivel Fácil'); { const o = a.ult('inicio').outfits; assert.deepEqual(o.slice(0, 3), [5, 0, 17]); assert.deepEqual(a.ult('inicio').gear, ['corona_papel,capa', '', '', '', '', '', '', '']); assert.equal(o.length, 8); assert.ok(!o.slice(3).includes(5) && !o.slice(3).includes(0) && o.slice(3).every(i => i < 8), 'los bots no repiten ni usan los de la familia'); } assert.ok(!('roles' in a.ult('inicio')));
 
 // En la presentación nadie se mueve; después camina a su velocidad y no más, aunque mande de más.
 let sec = 0; const camina = veces => () => { for (let k = 0; k < veces; k++) a.manda({ t: 'c', sec: ++sec, n: 3, x: 0, y: 1, l: 0, b: 0 }); };

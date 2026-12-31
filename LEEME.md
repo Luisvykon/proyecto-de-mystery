@@ -2,14 +2,16 @@
 
 Juego 3D de misterio para Android. Unity 6.3 LTS (6000.3.30f1), C#, URP.
 
-**Estado: Fases 1 y 2 probadas por Luis en su teléfono el 28 de diciembre de 2026. Fase 3 probada en su teléfono el mismo día: funciona con cada rol, a 47-58 FPS. Fase 4 escrita, falta probarla con dos teléfonos.**
+**Estado: Fases 1 y 2 probadas por Luis en su teléfono el 28 de diciembre de 2026. Fase 3 probada en su teléfono el mismo día: funciona con cada rol, a 47-58 FPS. Luis dio paso a la Fase 5 el 31 de diciembre de 2026. Fase 5 escrita, falta probarla en su teléfono.**
 
 - Fase 1: personaje, cámara en tercera persona, controles táctiles y patio de entrenamiento.
 - Fase 2: mansión abandonada de dos pisos, con 12 habitaciones y dos pasillos, jardín, 14 escondites y 11 rastros en 7 zonas de investigación.
 - Fase 3: partidas con 7 bots, roles secretos (asesino, sheriff e inocentes), cronómetro de 3 a 5 minutos, victoria y derrota, y modo espectador.
 - Fase 4: partidas en línea para la familia, con sala privada por código, voz con el botón Hablar, reconexión y servidor propio en el plan gratuito de Cloudflare.
 
-Al abrir el juego se elige el mapa. El botón **Mapas** regresa a esa pantalla.
+- Fase 5: menú con el personaje en 3D, perfil con nivel y estadísticas, guardarropa, tienda, tres misiones al día y 16 logros.
+
+En el menú se elige cómo jugar. El botón **Mapas** regresa a esa pantalla.
 
 ## Qué está probado y qué no
 
@@ -22,7 +24,8 @@ Al abrir el juego se elige el mapa. El botón **Mapas** regresa a esa pantalla.
 | Capa de Unity (`Gameplay`, `UI`, `App`, `Editor`) | Compila contra las librerías de Unity 6000.3.30f1 (**Actions > Revisar código**). Compilada completa por Unity y empaquetada en el APK. |
 | Reglas de la ronda: roles, ataque, red, cronómetro y final | Pruebas automáticas en C# |
 | Bots: recorren la casa, investigan, se esconden, huyen y terminan la partida | Más de 200 partidas simuladas con las paredes, puertas y escaleras del mapa, traduciendo el mismo código C# a JavaScript |
-| APK en un teléfono real | Fases 1 y 2: funcionan, según la prueba de Luis. Fase 3: funciona con cada rol. Fase 4: **sin probar todavía** |
+| APK en un teléfono real | Fases 1 y 2: funcionan, según la prueba de Luis. Fase 3: funciona con cada rol. Fase 4: Luis pidió avanzar, sin detallar la prueba. Fase 5: **sin probar todavía** |
+| Monedas, niveles, misiones, logros y compras (`Core/Progress.cs`) | Pruebas automáticas en C# |
 | Servidor en línea | Probado en internet en cada publicación: crea sala, mueve jugadores, releva voz (**Actions > Publicar servidor**) |
 
 ## Opción A: APK desde GitHub, sin dejar Unity abierto en tu computadora
@@ -103,7 +106,7 @@ Hay 6 frascos repartidos por la mansión; al recogerlos aparece otro en otro lug
 
 ## Elegir personaje
 
-En el menú, **Elegir personaje**. En línea también se puede cambiar desde la sala con el botón **Personaje**. Hay 8 originales y 4 de la familia (en amarillo); se definen en `Resources/Personajes/cazador.json`. Los de la familia se retocan en `Herramientas/Personajes/familia.py`. Los bots usan solo los originales que quedan libres.
+En el menú, **Guardarropa**. En línea también se puede cambiar desde la sala con el botón **Guardarropa**. Hay 8 originales y 4 de la familia (en amarillo), todos gratis, y 6 más en la tienda; se definen en `Resources/Personajes/cazador.json`. Los de la familia se retocan en `Herramientas/Personajes/familia.py`. Los bots usan solo los originales que quedan libres.
 
 ## Música
 
@@ -131,3 +134,12 @@ En el menú, **Pasos** cambia entre alfombra, madera y sin sonido, con una muest
 - [ ] FPS durante la partida en línea
 
 Más detalle en `Documentacion/ARQUITECTURA.md`.
+
+## Monedas, tienda y avance
+
+- Las monedas y la experiencia se ganan al **terminar** una partida, con bots o en línea. Salirse antes no da nada.
+- Una partida da 20 monedas, más 25 por ganar, 10 por terminar en pie, 3 por rastro y 10 por jugar en línea. Subir de nivel da 50.
+- Misiones y logros se pagan solos. Las misiones cambian cada día y son las mismas para toda la familia.
+- La tienda vende 6 personajes y 9 accesorios, con precio fijo a la vista. **No hay dinero real, sorteos ni cajas sorpresa, y nada da ventaja en la partida.**
+- Los artículos se definen en `Herramientas/Personajes/tienda.py`. Los personajes nuevos van al final de la lista; al agregar, ajustar `ATUENDOS` en `Servidor/src/sala.js`.
+- Todo se guarda en el teléfono. Al desinstalar se borra: antes, usa **Perfil y logros > Copiar mi código** y después **Recuperar con código**.

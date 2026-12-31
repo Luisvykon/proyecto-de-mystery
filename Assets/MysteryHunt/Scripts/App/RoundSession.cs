@@ -34,6 +34,7 @@ namespace MysteryHunt.App
         private int watched;
         private float spectateDelay;
         private bool skipStep;
+        private readonly MatchResult result = new MatchResult();
         private readonly HashSet<int> explained = new HashSet<int>();
 
         private Round Round { get { return director.Round; } }
@@ -149,6 +150,7 @@ namespace MysteryHunt.App
         private void OnHappened(RoundEvent e)
         {
             string place = director.ZoneName(e.X, e.Y, e.Z);
+            if (e.Actor == director.Local) Count(e.Type);
             switch (e.Type)
             {
                 case RoundEventType.Started:
@@ -208,9 +210,26 @@ namespace MysteryHunt.App
                     bool won = killerSide == (Round.Winner == Role.Killer);
                     hud.SetSpectating();
                     sounds.PlayResult(won);
-                    panel.ShowResult(Round, director.Local, won, ReplayText);
+                    panel.ShowResult(Round, director.Local, won, ReplayText, ProfileStore.Finish(Summary(won)));
                     break;
             }
+        }
+
+        private void Count(int type)
+        {
+            if (type == RoundEventType.Eliminated) result.Eliminated++;
+            else if (type == RoundEventType.Captured) result.Captured++;
+            else if (type == RoundEventType.PotionDrunk) result.Potions++;
+        }
+
+        private MatchResult Summary(bool won)
+        {
+            result.Won = won;
+            result.Killer = Local.Role == Role.Killer;
+            result.Survived = Local.Alive && !result.Killer;
+            result.Clues = Local.Clues;
+            result.Online = OnlineLink.Current != null;
+            return result;
         }
 
         private void OnDiscovered(int player)

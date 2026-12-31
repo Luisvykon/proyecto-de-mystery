@@ -30,7 +30,7 @@ En línea, el teléfono enviará comandos y no posiciones. El servidor ejecuta l
 | 2. Mansión (hecha) | `Resources/Mapas/mansion.json`, zonas, y objetos `hide` (escondite) e `inspect` (rastro) en `MapView` | `MapView`, colisiones, luces |
 | 3. Roles (hecha) | `Round` (reglas), `BotBrain` y `NavGraph` en `Core`; `RoundDirector` y `BotDriver` en `Gameplay`; `RoundSession` en `App` | `PlayerAvatar`, `InteractionRules` |
 | 4. En línea (hecha) | `Servidor/`; `OnlineLink`, `OnlineMatch` y `VoiceChat` en `Gameplay`; `OnlineScreen` y `VoicePanel` en `UI` | `PlayerCommand`, `LocomotionSimulator` |
-| 5. Menús | Pantallas con `UiKit`; personalización con `CharacterView.SetOutfit` | atuendos y accesorios del JSON |
+| 5. Menús (hecha) | `MainMenu`, `OutfitScreen` (guardarropa y tienda), `ProfileScreen`; reglas en `Core/Progress`, guardado en `ProfileStore` | atuendos y accesorios del JSON, con `precio` y `lugar` |
 | 6. Rendimiento | Medición en equipos reales, niveles de detalle | `QualityTuner` |
 | 7. APK final | Llave de firma propia y versión sin modo de desarrollo | `BuildAndroid` |
 

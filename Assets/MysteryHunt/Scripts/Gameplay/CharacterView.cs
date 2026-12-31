@@ -7,7 +7,7 @@ namespace MysteryHunt.Gameplay
 {
     /// <summary>
     /// Cuerpo visible del personaje: huesos, piezas de color y animación. No decide nada del juego.
-    /// SetOutfit cambia ropa y accesorios en caliente; el inventario de la Fase 5 solo tendrá que llamarlo.
+    /// SetOutfit cambia ropa y accesorios en caliente: así funcionan el guardarropa y la tienda.
     /// </summary>
     public sealed class CharacterView : MonoBehaviour
     {
@@ -38,13 +38,13 @@ namespace MysteryHunt.Gameplay
             MeshCache.Clear();
         }
 
-        public static CharacterView Create(string name, CharacterDefinition definition, string outfitId)
+        public static CharacterView Create(string name, CharacterDefinition definition, string outfitId, string gear = "")
         {
             GameObject go = new GameObject(name);
             CharacterView view = go.AddComponent<CharacterView>();
             view.definition = definition;
             view.BuildBones();
-            view.SetOutfit(outfitId);
+            view.SetOutfit(outfitId, gear);
             return view;
         }
 
@@ -62,7 +62,8 @@ namespace MysteryHunt.Gameplay
             hipsRest = bones[BodyJoint.Hips].localPosition;
         }
 
-        public void SetOutfit(string outfitId)
+        /// <summary>gear: accesorios de la tienda separados por coma. Lo que no se reconozca se ignora.</summary>
+        public void SetOutfit(string outfitId, string gear = "")
         {
             SetGhost(false);
             foreach (Renderer old in renderers) Destroy(old.gameObject);
@@ -73,16 +74,27 @@ namespace MysteryHunt.Gameplay
             bones[BodyJoint.Hips].localScale = Vector3.one * height;
             bones[BodyJoint.Hips].localPosition = hipsRest * height;
             Dictionary<string, List<PieceDefinition>> groups = new Dictionary<string, List<PieceDefinition>>();
-            GroupPieces(outfit, definition.pieces, groups);
+            GroupPieces(outfit.colors, definition.pieces, groups);
+            string[] worn = (gear ?? "").Split(',');
+            HashSet<string> taken = new HashSet<string>();
+            string wornKey = "";
             foreach (AccessoryDefinition accessory in definition.accessories)
             {
-                if (System.Array.IndexOf(outfit.accessories, accessory.id) >= 0) GroupPieces(outfit, accessory.pieces, groups);
+                if (accessory.precio <= 0 || System.Array.IndexOf(worn, accessory.id) < 0 || !taken.Add(accessory.lugar)) continue;
+                GroupPieces(accessory.colors, accessory.pieces, groups);
+                wornKey += "|" + accessory.id;
+            }
+            foreach (AccessoryDefinition accessory in definition.accessories)
+            {
+                // Una corona ocupa el lugar del sombrero que trae el personaje.
+                if (System.Array.IndexOf(outfit.accessories, accessory.id) < 0) continue;
+                if (string.IsNullOrEmpty(accessory.lugar) || !taken.Contains(accessory.lugar)) GroupPieces(accessory.precio > 0 ? accessory.colors : outfit.colors, accessory.pieces, groups);
             }
 
             foreach (KeyValuePair<string, List<PieceDefinition>> group in groups)
             {
                 PieceDefinition first = group.Value[0];
-                string key = definition.id + "|" + outfit.id + "|" + group.Key;
+                string key = definition.id + "|" + outfit.id + wornKey + "|" + group.Key;
                 Mesh mesh;
                 if (!MeshCache.TryGetValue(key, out mesh) || mesh == null)
                 {
@@ -93,7 +105,7 @@ namespace MysteryHunt.Gameplay
                     MeshCache[key] = mesh;
                 }
 
-                Material material = MaterialLibrary.Get(FindColor(outfit, first.slot), "liso", 0f);
+                Material material = MaterialLibrary.Get(group.Key.Substring(group.Key.IndexOf('|') + 1), "liso", 0f);
                 Renderer renderer = MeshAssembler.CreateRenderer(first.slot, bones[first.joint], mesh, material);
                 renderer.enabled = visible;
                 renderer.shadowCastingMode = castsShadows ? ShadowCastingMode.On : ShadowCastingMode.Off;
@@ -102,11 +114,11 @@ namespace MysteryHunt.Gameplay
         }
 
         // Un hueso y un color forman una sola malla, aunque sean partes distintas.
-        private static void GroupPieces(OutfitDefinition outfit, PieceDefinition[] pieces, Dictionary<string, List<PieceDefinition>> groups)
+        private static void GroupPieces(SlotColor[] colors, PieceDefinition[] pieces, Dictionary<string, List<PieceDefinition>> groups)
         {
             foreach (PieceDefinition piece in pieces)
             {
-                string color = FindColor(outfit, piece.slot);
+                string color = FindColor(colors, piece.slot);
                 if (color.Length == 0) continue; // Sin color: ese atuendo no lleva la parte.
                 string key = piece.joint + "|" + color;
                 List<PieceDefinition> list;
@@ -129,9 +141,9 @@ namespace MysteryHunt.Gameplay
             return definition.outfits[0];
         }
 
-        private static string FindColor(OutfitDefinition outfit, string slot)
+        private static string FindColor(SlotColor[] colors, string slot)
         {
-            foreach (SlotColor entry in outfit.colors)
+            foreach (SlotColor entry in colors)
             {
                 if (entry.slot == slot) return entry.color;
             }

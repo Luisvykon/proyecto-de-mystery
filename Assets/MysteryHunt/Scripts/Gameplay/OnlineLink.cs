@@ -22,6 +22,7 @@ namespace MysteryHunt.Gameplay
         private string token;
         private string playerName;
         private int outfit;
+        private string gear;
         private string wanted;
         private bool greeted;
         private bool leaving;
@@ -50,7 +51,7 @@ namespace MysteryHunt.Gameplay
         }
 
         /// <summary>room es el código de 6 números, o "nueva" para crear una sala.</summary>
-        public static OnlineLink Open(string room, string name, int outfitIndex)
+        public static OnlineLink Open(string room, string name, int outfitIndex, string gear)
         {
             if (Current != null) Current.Leave();
             OnlineLink link = new GameObject("Conexion").AddComponent<OnlineLink>();
@@ -59,6 +60,7 @@ namespace MysteryHunt.Gameplay
             link.token = LoadToken();
             link.playerName = name;
             link.outfit = outfitIndex;
+            link.gear = gear;
             link.wanted = room;
             link.Voice = link.gameObject.AddComponent<VoiceChat>();
             link.Voice.Bind(link);
@@ -82,7 +84,7 @@ namespace MysteryHunt.Gameplay
             if (client != null) client.Dispose();
             greeted = false;
             client = new NetClient(ServerUrl + "?sala=" + wanted);
-            client.Send(JsonUtility.ToJson(new Hello { t = "hola", v = NetMessage.Version, name = playerName, token = token, outfit = outfit }));
+            client.Send(JsonUtility.ToJson(new Hello { t = "hola", v = NetMessage.Version, name = playerName, token = token, outfit = outfit, gear = gear }));
         }
 
         [Serializable]
@@ -93,6 +95,7 @@ namespace MysteryHunt.Gameplay
             public string name;
             public string token;
             public int outfit;
+            public string gear;
         }
 
         private void Update()
@@ -185,10 +188,11 @@ namespace MysteryHunt.Gameplay
         }
 
         /// <summary>Cambia de personaje estando en la sala. Se ve desde la siguiente partida.</summary>
-        public void SetOutfit(int index)
+        public void SetOutfit(int index, string worn)
         {
             outfit = index;
-            if (client != null && greeted) client.Send("{\"t\":\"ropa\",\"outfit\":" + index + "}");
+            gear = worn;
+            if (client != null && greeted) client.Send("{\"t\":\"ropa\",\"outfit\":" + index + ",\"gear\":\"" + worn + "\"}");
         }
 
         public bool IsHost { get { return Room != null && Room.you == Room.host; } }

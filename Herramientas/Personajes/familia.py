@@ -106,6 +106,7 @@ FAMILIA = [
             piel='DDAA85', ropa='262B42', acento='343B5A', solapa='', boton='', cinto='262B42', hebilla='', boca='', pantalon='4A5A7C',
             zapatos='F0EDE8', pelo='15110F', ojos='17110F', labios='BE6E68'),
 ]
-c['outfits'] = [o for o in c['outfits'] if not o.get('familia')] + FAMILIA
+# Los de la tienda (tienda.py) siempre van después de la familia.
+c['outfits'] = [o for o in c['outfits'] if not o.get('familia') and not o.get('precio')] + FAMILIA + [o for o in c['outfits'] if o.get('precio')]
 json.dump(c, open(RUTA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(c['outfits']), 'personajes')
