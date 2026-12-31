@@ -133,7 +133,7 @@ namespace MysteryHunt.Tests
                 Assert.AreNotEqual(Role.None, start.role);
                 Assert.IsNotNull(Wait(client, "mundo").lamps);
                 NetMessage photo = Wait(client, "s");
-                Assert.AreEqual(8, photo.me.Length);
+                Assert.AreEqual(11, photo.me.Length);
                 Assert.AreEqual(8 * NetMessage.Stride, photo.p.Length);
                 client.Send("{\"t\":\"salir\"}");
                 Thread.Sleep(300);
