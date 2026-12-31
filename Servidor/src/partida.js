@@ -39,9 +39,9 @@ function cruza(a, b, q) {
 
 export class Partida {
   /** humanos: nombres de las personas; ocupan los primeros lugares y los bots completan hasta total. */
-  constructor({ semilla, humanos, total, minutos, config = {} }) {
+  constructor({ semilla, humanos, total, minutos, nivel = RoundConfig.Hard, config = {} }) {
     const azar = new Rng(semilla);
-    this.cfg = Object.assign(new RoundConfig(), { PlaySeconds: RoundConfig.ClampMinutes(minutos) * 60 }, config);
+    this.cfg = Object.assign(RoundConfig.ForLevel(nivel), { PlaySeconds: RoundConfig.ClampMinutes(minutos) * 60 }, config);
     const usados = new Set(humanos), nombres = [...humanos], libre = azar.Index(NOMBRES.length);
     for (let i = 0; nombres.length < total; i++) {
       const n = NOMBRES[(libre + i) % NOMBRES.length];

@@ -75,6 +75,67 @@ namespace MysteryHunt.Core
         public float ClueTimeScale = 2.5f;
         public float HintSeconds = 18f;
 
+        // Habilidad de los bots. Estos valores son los del nivel Difícil.
+        /// <summary>Segundos que el asesino bot deja pasar al empezar.</summary>
+        public float BotGraceSeconds = 13f;
+        /// <summary>Descanso del asesino bot después de eliminar a alguien, antes de buscar a otro.</summary>
+        public float BotRestSeconds = 0f;
+        public float BotChaseRange = 13f;
+        public float BotChaseSeconds = 22f;
+        /// <summary>Fracción de la velocidad de carrera al perseguir. Con menos de 1, correr sirve para escapar.</summary>
+        public float BotChaseSpeed = 1f;
+        /// <summary>Segundos que tarda en golpear cuando ya te alcanzó.</summary>
+        public float BotReactionSeconds = 0f;
+        public float BotAimError = 9f;
+        public float BotAimSeconds = 0.9f;
+        /// <summary>Probabilidad de deducir quién es el asesino con una pista.</summary>
+        public float BotInstinct = 0.6f;
+        public float BotCourage = 0.6f;
+
+        public const int Easy = 1;
+        public const int Normal = 2;
+        public const int Hard = 3;
+
+        /// <summary>Reglas por nivel. Un número desconocido, como el de una versión anterior, es Difícil.</summary>
+        public static RoundConfig ForLevel(int level)
+        {
+            RoundConfig c = new RoundConfig();
+            if (level == RoundConfig.Easy)
+            {
+                c.CluesNeeded = 6;
+                c.ClueTimeScale = 1.5f;
+                c.NetWidth = 1.3f;
+                c.AttackCooldown = 6f;
+                c.BotGraceSeconds = 30f;
+                c.BotRestSeconds = 20f;
+                c.BotChaseRange = 9f;
+                c.BotChaseSeconds = 9f;
+                c.BotChaseSpeed = 0.72f;
+                c.BotReactionSeconds = 0.8f;
+                c.BotAimError = 22f;
+                c.BotAimSeconds = 1.8f;
+                c.BotInstinct = 0.25f;
+                c.BotCourage = 0.35f;
+            }
+            if (level == RoundConfig.Normal)
+            {
+                c.CluesNeeded = 8;
+                c.ClueTimeScale = 2f;
+                c.NetWidth = 1f;
+                c.BotGraceSeconds = 21f;
+                c.BotRestSeconds = 13f;
+                c.BotChaseRange = 11f;
+                c.BotChaseSeconds = 15f;
+                c.BotChaseSpeed = 0.86f;
+                c.BotReactionSeconds = 0.35f;
+                c.BotAimError = 14f;
+                c.BotAimSeconds = 1.3f;
+                c.BotInstinct = 0.4f;
+                c.BotCourage = 0.5f;
+            }
+            return c;
+        }
+
         public static float ClampMinutes(float minutes) { return Mathx.Clamp(minutes, 3f, 5f); }
     }
 

@@ -1,11 +1,12 @@
 using System;
 using MysteryHunt.Core;
+using MysteryHunt.Gameplay;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace MysteryHunt.UI
 {
-    /// <summary>Prepara una partida con bots: rol para practicar y duración.</summary>
+    /// <summary>Prepara una partida con bots: rol para practicar, dificultad y duración.</summary>
     public sealed class MatchSetupScreen : MonoBehaviour
     {
         private static readonly int[] Roles = { Role.None, Role.Innocent, Role.Sheriff, Role.Killer };
@@ -22,14 +23,16 @@ namespace MysteryHunt.UI
             MatchSetupScreen screen = canvas.gameObject.AddComponent<MatchSetupScreen>();
             RectTransform safe = UiScreen.CreateSafeArea(canvas);
 
-            Label(safe, "Partida con bots", 52, UiKit.Cream, -46f);
-            Label(safe, "Tu rol", 26, UiKit.Mustard, -140f);
-            screen.BuildRow(safe, RoleNames, 230f, -182f, 0, delegate (int i) { screen.role = i; });
-            Label(safe, "Duración", 26, UiKit.Mustard, -304f);
-            screen.BuildRow(safe, MinuteNames, 180f, -346f, 1, delegate (int i) { screen.minutes = i; });
+            Label(safe, "Partida con bots", 46, UiKit.Cream, -22f);
+            Label(safe, "Tu rol", 24, UiKit.Mustard, -96f);
+            screen.BuildRow(safe, RoleNames, 230f, -134f, 0, delegate (int i) { screen.role = i; });
+            Label(safe, "Dificultad", 24, UiKit.Mustard, -222f);
+            screen.BuildRow(safe, LevelChoice.Names, 230f, -260f, LevelChoice.Level - 1, delegate (int i) { LevelChoice.Level = i + 1; });
+            Label(safe, "Duración", 24, UiKit.Mustard, -348f);
+            screen.BuildRow(safe, MinuteNames, 180f, -386f, 1, delegate (int i) { screen.minutes = i; });
 
             PanelButton begin = PanelButton.Create("Comenzar", safe, 34, UiKit.Mint, UiKit.Ink);
-            UiKit.Place(begin.Rect, new Vector2(0.5f, 1f), new Vector2(0f, -486f), new Vector2(420f, 96f));
+            UiKit.Place(begin.Rect, new Vector2(0.5f, 1f), new Vector2(0f, -494f), new Vector2(420f, 88f));
             begin.Clicked += delegate { start(Roles[screen.role], 3f + screen.minutes); };
 
             PanelButton cancel = PanelButton.Create("Regresar", safe, 26, UiKit.WithAlpha(UiKit.Cream, 0.16f), UiKit.Cream);
@@ -54,7 +57,7 @@ namespace MysteryHunt.UI
                 int index = i;
                 PanelButton button = PanelButton.Create(names[i], parent, 28, i == selected ? UiKit.Brick : off, UiKit.Cream);
                 float x = (i - (names.Length - 1) * 0.5f) * (width + 16f);
-                UiKit.Place(button.Rect, new Vector2(0.5f, 1f), new Vector2(x, y), new Vector2(width, 84f));
+                UiKit.Place(button.Rect, new Vector2(0.5f, 1f), new Vector2(x, y), new Vector2(width, 74f));
                 row[i] = button;
                 button.Clicked += delegate
                 {

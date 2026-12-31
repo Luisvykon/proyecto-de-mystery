@@ -193,9 +193,9 @@ namespace MysteryHunt.Gameplay
 
         public bool IsHost { get { return Room != null && Room.you == Room.host; } }
 
-        public void StartRound(int minutes)
+        public void StartRound(int minutes, int level)
         {
-            if (client != null) client.Send("{\"t\":\"inicia\",\"minutes\":" + minutes + "}");
+            if (client != null) client.Send("{\"t\":\"inicia\",\"minutes\":" + minutes + ",\"level\":" + level + "}");
         }
 
         public void SendCommand(int sequence, int ticks, PlayerCommand c)

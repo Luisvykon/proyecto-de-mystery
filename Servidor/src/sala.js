@@ -62,7 +62,7 @@ export class Sala {
     q.visto = ahora;
     if (m.t === 'c') { if (this.partida && q.lugar >= 0) this.partida.comando(q.lugar, m); return; }
     this.actividad = ahora;
-    if (m.t === 'inicia' && this.gente.indexOf(q) === this.anfitrion() && !this.partida) this.iniciar(m.minutes);
+    if (m.t === 'inicia' && this.gente.indexOf(q) === this.anfitrion() && !this.partida) this.iniciar(m.minutes, m.level);
     else if (m.t === 'ropa') q.ropa = atuendo(m.outfit);
     else if (m.t === 'salir') { q.seFue = true; c.ws.close(1000, 'salió'); }
   }
@@ -132,10 +132,11 @@ export class Sala {
 
   // ---------- partida ----------
 
-  iniciar(minutos) {
+  /** Sin nivel, como mandan los APK anteriores, se juega en Difícil: así era antes. */
+  iniciar(minutos, nivel) {
     const van = this.gente.filter(q => q.ws);
     this.gente.forEach(q => { q.lugar = van.indexOf(q); });
-    this.partida = new Partida({ semilla: crypto.getRandomValues(new Uint32Array(1))[0], humanos: van.map(q => q.nombre), total: Math.max(PERSONAJES, van.length), minutos: Number(minutos) || 4 });
+    this.partida = new Partida({ semilla: crypto.getRandomValues(new Uint32Array(1))[0], humanos: van.map(q => q.nombre), total: Math.max(PERSONAJES, van.length), minutos: Number(minutos) || 4, nivel: Number(nivel) || 3 });
     // Cada persona sale como eligió; los bots usan los personajes que quedaron libres.
     this.ropa = van.map(q => q.ropa);
     const libres = [...Array(DE_BOTS).keys()].filter(i => !this.ropa.includes(i));

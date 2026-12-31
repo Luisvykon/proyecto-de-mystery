@@ -228,7 +228,7 @@ namespace MysteryHunt.UI
                 for (int i = 0; i < 3; i++)
                 {
                     int value = 3 + i;
-                    PanelButton option = Button(value + " min", (i - 1) * 176f, -416f, 164f, 70f, 26, false, null);
+                    PanelButton option = Button(value + " min", -258f + i * 120f, -416f, 112f, 70f, 26, false, null);
                     option.SetColor(value == minutes ? UiKit.Brick : UiKit.WithAlpha(UiKit.Cream, 0.16f));
                     option.Clicked += delegate
                     {
@@ -236,7 +236,14 @@ namespace MysteryHunt.UI
                         ShowRoom();
                     };
                 }
-                Button("Comenzar", 0f, -500f, 420f, 90f, 34, true, delegate { link.StartRound(minutes); });
+                PanelButton level = Button("Nivel: " + LevelChoice.Name, 184f, -416f, 260f, 70f, 26, false, null);
+                level.SetColor(UiKit.Brick);
+                level.Clicked += delegate
+                {
+                    LevelChoice.Level = LevelChoice.Level % RoundConfig.Hard + 1;
+                    level.SetText("Nivel: " + LevelChoice.Name);
+                };
+                Button("Comenzar", 0f, -500f, 420f, 90f, 34, true, delegate { link.StartRound(minutes, LevelChoice.Level); });
             }
             else Line("Esperando a que " + room.names[Mathf.Max(0, room.host)] + " comience", 28, UiKit.Mint, -438f, 40f);
 

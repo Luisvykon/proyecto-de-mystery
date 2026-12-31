@@ -44,6 +44,9 @@ namespace MysteryHunt.Core
         /// <summary>Veces que tuvo que abandonar un camino; sirve para detectar rutas malas en las pruebas.</summary>
         public int GaveUp = 0;
 
+        /// <summary>Qué tan hábil es. Normalmente, la del nivel de la partida.</summary>
+        public RoundConfig Skill;
+
         private int id;
         private NavGraph nav;
         private Round round;
@@ -77,6 +80,8 @@ namespace MysteryHunt.Core
         private float sideLeft = 0f;
         private float sideSign = 1f;
         private float hintLeft = 0f;
+        private float restLeft = 0f;
+        private float reachTime = 0f;
         private int hintZone = -1;
 
         public BotBrain(int id, NavGraph nav, Round round, IBotWorld world, Rng rng)
@@ -87,9 +92,10 @@ namespace MysteryHunt.Core
             this.world = world;
             this.rng = rng;
             this.visible = new bool[round.Players.Count];
+            this.Skill = round.Config;
             // No salen todos a la vez: se ven como personas y no se atoran en la entrada.
             this.waitLeft = rng.Range(0.5f, 5f);
-            this.brave = rng.Chance(0.6f);
+            this.brave = rng.Chance(round.Config.BotCourage);
         }
 
         private RoundPlayer Self { get { return this.round.Players[this.id]; } }
@@ -107,6 +113,7 @@ namespace MysteryHunt.Core
         /// <summary>Aviso de algo que pasó. Solo aprende si estaba en posición de verlo.</summary>
         public void Notify(RoundEvent e)
         {
+            if (e.Type == RoundEventType.Eliminated && e.Actor == this.id) this.restLeft = this.Skill.BotRestSeconds;
             if (!this.Self.Alive || this.Self.Role == Role.Killer) return;
             if (e.Type == RoundEventType.Eliminated && this.DistanceTo(e.Actor) < BotBrain.SightRange && this.world.CanSee(this.id, e.Actor))
             {
@@ -135,6 +142,7 @@ namespace MysteryHunt.Core
             this.modeTime += dt;
             this.useLeft -= dt;
             this.hintLeft -= dt;
+            this.restLeft -= dt;
             this.waitLeft -= dt;
             this.calm += dt;
             this.preyLost += dt;
@@ -196,7 +204,7 @@ namespace MysteryHunt.Core
             }
             if (only < 0) return;
             this.hintLeft = 0f;
-            if (this.rng.Chance(0.6f)) this.Suspect = only;
+            if (this.rng.Chance(this.Skill.BotInstinct)) this.Suspect = only;
         }
 
         // ---------- decisiones ----------
@@ -222,7 +230,7 @@ namespace MysteryHunt.Core
         private void ThinkKiller()
         {
             RoundConfig cfg = this.round.Config;
-            if (this.round.Phase != RoundPhase.Playing || this.round.Elapsed < cfg.GraceSeconds - 2f) return;
+            if (this.round.Phase != RoundPhase.Playing || this.round.Elapsed < this.Skill.BotGraceSeconds) return;
 
             if (this.Mode == BotBrain.Chase)
             {
@@ -236,16 +244,16 @@ namespace MysteryHunt.Core
                     this.preyZ = p.Z;
                     this.RouteToPrey();
                 }
-                else if (this.preyLost > 3f || this.modeTime > 22f) this.StartMode(BotBrain.Roam);
+                else if (this.preyLost > 3f || this.modeTime > this.Skill.BotChaseSeconds) this.StartMode(BotBrain.Roam);
                 return;
             }
 
-            if (this.Self.Cooldown > 1f) return;
+            if (this.Self.Cooldown > 1f || this.restLeft > 0f) return;
             // Con poco tiempo deja de importarle que lo vean.
             int allowed = this.round.TimeLeft < 45f ? 9 : (this.round.TimeLeft < cfg.PlaySeconds * 0.5f ? 1 : 0);
             int seen = 0;
             int best = -1;
-            float bestDist = 13f;
+            float bestDist = this.Skill.BotChaseRange;
             for (int i = 0; i < this.visible.Length; i++)
             {
                 if (!this.visible[i]) continue;
@@ -535,9 +543,11 @@ namespace MysteryHunt.Core
             {
                 this.TurnView(p.X, p.Z, dt);
                 this.MoveTo(ref cmd, p.X, p.Z, dist > 0.7f ? 1f : 0.06f);
-                cmd.Act = this.round.CanAttack(this.id);
+                this.reachTime += dt;
+                cmd.Act = this.reachTime >= this.Skill.BotReactionSeconds && this.round.CanAttack(this.id);
                 return;
             }
+            this.reachTime = 0f;
 
             float x = this.preyX;
             float z = this.preyZ;
@@ -551,7 +561,7 @@ namespace MysteryHunt.Core
                 this.OpenDoor(ref cmd, body);
             }
             this.TurnView(x, z, dt);
-            this.MoveTo(ref cmd, x, z, 1f);
+            this.MoveTo(ref cmd, x, z, this.Skill.BotChaseSpeed);
             cmd.Run = true;
             this.CheckStuck(ref cmd, dt);
         }
@@ -564,7 +574,7 @@ namespace MysteryHunt.Core
                 this.aimTime = 0f;
                 return false;
             }
-            if (this.aimTime == 0f) this.aimError = this.rng.Range(-9f, 9f);
+            if (this.aimTime == 0f) this.aimError = this.rng.Range(-this.Skill.BotAimError, this.Skill.BotAimError);
             this.aimTime += dt;
             RoundPlayer p = this.round.Players[this.Suspect];
             float dir = Mathx.Atan2(p.X - this.Self.X, p.Z - this.Self.Z) * Mathx.RadToDeg + this.aimError;
@@ -572,7 +582,7 @@ namespace MysteryHunt.Core
             cmd.LookYaw = this.yaw;
             // Retrocede mientras apunta.
             cmd.MoveY = this.DistanceTo(this.Suspect) < 4f ? -1f : 0.055f;
-            if (this.aimTime > 0.9f && Mathx.Abs(Mathx.DeltaAngle(this.yaw, dir)) < 2f && this.round.CanThrowNet(this.id))
+            if (this.aimTime > this.Skill.BotAimSeconds && Mathx.Abs(Mathx.DeltaAngle(this.yaw, dir)) < 2f && this.round.CanThrowNet(this.id))
             {
                 cmd.Act = true;
                 this.aimTime = 0f;

@@ -186,7 +186,7 @@ namespace MysteryHunt.App
 
         private void StartRound(RoundSetup setup, CharacterDefinition character, int localSpawn)
         {
-            RoundConfig config = new RoundConfig();
+            RoundConfig config = RoundConfig.ForLevel(LevelChoice.Level);
             config.PlaySeconds = RoundConfig.ClampMinutes(setup.Minutes) * 60f;
             RoundDirector director = RoundDirector.Create(map, player, localSpawn, character, config, setup.LocalRole, setup.Players);
             RoundPanel panel = RoundPanel.Create(hud);
